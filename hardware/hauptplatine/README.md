@@ -71,6 +71,36 @@ HLK-PM01 (230 V AC → 5 V, 3 W / 600 mA) ersetzt HLK-10M12 + TSR 1-2450 — 12 
 C1 (100 µF) puffert die WLAN-Spitzen. D1 (SS14) trennt 5 V vom USB des DevKits — beim Flashen über USB darf das
 Netzteil angeschlossen bleiben.
 
+## 5-V-Variante (ohne 230-V-Teil) — geplant
+
+Die Platine lässt sich ohne Netzspannung betreiben. Alles auf der Kleinspannungsseite hängt an den 5 V des
+DevKits: ESP32, MCP3208/NTC, Lüfter-PWM und Tacho, Drucksensoren, Feuchte und LEDs. Es fehlen nur die
+Relaisfunktionen, also die **Sommerbypassklappe** und K3/K4.
+
+- **Einspeisung (geplant, noch nicht im Schaltplan):** J14, USB-C (nur Versorgung) plus optionaler KK-254-2-pol.-Footprint, am Netz +5V
+  **vor** D1 (dort, wo sonst das Netzteil einspeist), damit auch J13 und die gelben LEDs versorgt sind.
+  J14 und Netzteil nicht gleichzeitig einspeisen. Bis J14 eingebaut ist, geht ein Notbetrieb über die USB-Buchse
+  des DevKits (dann ohne J13-Versorgung).
+- **Netzteil:** geprüftes USB-C-Steckernetzteil mit CE-Kennzeichnung, ≥ 1,5 A, besser 3 A (mit Sensorplatine
+  Spitze ≈ 700 mA ohne Relais).
+- **Nicht bestücken:** PS1 (HLK-PM01), F1 und Sicherung, RV1, J1, J2, J3, K1–K4. Die SMD-Teile bestückt JLCPCB
+  wie gehabt mit; die Relaistreiber und gelben LEDs schaden ohne Relais nicht.
+- **Firmware:** Paket `relais.yaml` und die Bypass-Automatik in `regelung.yaml` weglassen (Anpassung noch offen).
+
+**Lüfterversorgung — Aufgabe einer Elektrofachkraft.** Im Original bekommen die Lüfter ihre 230 V über J2 von der
+Steuerplatine. Ohne 230-V-Teil müssen sie im Gerät anders an Netzspannung angeschlossen werden. Das ist ein
+Eingriff in die Netzverdrahtung des Geräts und nicht Teil dieses Projekts; es gibt dafür bewusst keinen Schaltplan.
+Dabei gilt:
+
+- Der **Türkontakt** muss die Lüfter weiterhin so abschalten wie im Original (er sitzt heute in der
+  Zuleitung vor J1). Ohne ihn laufen die Lüfter bei geöffneter Tür weiter.
+- Die Lüfter brauchen weiterhin eine passende Absicherung.
+- Die Bypassklappe bleibt in ihrer letzten Stellung stehen; im Sommer also ggf. von Hand auf Winterbetrieb stellen
+  oder abgeklemmt lassen.
+
+Für die Weitergabe von Platinen ist diese Variante die bevorzugte: Leiterplatte mit JLCPCB-Bestückung, ohne
+230-V-Bauteile, gekennzeichnet als „nur für 5-V-Betrieb“.
+
 ## 230-V-Leiterbahnen
 
 Von Hand geroutet, auf F.Cu und B.Cu verteilt wie beim Original. Breiten 2,5 mm (N und L_F an den Steckern),
@@ -175,6 +205,25 @@ deshalb 230 V nie automatisch routen.
 | 230-V-Abstände | Siehe Abschnitt „Luft- und Kriechstrecken“. Schlitz und Sperrflächen nach jeder Änderung im 230-V-Bereich erneut prüfen. |
 | Sicherung | T2A als Platzhalter (Original: T4A). |
 | Bauhöhe unter dem DevKit | Nur SMD unter dem Modul; Buchsenleisten ≥ 8,5 mm hoch wählen. |
+| 5-V-Einspeisung J14 | Noch nicht im Schaltplan/Layout (siehe „5-V-Variante“). Wird zusammen mit weiteren Änderungen eingebaut. |
+
+## Ideen für Erweiterungen (gesammelt, noch nicht umgesetzt)
+
+| Idee | Stand / Ansatz |
+|---|---|
+| 5-V-Einspeisung J14 | siehe [5-V-Variante](#5-v-variante-ohne-230-v-teil--geplant) |
+| Luftqualität in der **Abluft** (Luft aus den Räumen, vor dem Wärmetauscher) | Eigene kleine Sensorplatine, ≈ 30 cm Leitung zur Hauptplatine an J13 (KK 254 4-pol.: 3V3, SDA, SCL, GND; I²C-Bus 1, 100 kHz). Bestückungsoptionen: Sensirion SHT40 (Feuchte/Temperatur, 0x44), SGP41 (VOC-/NOx-Index, 0x59), SCD41 (CO₂, 0x62) — keine Adresskonflikte, kein Multiplexer nötig. ESPHome: `sht4x`, `sgp4x`, `scd4x`. Pull-ups und Pufferelko (SCD41-Spitzen ≈ 200 mA an 3,3 V) auf der Sensorplatine; der bisherige SHT31-Feuchtesensor an J13 entfällt dann. Nutzen: Lüfterstufe nach Feuchte (Duschen, Kochen), VOC und CO₂ regeln. Offen: Einbauort und Befestigung im Abluftkanal, Gehäuse/Luftzutritt. Das Original sah dafür J8 Pin 2 (Luftqualität) und Pin 4 (Feuchte) vor. |
+| Testpunkte | Kupferpads Ø 1,5 mm (nichts zu bestücken) für +5V, +5V_ESP, +3V3, 2 × GND und Signale: SDA/SCL beider I²C-Busse, CTRL1/CTRL2 (PWM), Tacho 1/2, SPI zum MCP3208. Kein Testpunkt im 230-V-Bereich. USB-C J14 wird von Hand gelötet. Schlitz-Steg am Rand 3 mm. |
+| Montagelöcher ohne Kupfer | GND-Fläche um alle M4-Löcher freistellen (keine Verbindung zum Gehäuse). Ausnahme wie im Original: **H2** (Editor oben links, neben den KK-Steckern) liegt im Gerät auf Metall/Schutzleiter und bekommt einen durchkontaktierten Ring, verbunden über eine **R‖C-Parallelschaltung nach GND**, beide auf der **Rückseite** und standardmäßig **unbestückt**: R 1 MΩ 1206, C Footprint 1808 für einen Y2-Kondensator (z. B. 4,7 nF). |
+| Frässchlitz nicht bis zum Rand | Der L-Schlitz beginnt heute am Platinenrand, der 230-V-Teil hängt dadurch nur noch an einem schmalen Steg. Schlitz einige mm vor dem Rand enden lassen; Kriechstrecke um das Schlitzende herum und die Sperrfläche dort entsprechend prüfen. |
+| 230-V-Routing | Platzierung bleibt, **das Routing der 230-V-Netze macht C. Pohl von Hand.** Bei künftigen Änderungen 230-V-Netze ungeroutet lassen (DRC zeigt sie dann als offen). |
+| Netzteil Mean Well IRM-05-5 | Statt HLK-PM01: 5 W / 1 A (Spitzenbedarf mit Sensorplatine ≈ 840 mA). Footprint `Converter_ACDC_MeanWell_IRM-05-xx_THT`, 26 × 46,4 mm (3 mm breiter, 9 mm länger) — Umordnung um LEDs, C1, H3 nötig. |
+| Pufferung | C1 470 µF / 10 V Ø 8 mm (statt 100 µF). Bestückt (Basic): 10 µF 0805 an +5V_ESP am DevKit, 100 nF an J13. Leer vorgesehen: 22 µF 1206 an +5V bei den Relais, 10 µF 0805 an +3V3 bei MCP3208/J7, 10 µF an J13, zweiter Elko Ø 8 mm parallel zu C1. |
+| D1 SS34 statt SS14 | Weniger Spannungsabfall bei WLAN-Spitzen (DevKit-Regler AMS1117 braucht ≈ 1,1 V Dropout). Gleicher SMA-Footprint, LCSC-Nummer beim Einbau prüfen. |
+| J13 5-polig mit +5V | Für die Abluft-Sensorplatine (eigener 3,3-V-Regler dort): **1 +5V, 2 SDA, 3 SCL, 4 GND, 5 3V3** (3V3 für einfache Module ohne Regler). Sensorplatine wird als eigenes kompaktes KiCad-Projekt angelegt (≈ 25 × 40 mm, 2 Löcher, Kabelbinder-Schlitze). +5V **vor** D1 abgreifen, damit der Sensorstrom nicht über D1 läuft. |
+| J14 vor D1, USB-C | Abweichend von oben: J14 an +5V (vor D1), damit in der 5-V-Variante auch J13 und die gelben LEDs versorgt sind. J14 und Netzteil nicht gleichzeitig einspeisen. Stecker: **USB-C, nur Versorgung** (GCT USB4125/USB4135, 6-pol., Footprint in der KiCad-Bibliothek), 2 × 5,1 kΩ an CC1/CC2 → USB-Netzteile liefern nur 5 V, falsche Spannung unmöglich. Zusätzlich ein KK-254-2-pol.-Footprint parallel, unbestückt (z. B. für ein Hutschienennetzteil). Netzteil ≥ 1,5 A, besser 3 A; nicht an PC-USB-Ports. |
+| Firmware | K3/K4 nicht gleichzeitig mit K1/K2 einschalten. |
+| J5/J6 im Raster | J5 (2-pol.) und J6 (6-pol.) direkt aneinander, sodass das 2,54-mm-Raster über beide Stecker durchläuft (wie Original); die Teilung in zwei Stecker dient nur der Codierung. |
 
 ## Nicht enthalten (Original-Funktionen)
 

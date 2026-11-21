@@ -37,6 +37,10 @@ Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in
 3. Firmware flashen: [`firmware/esphome/`](firmware/esphome/README.md).
 4. Einbau und Inbetriebnahme nur durch eine Elektrofachkraft (siehe Sicherheitshinweise).
 
+**Ohne 230 V:** Die Platine kann auch nur mit 5 V aus einem Steckernetzteil laufen, dann ohne Netzteilmodul,
+Sicherung und Relais. Die Sommerbypassklappe funktioniert dann nicht, und die Lüfter müssen im Gerät anders mit
+Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/README.md#5-v-variante-ohne-230-v-teil--geplant).
+
 ## Werkzeuge
 
 - KiCad 10
