@@ -1,5 +1,7 @@
 # Bodenwanne (optional)
 
+> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+
 3D-Druckteil für den Betrieb der Hauptplatine auf dem Tisch, z. B. bei der Inbetriebnahme. Es deckt die
 Unterseite mit allen 230-V-Lötstellen ab. Im Gerät wird die Wanne nicht gebraucht, die Platine sitzt dort auf
 den Original-Befestigungen.

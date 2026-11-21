@@ -23816,7 +23816,7 @@
 				)
 			)
 		)
-		(property "Value" "S14K275"
+		(property "Value" "S10K275"
 			(at 3.75 -2.25 90)
 			(layer "F.Fab")
 			(uuid "ccb3d7c0-c2d0-4fac-9ca7-272d21972494")

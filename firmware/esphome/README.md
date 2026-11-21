@@ -1,5 +1,7 @@
 # ESPHome-Firmware
 
+> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+
 Konfiguration für das ESP32-DevKitC auf der Hauptplatine. Sie ist in Pakete aufgeteilt, damit sich einzelne
 Teile leicht austauschen lassen:
 

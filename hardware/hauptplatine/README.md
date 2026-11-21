@@ -1,5 +1,7 @@
 # KiCad-Projekt Ersatzplatine
 
+> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+
 `AventP300.kicad_pro` öffnen (KiCad 10). Schaltplan: `AventP300.kicad_sch` (ERC: 0 Meldungen).
 Leiterplatte `AventP300.kicad_pcb`: **80 × 127 mm wie das Original**, 4 × M4 in den Ecken (Mittelpunkt 5 mm von
 beiden Rändern). Im Editor quer liegend (127 × 80 mm, gegenüber dem Foto 90° gegen den Uhrzeigersinn gedreht:
@@ -104,13 +106,50 @@ Bestückt werden nur die SMD-Kleinteile mit LCSC-Nummer (Feld „LCSC" im Schalt
 | MCP3208-CI/SL (SOIC-16) | C16939 | **Extended** (≈ 3 $) |
 | TCA9548APWR (TSSOP-24, Sensorplatine) | C130026 | **Extended** (≈ 3 $) |
 
-Von Hand: Buchsenleisten J10/J11, KK-Stecker, Mini-Fit, Relais, HLK-PM01, Sicherungshalter, Varistor, Elko C1,
-Stiftleisten; auf der Sensorplatine K1 und die SDP810. Vor dem Bestellen im JLCPCB-Vorschau-Fenster die
+Von Hand: siehe [Einkaufsliste](#einkaufsliste-von-hand-bestückte-teile). Vor dem Bestellen im JLCPCB-Vorschau-Fenster die
 **Drehung** prüfen (SOT-23, SOD-123 und SOIC haben bei JLCPCB oft 180° Versatz zur KiCad-Bibliothek) und die
 Lagerbestände/Basic-Status nachsehen (Stand 2026-11-20).
 
 Neu erzeugen: in KiCad bzw. mit dem KiCad-MCP-Server `export_bom`, `export_positions`, `export_gerbers` nach `hardware/fertigung/<platine>/`
 (bzw. `.../gerber`), dann `python -I tools/gen_jlcpcb.py`.
+
+## Einkaufsliste: von Hand bestückte Teile
+
+Diese Teile bestückt JLCPCB nicht; sie werden selbst gekauft und eingelötet. Alle sind einzeln erhältlich.
+DigiKey-Nummern und Preise (netto, Stückpreis bei 1 Stück) am 2026-11-21 auf digikey.de nachgesehen; Mouser
+und Reichelt führen die meisten Teile ebenfalls. Vor dem Bestellen Datenblatt und Verfügbarkeit prüfen.
+
+| Ref. | Anz. | Teil | Hersteller-Nr. | Bezug (Beispiel) | ca. € |
+|---|---|---|---|---|---|
+| PS1 | 1 | AC/DC-Modul 230 V → 5 V, 3 W | Hi-Link **HLK-PM01** | LCSC, Elektronik-Versandhandel (bei DigiKey nicht gelistet) | 3–5 |
+| K1, K2 | 2 | Relais 1 × UM, 6 A, Spule 5 V DC | Finder **34.51.7.005.0010** | DigiKey 2066-34.51.7.005.0010-ND | 8,72 |
+| K3, K4 | 0–2 | wie K1 (optional, nur für J3) | Finder 34.51.7.005.0010 | wie oben | 8,72 |
+| J1 | 1 | Mini-Fit Jr. Stiftleiste 2 × 1, gerade | Molex **39-28-1023** (alt 5566-02A) | DigiKey WM3800-ND | 0,56 |
+| J2 | 1 | Mini-Fit Jr. Stiftleiste 2 × 4, gerade | Molex **39-28-1083** (alt 5566-08A) | DigiKey, Mouser | 1,32 |
+| J3 | 0–1 | Mini-Fit Jr. Stiftleiste 2 × 3, gerade (optional) | Molex **39-28-1063** (alt 5566-06A) | DigiKey WM3802-ND | 0,98 |
+| J5 | 1 | KK 254 Stiftleiste 2-pol., gerade, Friction Lock | Molex **22-27-2021** | DigiKey WM4111-ND | 0,20 |
+| J7, J13 | 2 | KK 254 Stiftleiste 4-pol. | Molex **22-27-2041** | DigiKey WM4113-ND | 0,33 |
+| J6 | 1 | KK 254 Stiftleiste 6-pol. | Molex **22-27-2061** | DigiKey WM4115-ND | 0,38 |
+| J4, J8 | 2 | KK 254 Stiftleiste 8-pol. | Molex **22-27-2081** | DigiKey WM4117-ND | 0,99 |
+| J12 | 1 | Stiftleiste 1 × 4, RM 2,54 (optional, I²C-Erweiterung) | beliebig | Meterware/Restposten | – |
+| J10, J11 | 2 | Buchsenleiste 1 × 19, RM 2,54, Bauhöhe ≥ 8,5 mm | beliebig | Elektronik-Versandhandel | 1 |
+| – | 1 | ESP32-DevKitC V4 (WROOM-32E, oder -32UE mit Außenantenne) | Espressif ESP32-DevKitC-32E | Espressif-Distributoren, Versandhandel | 8–12 |
+| F1 | 1 | Sicherungshalter 5 × 20 mm, offen, für Leiterplatte | Schurter **0031.8201** | DigiKey (Schurter 0031.8201) | 1,21 |
+| – | 1 | Feinsicherung 5 × 20 mm, träge, **T 2 A** 250 V | beliebig (z. B. Schurter FST) | Versandhandel | 0,30 |
+| RV1 | 1 | Varistor 275 V AC, Scheibe 10 mm, RM 7,5 | TDK **S10K275** (B72210S0271K101) | DigiKey 495-3786-ND | 0,31 |
+| C1 | 1 | Elko 100 µF 16 V, radial Ø 6,3 mm, RM 2,5 | beliebig (z. B. Panasonic EEU-FR1C101) | Versandhandel | 0,20 |
+
+Hinweise:
+
+- **Mini-Fit Jr.:** Die Footprints haben keine Bohrungen für Positionierstifte („Pegs“) — eine Ausführung ohne
+  Pegs bestellen oder die Stifte abkneifen. Rastnase zum Platinenrand.
+- **KK 254:** Die Original-Stecker sind codiert (fehlende Pins, z. B. J8 Pin 6). Passenden Pin an der Stiftleiste
+  vor dem Einlöten herausziehen, sonst passt der Kabelbaumstecker nicht.
+- **Sicherung:** T 2 A ist ein Platzhalter (Original T 4 A); Wert nach dem tatsächlichen Strom der Lüfter wählen.
+- Die SMD-Teile (Widerstände, Kondensatoren, Dioden, Transistoren, LEDs, HEF4093, MCP3208) bestückt JLCPCB;
+  Liste siehe oben bzw. `hardware/fertigung/hauptplatine/AventP300-JLCPCB-BOM.csv`.
+
+Drucksensorplatine: siehe [`../drucksensor/README.md`](../drucksensor/README.md#einkaufsliste-von-hand-bestückte-teile).
 
 ## Entstehung
 

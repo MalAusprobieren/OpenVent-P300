@@ -88,6 +88,6 @@
 "R34","2.7k","Resistor_SMD:R_0805_2012Metric","1",""
 "R35","2.7k","Resistor_SMD:R_0805_2012Metric","1",""
 "R36","2.7k","Resistor_SMD:R_0805_2012Metric","1",""
-"RV1","S14K275","Varistor:RV_Disc_D12mm_W3.9mm_P7.5mm","1",""
+"RV1","S10K275","Varistor:RV_Disc_D12mm_W3.9mm_P7.5mm","1",""
 "U2","HEF4093B","Package_SO:SOIC-14_3.9x8.7mm_P1.27mm","1",""
 "U3","MCP3208","Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","1",""

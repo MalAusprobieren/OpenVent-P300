@@ -70,7 +70,7 @@ S.add("PS1", "Converter_ACDC:HLK-PM01", "HLK-PM01", "Converter_ACDC:Converter_AC
       {"1": "N", "2": "L_F", "3": "GND", "4": "+5V"}, mir="x", anchor=(2, U(32), y0),
       desc="Hi-Link HLK-PM01, 5 V / 600 mA (3 W). AC-Eingang ungepolt: Pin 1 = N, Pin 2 = L (kreuzungsfrei)")
 yN = y0 + U(5)
-S.add("RV1", "Device:Varistor", "S14K275", "Varistor:RV_Disc_D12mm_W3.9mm_P7.5mm", 0, 0, {"1": "L_F", "2": "N"},
+S.add("RV1", "Device:Varistor", "S10K275", "Varistor:RV_Disc_D12mm_W3.9mm_P7.5mm", 0, 0, {"1": "L_F", "2": "N"},
       anchor=(1, U(24), y0 + U(2)))
 S.link(("J1", 1), ("F1", 1))
 S.link(("F1", 2), ("PS1", 2), junctions=[(U(24), y0)])

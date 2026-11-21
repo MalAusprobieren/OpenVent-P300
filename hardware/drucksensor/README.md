@@ -1,5 +1,7 @@
 # Drucksensorplatine (digital, I²C)
 
+> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+
 Ersatz für das Drucksensorboard V4 aus <https://www.mikrocontroller.net/topic/477458> (die V4-Unterlagen selbst
 liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sensoren, von K1 und der M4-Löcher
 (H1/H2 in den Ecken einer Längsseite, Mitte 4 mm von beiden Rändern; H3 mittig auf der anderen Längsseite, 4 mm vom Rand).
@@ -63,6 +65,15 @@ Das V4-Programm teilte den Rohwert durch 56 statt 60 (Korrektur für ≈ 1 m 4-m
 
 Siehe [`../hauptplatine/README.md`](../hauptplatine/README.md#fertigung-bei-jlcpcb), Abschnitt „Fertigung bei JLCPCB" — Dateien in `../fertigung/drucksensor/`.
 JLCPCB bestückt C1–C4, R1–R7 (Basic) und U1 TCA9548APWR (Extended). Von Hand: K1 und die beiden SDP810.
+
+## Einkaufsliste: von Hand bestückte Teile
+
+| Ref. | Anz. | Teil | Hersteller-Nr. | Bezug (Beispiel) | ca. € |
+|---|---|---|---|---|---|
+| S1, S2 | 2 | Differenzdrucksensor ±500 Pa, I²C | Sensirion **SDP810-500PA** | DigiKey 1649-1074-ND | 29 |
+| K1 | 1 | Stiftleiste 1 × 4, RM 2,54 (z. B. TE 640456-4 wie V4) | beliebig | Versandhandel | 0,30 |
+
+Preis/Verfügbarkeit Stand 2026-11-21 (digikey.de, netto, 1 Stück). Die SMD-Teile bestückt JLCPCB.
 
 ## Vor dem Bestellen prüfen
 

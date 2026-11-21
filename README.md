@@ -5,11 +5,9 @@ Die Platine passt mechanisch und elektrisch an die Stelle der Original-Steuerung
 gleiche Befestigung, gleiche Stecker (Molex Mini-Fit Jr. für 230 V, KK-254 für Kleinspannung) in gleicher Lage.
 Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in Home Assistant.
 
-> ⚠️ **Netzspannung.** Die Platine schaltet 230 V. Aufbau, Prüfung und Einbau nur durch Personen, die das dürfen
-> und können. Das Projekt ist ein **ungetesteter Entwurf** — benutzen auf eigene Gefahr, ohne Gewähr.
->
-> Kein offizielles Produkt: Dieses Projekt steht in keiner Verbindung zu Pluggit. Markennamen werden nur zur
-> Beschreibung der Kompatibilität genannt.
+> ⚠️ **Lebensgefahr durch Netzspannung.** Die Platine führt und schaltet 230 V. Bitte vor jeder Verwendung den
+> Abschnitt [Sicherheitshinweise und Haftungsausschluss](#sicherheitshinweise-und-haftungsausschluss) lesen.
+> Das Projekt ist ein **ungeprüfter Entwurf** und kein fertiges Produkt.
 
 ## Was ist drin
 
@@ -30,12 +28,50 @@ Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in
   („Annahmen, die vor dem Bestellen geprüft werden müssen“).
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
 
+## Nachbauen
+
+1. Leiterplatten mit den Dateien aus [`hardware/fertigung/`](hardware/fertigung/) bei JLCPCB bestellen; die
+   SMD-Kleinteile bestückt JLCPCB mit (Anleitung im README der Hauptplatine).
+2. Die übrigen Teile selbst kaufen: [Einkaufsliste Hauptplatine](hardware/hauptplatine/README.md#einkaufsliste-von-hand-bestückte-teile),
+   [Einkaufsliste Drucksensorplatine](hardware/drucksensor/README.md#einkaufsliste-von-hand-bestückte-teile).
+3. Firmware flashen: [`firmware/esphome/`](firmware/esphome/README.md).
+4. Einbau und Inbetriebnahme nur durch eine Elektrofachkraft (siehe Sicherheitshinweise).
+
 ## Werkzeuge
 
 - KiCad 10
 - Python 3 (nur für die Generator-Skripte in `tools/`)
 - ESPHome 2026.11 oder neuer
 - OpenSCAD (Bodenwanne)
+
+## Sicherheitshinweise und Haftungsausschluss
+
+**Bitte vollständig lesen. Wer die Unterlagen nutzt, erkennt diese Bedingungen an.**
+
+1. **Nur für Elektrofachkräfte.** Arbeiten an elektrischen Anlagen und Geräten mit Netzspannung dürfen nur
+   Elektrofachkräfte (DIN VDE 1000-10) oder Personen unter deren Leitung und Aufsicht ausführen. Das gilt für den
+   Aufbau der Platine, das Öffnen des Lüftungsgeräts, den Ein- und Ausbau, die Prüfung nach DIN VDE 0701-0702
+   und jede Inbetriebnahme. Vor Arbeiten am Gerät: freischalten, gegen Wiedereinschalten sichern,
+   Spannungsfreiheit feststellen.
+2. **Kein geprüftes Produkt.** Die Unterlagen sind ein Hobby-Entwurf zu Informations- und Entwicklungszwecken.
+   Schaltung, Leiterplatte und Firmware sind nicht gefertigt, nicht am Gerät getestet und weder nach den
+   einschlägigen Normen geprüft noch zertifiziert. Es gibt **keine CE-Kennzeichnung** und keine
+   Konformitätserklärung. Wer daraus ein Gerät baut oder in Betrieb nimmt, ist selbst Hersteller bzw. Betreiber
+   im Sinne der Gesetze und für Sicherheit, Normenkonformität (u. a. Niederspannungs- und EMV-Richtlinie) und
+   ordnungsgemäßen Betrieb allein verantwortlich.
+3. **Eingriff in das Lüftungsgerät.** Der Austausch der Steuerung verändert ein Seriengerät. Herstellergarantie,
+   Gewährleistung und Prüfzeichen des Geräts können dadurch erlöschen. Fehlfunktionen der Ersatzsteuerung können
+   zu Schäden führen, zum Beispiel durch fehlende Lüftung (Feuchte, Schimmel), einen vereisten Wärmetauscher,
+   Überhitzung oder Brand. Das Gerät ist nach dem Umbau regelmäßig zu überwachen.
+4. **Nutzung auf eigene Gefahr.** Die Nutzung der Unterlagen, der Firmware und daraus gefertigter Platinen
+   erfolgt vollständig auf eigene Gefahr. Die Inhalte werden ohne jede Gewähr für Richtigkeit, Vollständigkeit,
+   Funktion oder Eignung für einen bestimmten Zweck bereitgestellt („wie besehen“, siehe auch die Lizenzen).
+5. **Haftungsausschluss.** Soweit gesetzlich zulässig, ist jede Haftung der Autoren für Schäden an Personen,
+   Sachen oder Vermögen ausgeschlossen, die aus dem Nachbau, der Verwendung oder der Weitergabe der Unterlagen,
+   der Firmware oder daraus gefertigter Platinen entstehen. Unberührt bleibt die Haftung, die gesetzlich nicht
+   ausgeschlossen werden kann.
+6. **Keine Verbindung zum Hersteller.** Dieses Projekt steht in keiner Verbindung zur Pluggit GmbH. Marken- und
+   Produktnamen werden nur zur Beschreibung der Kompatibilität genannt und gehören ihren Inhabern.
 
 ## Lizenzen
 

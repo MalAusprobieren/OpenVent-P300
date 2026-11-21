@@ -8691,7 +8691,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "S14K275"
+		(property "Value" "S10K275"
 			(at 57.15 45.72 0)
 			(effects
 				(font
