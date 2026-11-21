@@ -1,1 +1,24 @@
+# Fremdmaterial (Handbuch, Unterlagen Drucksensor V4 aus mikrocontroller.net) - nicht veroeffentlichen
 ref/
+
+# Lokale Konfiguration
+.mcp.json
+.claude/
+secrets.yaml
+firmware/esphome/.esphome/
+firmware/esphome/build/
+
+# KiCad-Hilfsdateien
+*.kicad_prl
+*-erc.json
+*-drc.json
+*-backups/
+fp-info-cache
+\#auto_saved_files#
+_autosave-*
+*.lck
+.history/
+
+# Python / OpenSCAD
+__pycache__/
+*.pyc

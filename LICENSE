@@ -1,0 +1,10 @@
+Dieses Repository steht unter mehreren Lizenzen. Die vollständigen Texte liegen in LICENSES/.
+
+  hardware/                          CERN-OHL-S-2.0   (LICENSES/CERN-OHL-S-2.0.txt)
+  firmware/, tools/                  MIT              (LICENSES/MIT.txt)
+  docs/, README-Dateien, Bilder      CC-BY-SA-4.0     (LICENSES/CC-BY-SA-4.0.txt)
+
+Copyright (c) 2026 C. Pohl
+
+Hinweis: Das Projekt schaltet Netzspannung (230 V). Es wird ohne jede Gewähr bereitgestellt; Aufbau und
+Betrieb auf eigene Verantwortung. Keine Verbindung zu Pluggit; Markennamen nur zur Beschreibung der Kompatibilität.

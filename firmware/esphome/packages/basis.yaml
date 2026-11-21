@@ -1,0 +1,76 @@
+# Grundkonfiguration: ESP32, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Status-LEDs.
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Definierter Zustand beim Start: Relais aus, Lüfter auf Stufe aus Speicher (siehe regelung.yaml).
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: stufe_anwenden
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_passwort
+
+wifi:
+  ssid: !secret wlan_ssid
+  password: !secret wlan_passwort
+  # Findet der ESP32 das WLAN nicht, öffnet er nach 1 min einen eigenen Hotspot
+  # "Avent P300 Setup" mit Einrichtungsseite (captive_portal).
+  ap:
+    ssid: "Avent P300 Setup"
+    password: !secret hotspot_passwort
+
+captive_portal:
+
+# WLAN-Zugangsdaten per USB aus dem Browser setzen (ESPHome Web / Improv).
+improv_serial:
+
+web_server:
+  port: 80
+  version: 3
+
+# LED STATUS (grün, IO14): blinkt bei Warnung/Fehler von ESPHome (z. B. kein WLAN, keine API-Verbindung).
+status_led:
+  pin: GPIO14
+
+# LED FEHLER (rot, IO12). IO12 ist Strapping-Pin; die LED nach GND hält ihn beim Booten low.
+output:
+  - platform: gpio
+    id: led_fehler_out
+    pin:
+      number: GPIO12
+      ignore_strapping_warning: true
+
+light:
+  - platform: binary
+    id: led_fehler
+    name: "LED Fehler"
+    output: led_fehler_out
+    restore_mode: ALWAYS_OFF
+
+sensor:
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Laufzeit"
+
+button:
+  - platform: restart
+    name: "Neustart"
+  - platform: factory_reset
+    name: "Werkseinstellungen"
+    entity_category: config

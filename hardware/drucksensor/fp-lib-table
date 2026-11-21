@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Drucksensor")(type "KiCad")(uri "${KIPRJMOD}/lib/Drucksensor.pretty")(options "")(descr "Projektfootprints Drucksensorplatine"))
+)

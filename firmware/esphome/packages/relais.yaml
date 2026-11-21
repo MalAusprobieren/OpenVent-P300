@@ -1,0 +1,56 @@
+# Relais (Finder 34.51, Treiber MMBT3904). Alle beim Start aus.
+#   K1 IO16 → J2 Pin 3 Bypass "Sommer" (öffnen)
+#   K2 IO17 → J2 Pin 4 Bypass "Winter" (schließen)     K1/K2 NIE gleichzeitig (interlock)
+#   K3 IO4  → J3 Pin 1–4 potentialfrei (Zusatz-/Störmeldeausgang, optional bestückt)
+#   K4 IO2  → J3 Pin 3–6 potentialfrei (optional bestückt; IO2 = Strapping-Pin, Basis-Pulldown hält low)
+# PRÜFEN: Laufzeit des Bypass-Stellmotors.
+
+substitutions:
+  bypass_laufzeit: 120s     # PRÜFEN
+
+switch:
+  - platform: gpio
+    id: k1_bypass_auf
+    pin: GPIO16
+    interlock: [k2_bypass_zu]
+    interlock_wait_time: 500ms
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: gpio
+    id: k2_bypass_zu
+    pin: GPIO17
+    interlock: [k1_bypass_auf]
+    interlock_wait_time: 500ms
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: gpio
+    id: k3
+    name: "Relais K3 (J3 1-4)"
+    pin: GPIO4
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: k4
+    name: "Relais K4 (J3 3-6)"
+    pin:
+      number: GPIO2
+      ignore_strapping_warning: true
+    restore_mode: ALWAYS_OFF
+
+cover:
+  - platform: time_based
+    id: bypass
+    name: "Bypass"
+    device_class: damper
+    open_action:
+      - switch.turn_off: k2_bypass_zu
+      - switch.turn_on: k1_bypass_auf
+    open_duration: ${bypass_laufzeit}
+    close_action:
+      - switch.turn_off: k1_bypass_auf
+      - switch.turn_on: k2_bypass_zu
+    close_duration: ${bypass_laufzeit}
+    stop_action:
+      - switch.turn_off: k1_bypass_auf
+      - switch.turn_off: k2_bypass_zu
+    # Am Ende der Laufzeit Motor stromlos schalten.
+    assumed_state: true

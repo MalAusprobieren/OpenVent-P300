@@ -1,0 +1,23 @@
+# Werkzeuge
+
+Python-Skripte (Python 3, keine Zusatzpakete), Aufruf aus dem Repository-Wurzelordner:
+
+| Skript | Erzeugt |
+|---|---|
+| `gen_kicad.py` | Schaltplan der Hauptplatine `hardware/hauptplatine/AventP300.kicad_sch` |
+| `gen_drucksensor.py` | Schaltplan der Drucksensorplatine `hardware/drucksensor/Drucksensor.kicad_sch` |
+| `gen_sdp81x_footprint.py` | Footprint `hardware/drucksensor/lib/Drucksensor.pretty/Sensirion_SDP81x.kicad_mod` |
+| `gen_jlcpcb.py` | JLCPCB-Stückliste, Bestückungsliste und Gerber-ZIP in `hardware/fertigung/` |
+| `kicadsch.py`, `kicadlib.py` | gemeinsame Bausteine (Symbolplatzierung, Footprints, LCSC-Nummern) |
+
+```
+python -I tools/gen_kicad.py
+```
+
+Die Schaltpläne werden aus den installierten KiCad-10-Symbolbibliotheken gebaut (Windows-Standardpfad oder
+Umgebungsvariable `KICAD10_SYMBOL_DIR`). Die Skripte sind die Quelle der Schaltpläne, solange niemand in KiCad
+von Hand ändert — ein erneuter Aufruf überschreibt den Schaltplan. Die Leiterplatten werden in KiCad bearbeitet;
+nach einer Schaltplanänderung dort „Leiterplatte aus Schaltplan aktualisieren“.
+
+`gen_jlcpcb.py` braucht vorher die KiCad-Exporte (Stückliste, Positionsdatei, Gerber) in
+`hardware/fertigung/<platine>/`.

@@ -1,0 +1,109 @@
+# NTC T1–T4 über MCP3208 (SPI: IO18 SCK, IO19 MISO, IO23 MOSI, IO5 CS).
+# Schaltung je Fühler: 3V3 – 2,7 kΩ – Messpunkt (100 nF) – NTC – GND, Vref = 3,3 V (ratiometrisch).
+# Kennlinie laut Handbuch: 8790 Ω @ 0 °C, 3372 Ω @ 20 °C, 1764 Ω @ 35 °C (≈ 2,7 kΩ @ 25 °C, B ≈ 3850 K).
+
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+# ESPHome-Komponente mcp3204 unterstützt auch den MCP3208 (gleiches Protokoll, Kanäle 0–7).
+mcp3204:
+  - id: adc
+    cs_pin:
+      number: GPIO5
+      ignore_strapping_warning: true
+    reference_voltage: 3.3V
+
+sensor:
+  - platform: mcp3204
+    id: u_t1
+    mcp3204_id: adc
+    number: 0
+    update_interval: 10s
+    internal: true
+  - platform: mcp3204
+    id: u_t2
+    mcp3204_id: adc
+    number: 1
+    update_interval: 10s
+    internal: true
+  - platform: mcp3204
+    id: u_t3
+    mcp3204_id: adc
+    number: 2
+    update_interval: 10s
+    internal: true
+  - platform: mcp3204
+    id: u_t4
+    mcp3204_id: adc
+    number: 3
+    update_interval: 10s
+    internal: true
+
+  - platform: resistance
+    id: r_t1
+    sensor: u_t1
+    configuration: DOWNSTREAM
+    resistor: 2.7kOhm
+    reference_voltage: 3.3V
+    internal: true
+  - platform: resistance
+    id: r_t2
+    sensor: u_t2
+    configuration: DOWNSTREAM
+    resistor: 2.7kOhm
+    reference_voltage: 3.3V
+    internal: true
+  - platform: resistance
+    id: r_t3
+    sensor: u_t3
+    configuration: DOWNSTREAM
+    resistor: 2.7kOhm
+    reference_voltage: 3.3V
+    internal: true
+  - platform: resistance
+    id: r_t4
+    sensor: u_t4
+    configuration: DOWNSTREAM
+    resistor: 2.7kOhm
+    reference_voltage: 3.3V
+    internal: true
+
+  - platform: ntc
+    id: t1_aussenluft
+    name: "T1 Außenluft"
+    sensor: r_t1
+    calibration: &ntc_kennlinie
+      - 8790Ohm -> 0°C
+      - 3372Ohm -> 20°C
+      - 1764Ohm -> 35°C
+  - platform: ntc
+    id: t2_zuluft
+    name: "T2 Zuluft"
+    sensor: r_t2
+    calibration: *ntc_kennlinie
+  - platform: ntc
+    id: t3_abluft
+    name: "T3 Abluft"
+    sensor: r_t3
+    calibration: *ntc_kennlinie
+  - platform: ntc
+    id: t4_fortluft
+    name: "T4 Fortluft"
+    sensor: r_t4
+    calibration: *ntc_kennlinie
+
+binary_sensor:
+  # Fehler 03 des Originals: Fühler offen oder kurzgeschlossen.
+  - platform: template
+    id: ntc_stoerung
+    name: "Störung Temperaturfühler"
+    device_class: problem
+    lambda: |-
+      for (auto *s : {id(t1_aussenluft), id(t2_zuluft), id(t3_abluft), id(t4_fortluft)}) {
+        if (std::isnan(s->state) || s->state < -40 || s->state > 80) return true;
+      }
+      return false;
+    filters:
+      - delayed_on: 30s

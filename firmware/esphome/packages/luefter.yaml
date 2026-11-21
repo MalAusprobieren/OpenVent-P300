@@ -1,0 +1,69 @@
+# Lüfter 1 (Fortluft/Abluft, J4 Pin 1–4) und Lüfter 2 (Zuluft, J4 Pin 5–8).
+# Steuerung: IO25/IO26 → Transistor → HEF4093 → 470 Ω → gelber Steuereingang (PWM auf 10-V-Pegel).
+# GPIO high = Steuereingang high (nicht invertiert).
+# Tacho: Open Collector, 1 Impuls/Umdrehung (Handbuch) → pulse_counter liefert direkt min⁻¹.
+# PRÜFEN: PWM-Frequenz und ab welchem Tastgrad der Lüfter anläuft (am Original mit Oszi messen).
+
+substitutions:
+  pwm_frequenz: 1000Hz      # PRÜFEN
+
+output:
+  - platform: ledc
+    id: pwm_luefter1
+    pin: GPIO25
+    frequency: ${pwm_frequenz}
+  - platform: ledc
+    id: pwm_luefter2
+    pin: GPIO26
+    frequency: ${pwm_frequenz}
+
+fan:
+  - platform: speed
+    id: luefter1
+    name: "Lüfter Fortluft"
+    output: pwm_luefter1
+    speed_count: 100
+    restore_mode: ALWAYS_OFF
+  - platform: speed
+    id: luefter2
+    name: "Lüfter Zuluft"
+    output: pwm_luefter2
+    speed_count: 100
+    restore_mode: ALWAYS_OFF
+
+sensor:
+  - platform: pulse_counter
+    id: drehzahl1
+    name: "Drehzahl Fortluft"
+    pin: GPIO27
+    unit_of_measurement: "min⁻¹"
+    count_mode:
+      rising_edge: INCREMENT
+      falling_edge: DISABLE
+    update_interval: 10s
+  - platform: pulse_counter
+    id: drehzahl2
+    name: "Drehzahl Zuluft"
+    pin: GPIO13
+    unit_of_measurement: "min⁻¹"
+    count_mode:
+      rising_edge: INCREMENT
+      falling_edge: DISABLE
+    update_interval: 10s
+
+binary_sensor:
+  # Fehler 05 des Originals: Lüfter soll laufen, dreht aber nicht.
+  - platform: template
+    id: luefter_stoerung
+    name: "Störung Lüfter"
+    device_class: problem
+    lambda: |-
+      bool s1 = id(luefter1).state && id(luefter1).speed >= 20 && id(drehzahl1).state < 200;
+      bool s2 = id(luefter2).state && id(luefter2).speed >= 20 && id(drehzahl2).state < 200;
+      return s1 || s2;
+    filters:
+      - delayed_on: 60s
+    on_press:
+      # Wie das Original: beide Lüfter aus, damit kein Unter-/Überdruck entsteht.
+      - fan.turn_off: luefter1
+      - fan.turn_off: luefter2

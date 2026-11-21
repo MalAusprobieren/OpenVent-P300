@@ -1,0 +1,35 @@
+# Drucksensorplatine (hardware/drucksensor) an J7: I²C-Bus 2 (IO32 SDA2, IO33 SCL2).
+# Zwei Sensirion SDP810-500Pa mit fester Adresse 0x25 hinter einem TCA9548A (0x70).
+# Kanal 0 = Sensor S1, Kanal 1 = Sensor S2.
+
+i2c:
+  - id: bus_druck
+    sda: GPIO32
+    scl: GPIO33
+    frequency: 100kHz
+
+tca9548a:
+  - address: 0x70
+    id: mux_druck
+    i2c_id: bus_druck
+    channels:
+      - bus_id: bus_druck1
+        channel: 0
+      - bus_id: bus_druck2
+        channel: 1
+
+sensor:
+  - platform: sdp3x
+    id: druck1
+    name: "Differenzdruck 1"
+    i2c_id: bus_druck1
+    address: 0x25
+    update_interval: 5s
+    # Die V4-Firmware nutzte Teiler 56 statt 60 (Schlauchkorrektur) → bei Bedarf "- multiply: 1.07".
+    # Negativer Druck → Schläuche P+/P- vertauscht: umstecken oder "- multiply: -1".
+  - platform: sdp3x
+    id: druck2
+    name: "Differenzdruck 2"
+    i2c_id: bus_druck2
+    address: 0x25
+    update_interval: 5s
