@@ -1,5 +1,5 @@
 # Lüfter 1 (Fortluft/Abluft, J4 Pin 1–4) und Lüfter 2 (Zuluft, J4 Pin 5–8).
-# Steuerung: IO25/IO26 → Transistor → HEF4093 → 470 Ω → gelber Steuereingang (PWM auf 10-V-Pegel).
+# Steuerung: IO4/IO5 → Transistor → HEF4093 → 470 Ω → gelber Steuereingang (PWM auf 10-V-Pegel).
 # GPIO high = Steuereingang high (nicht invertiert).
 # Tacho: Open Collector, 1 Impuls/Umdrehung (Handbuch) → pulse_counter liefert direkt min⁻¹.
 # PRÜFEN: PWM-Frequenz und ab welchem Tastgrad der Lüfter anläuft (am Original mit Oszi messen).
@@ -10,11 +10,11 @@ substitutions:
 output:
   - platform: ledc
     id: pwm_luefter1
-    pin: GPIO25
+    pin: GPIO4
     frequency: ${pwm_frequenz}
   - platform: ledc
     id: pwm_luefter2
-    pin: GPIO26
+    pin: GPIO5
     frequency: ${pwm_frequenz}
 
 fan:
@@ -35,7 +35,7 @@ sensor:
   - platform: pulse_counter
     id: drehzahl1
     name: "Drehzahl Fortluft"
-    pin: GPIO27
+    pin: GPIO6
     unit_of_measurement: "min⁻¹"
     count_mode:
       rising_edge: INCREMENT
@@ -44,7 +44,7 @@ sensor:
   - platform: pulse_counter
     id: drehzahl2
     name: "Drehzahl Zuluft"
-    pin: GPIO13
+    pin: GPIO7
     unit_of_measurement: "min⁻¹"
     count_mode:
       rising_edge: INCREMENT

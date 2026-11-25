@@ -41,7 +41,7 @@ class Sch:
         return self.libsyms[libid]
 
     def add(self, ref, libid, value, fp, x, y, nets, unit=1, datasheet="", desc="", show_props=True, rot=0,
-            mir=None, anchor=None, lcsc=None):
+            mir=None, anchor=None, lcsc=None, dnp=False):
         """Platziert ein Symbol. anchor=(pin, ax, ay): Pin 'pin' landet auf (ax, ay), x/y werden ignoriert."""
         node, bare = self.sym(libid)
         if anchor:
@@ -53,7 +53,7 @@ class Sch:
         x, y = round(x / g) * g, round(y / g) * g
         self.parts.append(dict(ref=ref, libid=libid, value=value, fp=fp, x=x, y=y, nets=nets, unit=unit,
                                ds=datasheet, desc=desc, show=show_props, rot=rot, mir=mir,
-                               lcsc=LCSC.get((libid, value, fp), "") if lcsc is None else lcsc))
+                               lcsc="" if dnp else (LCSC.get((libid, value, fp), "") if lcsc is None else lcsc), dnp=dnp))
 
     def pinpos(self, ref, num, unit=1):
         """Anschlusspunkt (x, y) eines Pins und Richtung nach aussen (vx, vy) in Bildschirmkoordinaten."""
@@ -119,6 +119,12 @@ class Sch:
         """Stummel ab Pin-Anschlusspunkt (px,py) in Richtung out=(dx,dy) und Netzlabel/Power-Symbol am Ende."""
         L = 2.54
         ex, ey = px + out[0] * L, py + out[1] * L
+        for q in ((px, py), (ex, ey)):
+            k = (round(q[0], 2), round(q[1], 2))
+            old = self.__dict__.setdefault("_pts", {}).get(k)
+            if old and old[0] != net:
+                print(f"WARNUNG Kollision bei {k}: {old} <-> {(net, key)}")
+            self._pts[k] = (net, key)
         wire = ["wire", ["pts", ["xy", fmt(px), fmt(py)], ["xy", fmt(ex), fmt(ey)]],
                 ["stroke", ["width", "0"], ["type", "default"]], ["uuid", Str(uid("w", key))]]
         self.items.append(wire)
@@ -193,7 +199,7 @@ class Sch:
         return res
 
     def _instance(self, ref, libid, value, fp, x, y, unit, nets, ds="", desc="", hidden_ref=False, nokey=False,
-                  key="", hide_value=False, show=True, rot=0, mir=None, fields=None, lcsc=""):
+                  key="", hide_value=False, show=True, rot=0, mir=None, fields=None, lcsc="", dnp=False):
         node, bare = self.libsyms[libid]
         if fields is None:
             fields = self.field_layout(ref, libid, x, y, rot, mir, unit)
@@ -204,7 +210,7 @@ class Sch:
             n.append(["mirror", mir])
         n += [["unit", str(unit)],
              ["exclude_from_sim", "no"], ["in_bom", "no" if hidden_ref else "yes"],
-             ["on_board", "no" if hidden_ref else "yes"], ["dnp", "no"], ["uuid", Str(uid("s", key or ref, unit))]]
+             ["on_board", "no" if hidden_ref else "yes"], ["dnp", "yes" if dnp else "no"], ["uuid", Str(uid("s", key or ref, unit))]]
         n.append(self._prop("Reference", ref, rx, ry, hide=hidden_ref, justify=rj, ang=ra))
         n.append(self._prop("Value", value, vx, vy, hide=hide_value or not show, justify=vj, ang=va))
         n.append(self._prop("Footprint", fp, x, y, hide=True))
@@ -224,7 +230,7 @@ class Sch:
             node, bare = self.libsyms[libid]
             x, y = p["x"], p["y"]
             self.items.append(self._instance(ref, libid, p["value"], p["fp"], x, y, unit, p["nets"], p["ds"],
-                                             p["desc"], show=p["show"], rot=p["rot"], mir=p["mir"], lcsc=p["lcsc"]))
+                                             p["desc"], show=p["show"], rot=p["rot"], mir=p["mir"], lcsc=p["lcsc"], dnp=p.get("dnp", False)))
             for (num, name, typ, px, py, ang) in kl.pins(node, bare, unit):
                 dx, dy = tf(px, py, p["rot"], p["mir"])
                 cx, cy = x + dx, y + dy
@@ -304,14 +310,19 @@ FP_SO16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 FP_TSSOP24 = "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
 FP_SOD123 = "Diode_SMD:D_SOD-123"
 FP_SMA = "Diode_SMD:D_SMA"
-FP_HDR = {n: f"Connector_PinHeader_2.54mm:PinHeader_1x{n:02d}_P2.54mm_Vertical" for n in (2, 4, 6, 8)}
+FP_HDR = {n: f"Connector_PinHeader_2.54mm:PinHeader_1x{n:02d}_P2.54mm_Vertical" for n in (2, 3, 4, 6, 8)}
 # Steckverbinder wie Original: 230 V Molex Mini-Fit Jr. 4,2 mm, Kleinspannung Molex KK-254 (2,54 mm, codiert)
-FP_KK = {n: f"Connector_Molex:Molex_KK-254_AE-6410-{n:02d}A_1x{n:02d}_P2.54mm_Vertical" for n in (2, 4, 6, 8)}
+FP_KK = {n: f"Connector_Molex:Molex_KK-254_AE-6410-{n:02d}A_1x{n:02d}_P2.54mm_Vertical" for n in (2, 4, 5, 6, 8)}
 FP_MF = {2: "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
          6: "Connector_Molex:Molex_Mini-Fit_Jr_5566-06A_2x03_P4.20mm_Vertical",
          8: "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"}
 FP_M4 = "MountingHole:MountingHole_4.3mm_M4"
 FP_LED = "LED_SMD:LED_0805_2012Metric"
+FP_R1206 = "Resistor_SMD:R_1206_3216Metric"
+FP_C1206 = "Capacitor_SMD:C_1206_3216Metric"
+FP_C1808 = "Capacitor_SMD:C_1808_4520Metric"
+FP_CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+FP_TP = "TestPoint:TestPoint_Pad_D1.5mm"
 
 # ---- JLCPCB/LCSC-Nummern (am 2026-11-20 im JLCPCB-Katalog nachgeschlagen) ----------------------
 # Schluessel (Symbol, Wert, Footprint). "Basic" = ohne Ruestgebuehr, "Extended" = 3,07 $ je Bestellung.
@@ -334,6 +345,15 @@ LCSC = {
     ("Device:LED", "KT-0805G", FP_LED): "C2297",         # Basic, gruen (Vf 2,6-3,1 V)
     ("Device:LED", "NCD0805R1", FP_LED): "C84256",       # Basic, rot
     ("Device:LED", "KT-0805Y", FP_LED): "C2296",         # Basic, gelb
+    ("Diode:1N5819", "SS34", FP_SMA): "C8678",                    # Basic, SS34 3 A (pruefen)
+    ("Device:C", "10u", FP_C): "C15850",         # Basic, Samsung CL21A106KAYNNNE 25 V
+    ("Device:R", "5.1k", FP_R): "C27834",        # Basic, 0805W8F5101T5E
+    ("Device:C", "22u", FP_C): "C45783",         # Basic, Samsung CL21A226MAQNNNE (pruefen)
+    ("Regulator_Linear:AMS1117-3.3", "AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2"): "C6186",  # Basic
+    ("Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"): "C318884",   # Basic, TS-1187A-B-A-B
+    ("Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"): "C318884",  # Basic
+    ("RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1U-N8", "AventP300:ESP32-S3-WROOM-1U_Drill0.3"): "C2980297",  # Extended
+    ("Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",  # Extended
 }
 
 

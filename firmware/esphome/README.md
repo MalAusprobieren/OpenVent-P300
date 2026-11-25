@@ -2,29 +2,32 @@
 
 > ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
-Konfiguration für das ESP32-DevKitC auf der Hauptplatine. Sie ist in Pakete aufgeteilt, damit sich einzelne
+Konfiguration für das ESP32-S3-Modul (ESP32-S3-WROOM-1U-N8) auf der Hauptplatine v1.0. Sie ist in Pakete aufgeteilt, damit sich einzelne
 Teile leicht austauschen lassen:
 
 | Datei | Inhalt |
 |---|---|
 | `avent-p300.yaml` | Hauptdatei, bindet die Pakete ein |
-| `packages/basis.yaml` | ESP32, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Status-LEDs |
-| `packages/luefter.yaml` | 2 Lüfter (PWM IO25/IO26), Tacho (IO27/IO13), Störungserkennung |
-| `packages/temperatur.yaml` | NTC T1–T4 über MCP3208 (SPI), Fühlerstörung |
-| `packages/druck.yaml` | 2 × SDP810 über TCA9548A an J7 (I²C-Bus 2) |
-| `packages/feuchte.yaml` | SHT31 an J13 (I²C-Bus 1) |
-| `packages/relais.yaml` | Bypass (K1/K2, gegenseitig verriegelt) als Klappe, K3/K4 als Schalter |
+| `packages/basis.yaml` | ESP32-S3, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Log über USB, Status-LEDs |
+| `packages/luefter.yaml` | 2 Lüfter (PWM IO4/IO5), Tacho (IO6/IO7), Störungserkennung |
+| `packages/temperatur.yaml` | NTC T1–T4 über MCP3208 (SPI IO12–IO15), Fühlerstörung |
+| `packages/druck.yaml` | 2 × SDP810 über TCA9548A an J7 (I²C-Bus 2, IO10/IO11) |
+| `packages/abluft.yaml` | Abluft-Sensorplatine an J13 (I²C-Bus 1, IO8/IO9): SHT40, SGP41, SCD41 |
+| `packages/relais.yaml` | Bypass (K1/K2 IO16/IO17, gegenseitig verriegelt) als Klappe, K3/K4 (IO18/IO21) als Schalter |
 | `packages/regelung.yaml` | Lüfterstufen, Bypass-Automatik, Frostschutz, Fehler-LED |
 
-**Stand: Entwurf.** Die Konfiguration ist mit ESPHome 2026.11 geprüft (`esphome config`), aber noch nicht am
+**Stand: Entwurf.** Die Konfiguration ist mit ESPHome 2026.11 geprüft (`esphome config`, `esphome compile`), aber noch nicht am
 Gerät getestet. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad, Laufzeit des Bypass-Motors) sind Annahmen.
 Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Kalibrierung, Vorheizregister.
 
 ## Erste Inbetriebnahme
 
 1. `secrets.yaml.example` nach `secrets.yaml` kopieren und ausfüllen (WLAN, Passwörter, API-Schlüssel).
-2. DevKit per USB anschließen und flashen: `esphome run avent-p300.yaml`.
-   Die 230-V-Seite muss dafür nicht angeschlossen sein (D1 trennt USB- und Platinen-5-V).
+2. USB-C-Buchse J14 der Platine mit dem PC verbinden und flashen: `esphome run avent-p300.yaml`.
+   Ein fabrikneues Modul startet meist direkt im Download-Modus. Sonst **BOOT** (SW1) gedrückt halten,
+   **RESET** (SW2) kurz drücken, BOOT loslassen.
+   Die 230-V-Seite muss dafür nicht angeschlossen sein; sie darf es aber (D1 trennt USB- und Netzteil-5-V).
+   Log-Ausgabe kommt ebenfalls über USB (`esphome logs`); UART0 liegt zusätzlich an J16.
 3. Danach geht jedes Update per WLAN (OTA).
 
 ## WLAN nachträglich einrichten oder ändern
@@ -42,6 +45,6 @@ Ein Taster ist nicht nötig:
 | LED | Bedeutung |
 |---|---|
 | PWR (grün) | 3,3 V vorhanden |
-| ST (grün, IO14) | blinkt bei Warnung/Fehler (kein WLAN, keine API-Verbindung), aus = alles gut |
-| FE (rot, IO12) | Störung: Lüfter dreht nicht oder Temperaturfühler defekt |
+| ST (grün, IO1) | blinkt bei Warnung/Fehler (kein WLAN, keine API-Verbindung), aus = alles gut |
+| FE (rot, IO2) | Störung: Lüfter dreht nicht oder Temperaturfühler defekt |
 | K1–K4 (gelb) | Relaistreiber eingeschaltet (leuchtet auch bei unbestücktem K3/K4) |

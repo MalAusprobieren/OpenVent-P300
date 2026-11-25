@@ -1,0 +1,50 @@
+# Abluft-Sensorplatine an J13 (ca. 30 cm Kabel): I²C-Bus 1 (IO8 SDA, IO9 SCL), auch an J12 (Erweiterung).
+# Bestückungsoptionen der Sensorplatine – nicht bestückte Sensoren hier auskommentieren, sonst meldet
+# ESPHome einen Fehler und die Status-LED blinkt:
+#   SHT40 (0x44)  Feuchte/Temperatur
+#   SGP41 (0x59)  VOC-/NOx-Index (nutzt Feuchte/Temperatur des SHT40 zur Kompensation)
+#   SCD41 (0x62)  CO₂ (photoakustisch)
+
+i2c:
+  - id: bus_haupt
+    sda: GPIO8
+    scl: GPIO9
+    frequency: 100kHz
+
+sensor:
+  - platform: sht4x
+    i2c_id: bus_haupt
+    address: 0x44
+    update_interval: 30s
+    temperature:
+      id: abluft_temperatur
+      name: "Abluft Temperatur (SHT40)"
+    humidity:
+      id: abluft_feuchte
+      name: "Abluft Feuchte"
+
+  - platform: sgp4x
+    i2c_id: bus_haupt
+    compensation:
+      humidity_source: abluft_feuchte
+      temperature_source: abluft_temperatur
+    voc_index:
+      id: abluft_voc
+      name: "Abluft VOC-Index"
+    nox_index:
+      id: abluft_nox
+      name: "Abluft NOx-Index"
+
+  - platform: scd4x
+    i2c_id: bus_haupt
+    update_interval: 60s
+    measurement_mode: periodic   # PRÜFEN: low_power_periodic spart Strom (≈ 3 mA statt 15 mA)
+    co2:
+      id: abluft_co2
+      name: "Abluft CO₂"
+    temperature:
+      name: "Abluft Temperatur (SCD41)"
+      internal: true
+    humidity:
+      name: "Abluft Feuchte (SCD41)"
+      internal: true

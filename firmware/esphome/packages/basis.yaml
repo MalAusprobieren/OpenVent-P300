@@ -1,4 +1,4 @@
-# Grundkonfiguration: ESP32, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Status-LEDs.
+# Grundkonfiguration: ESP32-S3, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Status-LEDs.
 
 esphome:
   name: ${name}
@@ -10,11 +10,16 @@ esphome:
       - script.execute: stufe_anwenden
 
 esp32:
-  board: esp32dev
+  variant: esp32s3
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB             # ESP32-S3-WROOM-1U-N8, ohne PSRAM
   framework:
     type: esp-idf
 
+# Log über die USB-C-Buchse J14 (eingebautes USB-Serial/JTAG des S3, IO19/IO20).
+# UART0 (IO43/IO44) liegt zusätzlich an der Stiftleiste J16.
 logger:
+  hardware_uart: USB_SERIAL_JTAG
 
 api:
   encryption:
@@ -42,17 +47,15 @@ web_server:
   port: 80
   version: 3
 
-# LED STATUS (grün, IO14): blinkt bei Warnung/Fehler von ESPHome (z. B. kein WLAN, keine API-Verbindung).
+# LED STATUS (grün, IO1): blinkt bei Warnung/Fehler von ESPHome (z. B. kein WLAN, keine API-Verbindung).
 status_led:
-  pin: GPIO14
+  pin: GPIO1
 
-# LED FEHLER (rot, IO12). IO12 ist Strapping-Pin; die LED nach GND hält ihn beim Booten low.
+# LED FEHLER (rot, IO2).
 output:
   - platform: gpio
     id: led_fehler_out
-    pin:
-      number: GPIO12
-      ignore_strapping_warning: true
+    pin: GPIO2
 
 light:
   - platform: binary

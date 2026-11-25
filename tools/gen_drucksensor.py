@@ -11,7 +11,7 @@ from kicadsch import *
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware", "drucksensor"))
 PROJECT = "Drucksensor"
-S = Sch(PROJECT, "Avent P300 Drucksensorplatine (2x SDP810, I2C)", paper="A3",
+S = Sch(PROJECT, "OpenVent P300 - Drucksensorplatine (2x SDP810, I2C)", paper="A3", date="2026-11-25", rev="1.0",
         comment="Ersatz fuer Drucksensorboard V4 - nur mit der neuen ESP32-Steuerung verwenden")
 FP_SDP = "Drucksensor:Sensirion_SDP81x"
 cnt = {"R": 0, "C": 0}

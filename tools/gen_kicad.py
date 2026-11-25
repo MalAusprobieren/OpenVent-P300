@@ -10,7 +10,8 @@ from kicadsch import *
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware", "hauptplatine"))
 PROJECT = "AventP300"
-S = Sch(PROJECT, "Avent P300 Ersatzsteuerung (ESP32)", root=str(uuid.uuid5(NS, "root")),
+S = Sch(PROJECT, "OpenVent P300 - Steuerplatine für Pluggit Avent P300", root=str(uuid.uuid5(NS, "root")),
+        date="2026-11-25", rev="1.0",
         comment="Entwurf, nicht geprüft - siehe hardware/hauptplatine/README.md")
 FP_T2 = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 FP_T3 = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
@@ -37,9 +38,9 @@ def C(val, a, b, x, y):
     S.add("C%d" % cnt["C"], "Device:C", val, FP_C, x, y, {"1": a, "2": b})
 
 
-def CPOL(val, a, b, x, y):
+def CPOL(val, a, b, x, y, fp=FP_CP):
     cnt["C"] += 1
-    S.add("C%d" % cnt["C"], "Device:C_Polarized", val, FP_CP, x, y, {"1": a, "2": b})
+    S.add("C%d" % cnt["C"], "Device:C_Polarized", val, fp, x, y, {"1": a, "2": b})
 
 
 def term(ref, n, nets, x, y, desc=""):
@@ -66,18 +67,20 @@ S.add("J1", "Connector_Generic:Conn_01x02", "J1 230V AC", FP_MF[2], 0, 0, {"1": 
       anchor=(1, U(8), y0), desc="Original J1: 1 L, 2 N (Mini-Fit Jr. 2x1)")
 S.add("F1", "Device:Fuse", "T2A 250V", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open", 0, 0,
       {"1": "L", "2": "L_F"}, rot=90, anchor=(1, U(16), y0))
-S.add("PS1", "Converter_ACDC:HLK-PM01", "HLK-PM01", "Converter_ACDC:Converter_ACDC_Hi-Link_HLK-PMxx", 0, 0,
+S.add("PS1", "Converter_ACDC:IRM-05-5", "IRM-05-5", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-05-xx_THT", 0, 0,
       {"1": "N", "2": "L_F", "3": "GND", "4": "+5V"}, mir="x", anchor=(2, U(32), y0),
-      desc="Hi-Link HLK-PM01, 5 V / 600 mA (3 W). AC-Eingang ungepolt: Pin 1 = N, Pin 2 = L (kreuzungsfrei)")
+      desc="Mean Well IRM-05-5, 5 V / 1 A (5 W). AC-Eingang ungepolt")
 yN = y0 + U(5)
 S.add("RV1", "Device:Varistor", "S10K275", "Varistor:RV_Disc_D12mm_W3.9mm_P7.5mm", 0, 0, {"1": "L_F", "2": "N"},
       anchor=(1, U(24), y0 + U(2)))
 S.link(("J1", 1), ("F1", 1))
-S.link(("F1", 2), ("PS1", 2), junctions=[(U(24), y0)])
+S.wire([S.pinpos("F1", 2)[:2], (U(26), y0)])  # PS1 per Netzlabel (Pinlage je nach Netzteil-Symbol)
+S.wired.add(("F1", 1, "2"))
+S.junction(U(24), y0)
 S.wire([(U(24), y0), S.pinpos("RV1", 1)[:2]])
 S.wired.add(("RV1", 1, "1"))
-S.link(("J1", 2), ("PS1", 1), via=[(U(13), y0 + 2.54), (U(13), yN), (U(28), yN), (U(28), y0 + 5.08)],
-       junctions=[(U(24), yN)])
+S.wire([S.pinpos("J1", 2)[:2], (U(13), y0 + 2.54), (U(13), yN), (U(24), yN)])
+S.wired.add(("J1", 1, "2"))
 S.wire([(U(24), yN), S.pinpos("RV1", 2)[:2]])
 S.wired.add(("RV1", 1, "2"))
 S.netlabel("L", U(13), y0)
@@ -85,34 +88,50 @@ S.netlabel("L_F", U(21), y0)
 S.netlabel("N", U(14), yN)
 S.flag_at("L_F", U(26), y0)
 S.flag_at("N", U(16), yN)
-CPOL("100u/16V", "+5V", "GND", U(50), 40)
+CPOL("470u/10V", "+5V", "GND", U(50), 40, fp=FP_CP8)
 C("100n", "+5V", "GND", U(56), 40)
-S.note(15, 100, "Strombedarf (geschaetzt): ESP32 mit WLAN bis ca. 350 mA, ein Relais ca. 40 mA, Rest < 10 mA -> ca. 2,5 W Spitze; HLK-PM01 3 W.", 1.27)
-S.add("D1", "Diode:1N5819", "SS14", FP_SMA, U(112), 40, {"1": "+5V_ESP", "2": "+5V"})
+S.note(15, 100, "Strombedarf (geschaetzt): ESP32 mit WLAN bis ca. 350 mA, ein Relais ca. 40 mA, Rest < 10 mA -> mit Sensorplatine an J13 ca. 840 mA Spitze; IRM-05-5 1 A.", 1.27)
+S.add("D1", "Diode:1N5819", "SS34", FP_SMA, U(112), 40, {"1": "+5V", "2": "VBUS"},
+      desc="USB-VBUS -> +5V; verhindert Rueckspeisung vom Netzteil in den USB-Host")
 for i, x in enumerate((U(10), U(20), U(30), U(40)), start=1):
-    S.add(f"H{i}", "Mechanical:MountingHole", "M4", "MountingHole:MountingHole_4.3mm_M4", x, 80, {})
+    if i == 2:  # H2 liegt im Geraet auf Metall/Schutzleiter (wie Original): Kontakt ueber R||C nach GND
+        S.add("H2", "Mechanical:MountingHole_Pad", "M4 Kontakt", "MountingHole:MountingHole_4.3mm_M4_Pad_Via", x, 80,
+              {"1": "CHASSIS"}, desc="Montageloch mit Kontakt zum Geraetegehaeuse")
+    else:
+        S.add(f"H{i}", "Mechanical:MountingHole", "M4", "MountingHole:MountingHole_4.3mm_M4", x, 80, {})
 S.note(15, 88, "H1-H4: M4 in den Ecken, Mittelpunkt 5 mm von beiden Raendern (Platine 80 x 127 mm wie Original).", 1.27)
 S.note(15, 92, "Tuerkontakt (weisser Unterbrecher) sitzt extern in der Zuleitung vor J1 (Verdrahtungsplan S. 28).", 1.27)
-S.note(15, 96, "D1: Trennt USB-5V vom Platinen-5V, wenn der ESP32 per USB programmiert wird.", 1.27)
-S.flags += [("+3V3", 130, 72), ("V10_1", 150, 72), ("+5V_ESP", 300, 22)]
+S.note(15, 96, "D1: USB-C (J14) speist ueber D1 in +5V ein; Netzteil und USB duerfen gleichzeitig angeschlossen sein.", 1.27)
+S.flags += [("V10_1", 150, 72), ("VBUS", 300, 22)]
 
-# ---- Block B: ESP32 DevKitC (Mitte oben) --------------------------------------------------------
-S.note(330, 12, "B  ESP32-DevKitC (WROOM-32UE, 38 Pin) auf Buchsenleisten - Pinbelegung der Leisten am echten Board gegenpruefen!", 2)
-left = {1: "+3V3", 2: NC, 3: NC, 4: NC, 5: NC, 6: NC, 7: "SDA2", 8: "SCL2", 9: "PWM1", 10: "PWM2", 11: "TACH1",
-        12: "LED_STATUS", 13: "LED_FEHLER", 14: "GND", 15: "TACH2", 16: NC, 17: NC, 18: NC, 19: "+5V_ESP"}
-right = {1: "GND", 2: "ADC_MOSI", 3: "SCL", 4: NC, 5: NC, 6: "SDA", 7: "GND", 8: "ADC_MISO", 9: "ADC_SCK", 10: "ADC_CS", 11: "K2_IO",
-         12: "K1_IO", 13: "K3_IO", 14: NC, 15: "K4_IO", 16: NC, 17: NC, 18: NC, 19: NC}
-S.add("J10", "Connector_Generic:Conn_01x19", "DevKitC J2 (links)", "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
-      370, 60, {str(k): v for k, v in left.items()},
-      desc="3V3,EN,36,39,34,35,32,33,25,26,27,14,12,GND,13,9,10,11,5V")
-S.add("J11", "Connector_Generic:Conn_01x19", "DevKitC J3 (rechts)", "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
-      450, 60, {str(k): v for k, v in right.items()},
-      desc="GND,23,22,TX,RX,21,GND,19,18,5,17,16,4,0,2,15,8,7,6")
-S.note(330, 96, "Links (J2 DevKit): IO25=PWM1, IO26=PWM2, IO27=TACH1, IO13=TACH2; I2C-Bus 2 (Drucksensoren J7): IO32=SDA2, IO33=SCL2.", 1.27)
-S.note(330, 100, "Rechts (J3 DevKit): IO22=SCL, IO21=SDA, IO16=Relais K1, IO17=Relais K2, IO4=K3, IO2=K4 (Strapping, durch 10k am Treiber low = Boot ok);", 1.27)
-S.note(330, 104, "VSPI zum MCP3208: IO18=SCK, IO19=MISO, IO23=MOSI, IO5=CS (Strapping-Pin, 10k Pull-up).", 1.27)
-S.note(330, 108, "Strapping-Pins 0 und 15 unbenutzt; IO2 (K4) und IO12 (LED FEHLER) bleiben beim Booten low (Pulldown/LED nach GND).", 1.27)
-S.note(330, 112, "IO14 = LED STATUS (kurzes PWM-Flackern beim Booten ist egal), IO12 = LED FEHLER.", 1.27)
+# ---- Block B: ESP32-S3-WROOM-1U (Modul, externe Antenne ueber u.FL) ---------------------------
+S.note(330, 12, "B  ESP32-S3-WROOM-1U-N8 (Modul direkt auf der Platine, externe Antenne an u.FL), 3,3-V-Regler, USB, BOOT/RESET", 2)
+esp = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN",
+       "4": "PWM1", "5": "PWM2", "6": "TACH1", "7": "TACH2",
+       "12": "SDA", "17": "SCL", "18": "SDA2", "19": "SCL2",
+       "20": "ADC_SCK", "21": "ADC_MISO", "22": "ADC_MOSI", "8": "ADC_CS",
+       "9": "K1_IO", "10": "K2_IO", "11": "K3_IO", "23": "K4_IO",
+       "39": "LED_STATUS", "38": "LED_FEHLER",
+       "13": "USB_DN", "14": "USB_DP", "27": "IO0", "36": "RXD0", "37": "TXD0",
+       "15": NC, "16": NC, "24": NC, "25": NC, "26": NC, "28": NC, "29": NC, "30": NC, "31": NC,
+       "32": NC, "33": NC, "34": NC, "35": NC}
+S.add("U1", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1U-N8", "AventP300:ESP32-S3-WROOM-1U_Drill0.3", 410, 60, esp,
+      desc="Espressif ESP32-S3-WROOM-1U-N8, 8 MB Flash, ohne PSRAM, u.FL-Antennenbuchse", lcsc="C2980297")
+S.add("U4", "Regulator_Linear:AMS1117-3.3", "AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", 490, 30,
+      {"1": "GND", "2": "+3V3", "3": "+5V"}, desc="5 V -> 3,3 V, 1 A", lcsc="C6186")
+S.add("C17", "Device:C", "22u", FP_C, 515, 30, {"1": "+3V3", "2": "GND"}, desc="Ausgang U4", lcsc="C45783")
+S.add("C18", "Device:C", "100n", FP_C, 527, 30, {"1": "+3V3", "2": "GND"}, desc="am Modul")
+S.add("R40", "Device:R", "10k", FP_R, 540, 30, {"1": "+3V3", "2": "EN"}, desc="EN-Pull-up")
+S.add("C19", "Device:C", "1u", FP_C, 552, 30, {"1": "EN", "2": "GND"}, desc="EN-Verzoegerung")
+S.add("SW2", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", 565, 30, {"1": "EN", "2": "GND"},
+      lcsc="C318884")
+S.add("SW1", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", 585, 30, {"1": "IO0", "2": "GND"},
+      lcsc="C318884", desc="IO0 beim Reset gedrueckt = Download-Modus (nur fuers erste Flashen)")
+S.note(330, 96, "IO4/5 = PWM1/2, IO6/7 = TACH1/2, IO8/9 = SDA/SCL (Bus 1, J12/J13), IO10/11 = SDA2/SCL2 (Bus 2, J7)", 1.27)
+S.note(330, 100, "VSPI zum MCP3208: IO12 SCK, IO13 MISO, IO14 MOSI, IO15 CS.  Relais: IO16 K1, IO17 K2, IO18 K3, IO21 K4.", 1.27)
+S.note(330, 104, "IO1 = LED STATUS, IO2 = LED FEHLER, IO19/20 = USB D-/D+ (J14), IO43/44 = UART0 (TP).", 1.27)
+S.note(330, 108, "Strapping-Pins IO0 (BOOT), IO3, IO45, IO46 nicht belegt. IO35-37 frei (kein Octal-PSRAM bei N8).", 1.27)
+S.note(330, 112, "Modulfuss-Antennenbereich: u.FL am Modul, externe Antenne mit Pigtail (Blechgehaeuse).", 1.27)
 
 # ---- Block C: Lüfter 1/2 Treiber (links Mitte) -----------------------------------------------
 S.note(15, 130, "C  Luefter-Ansteuerung: Transistor -> Schmitt-Trigger HEF4093 -> 470R -> Steuereingang (gelb).  10 V = Ausgang des Luefters 1 (rot, max. 1,1 mA)", 2)
@@ -185,8 +204,9 @@ R("4.7k", "+3V3", "SDA", 390, 150)
 R("4.7k", "+3V3", "SCL", 400, 150)
 S.add("J12", "Connector_Generic:Conn_01x04", "I2C-Erweiterung", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
       430, 150, {"1": "+3V3", "2": "GND", "3": "SDA", "4": "SCL"})
-kk("J13", 4, ["+3V3", "GND", "SDA", "SCL"], 470, 150, "Feuchte SHT31/SHT40")
-S.note(330, 335, "J13: SHT31/SHT40-Modul (0x44) in der Abluft. Kabel < 1 m, sonst I2C-Puffer.", 1.27)
+kk("J13", 5, ["+5V", "SDA", "SCL", "GND", "+3V3"], 470, 150, "J13 Sensorplatine Abluft",
+   desc="1 +5V (vor D1), 2 SDA, 3 SCL, 4 GND, 5 3V3 (fuer einfache Module ohne Regler)")
+S.note(330, 335, "J13: Abluft-Sensorplatine (SHT40 0x44, SGP41 0x59, SCD41 0x62, eigener 3,3-V-Regler), ca. 30 cm Kabel.", 1.27)
 kk("J5", 2, ["T1", "GND"], 340, 230, "J5 NTC T1", desc="Original J5: 1/2 NTC T1 Aussenluft")
 kk("J6", 6, ["T2", "GND", "T3", "GND", "T4", "GND"], 340, 255, "J6 NTC T2-T4",
    desc="Original J6 (Pins 3-8): T2 Zuluft, T3 Abluft, T4 Fortluft")
@@ -266,6 +286,36 @@ for j, (d, r, val, src, rval, mid, kat, name) in enumerate(leds):
     S.add(r, "Device:R", rval, FP_R, x, 250, {"1": src, "2": mid}, desc=f"Vorwiderstand LED {name}")
     S.add(d, "Device:LED", val, FP_LED, x, 270, {"2": mid, "1": kat}, rot=90, desc=f"LED {name}")
 S.note(465, 292, "Relais-LEDs leuchten, wenn der Treiber durchschaltet - auch bei unbestuecktem K3/K4. Ca. 1 mA je LED.", 1.27)
+
+# ---- Block G: Versorgung 5 V extern, Pufferung, Gehaeusekontakt, UART -----------------------------
+S.note(465, 305, "G  USB-C (Daten + 5 V), Pufferung, Gehaeusekontakt H2, UART J16", 2)
+S.add("J14", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C",
+      "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", 480, 330,
+      {"A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS", "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
+       "A5": "CC1", "B5": "CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DN", "B7": "USB_DN",
+       "A8": NC, "B8": NC, "SH": "GND"}, lcsc="C165948",
+      desc="USB 2.0 zum ESP32-S3 (Flashen, Log) und 5-V-Einspeisung ueber D1. 2 x 5,1k an CC1/CC2 -> Quelle liefert nur 5 V.")
+S.add("U5", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", 505, 350,
+      {"1": "USB_DP", "6": "USB_DP", "3": "USB_DN", "4": "USB_DN", "2": "GND", "5": "VBUS"}, dnp=True,
+      desc="ESD-Schutz USB, unbestueckt (JLCPCB Extended)")
+S.add("R38", "Device:R", "5.1k", FP_R, 505, 330, {"1": "CC1", "2": "GND"})
+S.add("R39", "Device:R", "5.1k", FP_R, 515, 330, {"1": "CC2", "2": "GND"})
+kk("J15", 2, ["+5V", "GND"], 530, 330, "5V extern (opt.)", desc="Alternative 5-V-Einspeisung, unbestueckt")
+S.parts[-1]["dnp"] = True
+S.add("R37", "Device:R", "1M", FP_R1206, 550, 330, {"1": "CHASSIS", "2": "GND"}, dnp=True,
+      desc="Gehaeuse - GND, Rueckseite, unbestueckt")
+S.add("C10", "Device:C", "4.7n Y2", FP_C1808, 560, 330, {"1": "CHASSIS", "2": "GND"}, dnp=True,
+      desc="Y2-Kondensator Gehaeuse - GND, Rueckseite, unbestueckt")
+S.add("C11", "Device:C", "100n", FP_C, 525, 360, {"1": "+5V", "2": "GND"}, desc="an J13")
+S.add("C12", "Device:C", "10u", FP_C, 535, 360, {"1": "+5V", "2": "GND"}, dnp=True, desc="an J13, unbestueckt")
+S.add("C13", "Device:C", "10u", FP_C, 545, 360, {"1": "+5V", "2": "GND"}, desc="Eingang U4")
+S.add("C14", "Device:C", "22u", FP_C1206, 555, 360, {"1": "+5V", "2": "GND"}, dnp=True, desc="bei den Relais, unbestueckt")
+S.add("C15", "Device:C", "10u", FP_C, 565, 360, {"1": "+3V3", "2": "GND"}, desc="am Modul (3V3)")
+S.add("C16", "Device:C_Polarized", "470u/10V", FP_CP8, 578, 360, {"1": "+5V", "2": "GND"}, dnp=True,
+      desc="zweiter Puffer-Elko parallel zu C1, unbestueckt")
+S.add("J16", "Connector_Generic:Conn_01x03", "UART", FP_HDR[3], 480, 395, {"1": "GND", "2": "TXD0", "3": "RXD0"},
+      dnp=True, desc="UART0 fuer USB-Seriell-Adapter (3,3 V), unbestueckt: 1 GND, 2 TX, 3 RX")
+S.note(465, 412, "J16: UART0 (3,3 V), unbestueckt. C10/R37: Rueckseite, unbestueckt.", 1.27)
 
 S.write(os.path.join(OUT, PROJECT + ".kicad_sch"))
 print("geschrieben:", os.path.join(OUT, PROJECT + ".kicad_sch"), len(S.parts), "Symbolinstanzen")

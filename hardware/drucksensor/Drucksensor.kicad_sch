@@ -5,9 +5,9 @@
 	(uuid "f166fc46-66fd-5d8c-a42b-b9d9fcd7c880")
 	(paper "A3")
 	(title_block
-		(title "Avent P300 Drucksensorplatine (2x SDP810, I2C)")
-		(date "2026-11-20")
-		(rev "0.2")
+		(title "OpenVent P300 - Drucksensorplatine (2x SDP810, I2C)")
+		(date "2026-11-25")
+		(rev "1.0")
 		(comment 1 "Ersatz fuer Drucksensorboard V4 - nur mit der neuen ESP32-Steuerung verwenden")
 	)
 	(lib_symbols

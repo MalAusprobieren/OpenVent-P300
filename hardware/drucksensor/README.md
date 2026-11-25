@@ -1,4 +1,4 @@
-# Drucksensorplatine (digital, I²C)
+# OpenVent P300 – Drucksensorplatine (v1.0, digital, I²C)
 
 > ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
@@ -12,6 +12,9 @@ TCA9548A direkt am ESP32 der neuen Steuerung (beide Sensoren haben die feste Adr
 Schaltplan `Drucksensor.kicad_sch` (ERC 0, erzeugt mit `tools/gen_drucksensor.py`), Leiterplatte
 `Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 5 Silkscreen-Warnungen). Footprint der Sensoren:
 `lib/Drucksensor.pretty/Sensirion_SDP81x` (aus Datenblatt Fig. 3, erzeugt mit `tools/gen_sdp81x_footprint.py`).
+
+Beschriftung: „OpenVent P300 / Drucksensor v1.0 / CERN-OHL-S-2.0 2026-11“ am linken Rand, Platzhalter
+`JLCJLCJLCJLC` für die JLCPCB-Auftragsnummer, Open-Source-Hardware-Logo auf der Unterseite.
 
 ## K1 — ACHTUNG neue Belegung
 

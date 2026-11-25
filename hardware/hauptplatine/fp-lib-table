@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "AventP300")(type "KiCad")(uri "${KIPRJMOD}/lib/AventP300.pretty")(options "")(descr "Projektfootprints Hauptplatine"))
+)

@@ -28,7 +28,7 @@ schraube_d = 4.4;     // M4 Durchgang
 mutter_sw = 7.0;      // M4-Mutter Schlüsselweite
 mutter_h = 3.4;
 
-/* [Lüftung unter dem HLK-PM01] */
+/* [Lüftung unter dem Netzteil Mean Well IRM-05-5] */
 lueftung = true;
 
 $fn = 48;
@@ -57,8 +57,9 @@ module wanne() {
             translate([aussen_l / 2 - 12, y, boden + dom_h - 1]) cube([24, wand + 1.01, hoehe]);
         // Lüftungsschlitze im Boden unter dem Netzteil (rechtes Drittel in Platinenkoordinaten)
         if (lueftung)
+            // IRM-05-5 auf der Platine bei x 100,5–126,5 / y 23–69 mm (Rev. 2)
             for (i = [0 : 5])
-                translate([wand + spiel + 98 + i * 4, wand + spiel + 22, -1]) cube([2, 30, boden + 2]);
+                translate([wand + spiel + 102 + i * 4, wand + spiel + 26, -1]) cube([2, 38, boden + 2]);
     }
     // Dome
     for (p = loecher()) translate([p[0], p[1], 0]) difference() {

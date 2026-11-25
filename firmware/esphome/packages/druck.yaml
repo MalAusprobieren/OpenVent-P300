@@ -1,11 +1,11 @@
-# Drucksensorplatine (hardware/drucksensor) an J7: I²C-Bus 2 (IO32 SDA2, IO33 SCL2).
+# Drucksensorplatine (hardware/drucksensor) an J7: I²C-Bus 2 (IO10 SDA2, IO11 SCL2).
 # Zwei Sensirion SDP810-500Pa mit fester Adresse 0x25 hinter einem TCA9548A (0x70).
 # Kanal 0 = Sensor S1, Kanal 1 = Sensor S2.
 
 i2c:
   - id: bus_druck
-    sda: GPIO32
-    scl: GPIO33
+    sda: GPIO10
+    scl: GPIO11
     frequency: 100kHz
 
 tca9548a:

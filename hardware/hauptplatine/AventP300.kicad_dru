@@ -1,0 +1,53 @@
+(version 1)
+
+# JLCPCB, 2 Lagen, Standardklasse - erzeugt mit tools/gen_jlcpcb_rules.py, nicht von Hand aendern.
+
+# ACHTUNG: Hier KEINE allgemeinen clearance-/track_width-/edge_clearance-Regeln eintragen. Eigene Regeln haben in
+# KiCad Vorrang vor den Netzklassen und dem Board-Setup und wuerden z. B. die 1,5 mm der Netzklasse Netz230V auf
+# den JLCPCB-Mindestwert (0,127 mm) absenken. Netzklassen (min. 0,27 mm) und Board-Setup (Rand 0,5 mm,
+# Bahn min. 0,2 mm) sind ohnehin strenger als JLCPCB (Bahn/Abstand 0,127 mm, Rand 0,3 mm).
+
+(rule "JLCPCB Bohrung min. 0,3 mm (kleiner kostet Aufpreis)"
+	(constraint hole_size (min 0.3mm)))
+
+(rule "JLCPCB Bohrung max. 6,3 mm"
+	(constraint hole_size (max 6.3mm)))
+
+(rule "JLCPCB Restring Via min. 0,13 mm"
+	(condition "A.Type == 'Via'")
+	(constraint annular_width (min 0.13mm)))
+
+(rule "JLCPCB Restring Pad min. 0,15 mm (Fertigungsgrenze 0,13 mm)"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.15mm)))
+
+(rule "JLCPCB Bohrung zu Bohrung min. 0,5 mm"
+	(constraint hole_to_hole (min 0.5mm)))
+
+(rule "JLCPCB Bohrung zu Kupfer min. 0,254 mm"
+	(constraint hole_clearance (min 0.254mm)))
+
+(rule "JLCPCB nur Durchgangs-Vias"
+	(constraint disallow buried_via micro_via))
+
+(rule "JLCPCB Siebdruck Strichstaerke min. 0,15 mm"
+	(condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'")
+	(constraint text_thickness (min 0.15mm)))
+
+(rule "JLCPCB Siebdruck Schrifthoehe min. 1,0 mm"
+	(condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'")
+	(constraint text_height (min 1.0mm)))
+
+# 230 V: Abstand zu allem anderen Kupfer mindestens 1,5 mm. Die Netze sind hier namentlich aufgefuehrt und nicht ueber
+# die Netzklasse Netz230V, weil KiCad die Netzklassen-Zuordnung im .kicad_pro beim Speichern verlieren kann.
+# Kriechstrecken zur Kleinspannung sichern Schlitz und Sperrflaechen.
+(rule "230 V Abstand min. 1,5 mm"
+	(condition "A.NetName == '/L' || A.NetName == '/L_F' || A.NetName == '/N' || A.NetName == '/BYP_S' || A.NetName == '/BYP_W' || A.NetName == '/K3_COM' || A.NetName == '/K3_NO' || A.NetName == '/K4_COM' || A.NetName == '/K4_NO' || B.NetName == '/L' || B.NetName == '/L_F' || B.NetName == '/N' || B.NetName == '/BYP_S' || B.NetName == '/BYP_W' || B.NetName == '/K3_COM' || B.NetName == '/K3_NO' || B.NetName == '/K4_COM' || B.NetName == '/K4_NO'")
+	(constraint clearance (min 1.5mm)))
+
+# GND-Pads, an denen zwischen den Leiterbahnen keine zwei Waermefallen-Stege Platz finden, voll anbinden:
+# USB-C J14 (0,3-mm-Pads im 0,5-mm-Raster), KK-Stecker J4/J6, UART J16, C2 am Netzteil.
+# Elektrisch unkritisch (alle per Bahn/Via verbunden); beim Handloeten von J4/J6/J16 etwas mehr Hitze geben.
+(rule "GND-Pads voll an die Flaeche"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.Parent == 'J14' || A.Parent == 'J4' || A.Parent == 'J6' || A.Parent == 'J16' || A.Parent == 'C2')")
+	(constraint zone_connection solid))

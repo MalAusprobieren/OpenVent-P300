@@ -1,8 +1,8 @@
 # Relais (Finder 34.51, Treiber MMBT3904). Alle beim Start aus.
 #   K1 IO16 → J2 Pin 3 Bypass "Sommer" (öffnen)
 #   K2 IO17 → J2 Pin 4 Bypass "Winter" (schließen)     K1/K2 NIE gleichzeitig (interlock)
-#   K3 IO4  → J3 Pin 1–4 potentialfrei (Zusatz-/Störmeldeausgang, optional bestückt)
-#   K4 IO2  → J3 Pin 3–6 potentialfrei (optional bestückt; IO2 = Strapping-Pin, Basis-Pulldown hält low)
+#   K3 IO18 → J3 Pin 1–4 potentialfrei (Zusatz-/Störmeldeausgang, optional bestückt)
+#   K4 IO21 → J3 Pin 3–6 potentialfrei (optional bestückt)
 # PRÜFEN: Laufzeit des Bypass-Stellmotors.
 
 substitutions:
@@ -26,14 +26,12 @@ switch:
   - platform: gpio
     id: k3
     name: "Relais K3 (J3 1-4)"
-    pin: GPIO4
+    pin: GPIO18
     restore_mode: ALWAYS_OFF
   - platform: gpio
     id: k4
     name: "Relais K4 (J3 3-6)"
-    pin:
-      number: GPIO2
-      ignore_strapping_warning: true
+    pin: GPIO21
     restore_mode: ALWAYS_OFF
 
 cover:

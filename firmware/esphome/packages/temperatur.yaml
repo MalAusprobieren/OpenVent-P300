@@ -1,18 +1,16 @@
-# NTC T1–T4 über MCP3208 (SPI: IO18 SCK, IO19 MISO, IO23 MOSI, IO5 CS).
+# NTC T1–T4 über MCP3208 (SPI: IO12 SCK, IO13 MISO, IO14 MOSI, IO15 CS).
 # Schaltung je Fühler: 3V3 – 2,7 kΩ – Messpunkt (100 nF) – NTC – GND, Vref = 3,3 V (ratiometrisch).
 # Kennlinie laut Handbuch: 8790 Ω @ 0 °C, 3372 Ω @ 20 °C, 1764 Ω @ 35 °C (≈ 2,7 kΩ @ 25 °C, B ≈ 3850 K).
 
 spi:
-  clk_pin: GPIO18
-  miso_pin: GPIO19
-  mosi_pin: GPIO23
+  clk_pin: GPIO12
+  miso_pin: GPIO13
+  mosi_pin: GPIO14
 
 # ESPHome-Komponente mcp3204 unterstützt auch den MCP3208 (gleiches Protokoll, Kanäle 0–7).
 mcp3204:
   - id: adc
-    cs_pin:
-      number: GPIO5
-      ignore_strapping_warning: true
+    cs_pin: GPIO15
     reference_voltage: 3.3V
 
 sensor:

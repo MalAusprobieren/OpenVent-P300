@@ -6,7 +6,7 @@
 Unterseite mit allen 230-V-Lötstellen ab. Im Gerät wird die Wanne nicht gebraucht, die Platine sitzt dort auf
 den Original-Befestigungen.
 
-**Die Oberseite bleibt offen.** Mini-Fit-Stecker, Sicherung, Relaiskontakte und HLK-PM01 führen Netzspannung.
+**Die Oberseite bleibt offen.** Mini-Fit-Stecker, Sicherung, Relaiskontakte und das Netzteil führen Netzspannung.
 Netzstecker ziehen, bevor du dort etwas anfasst.
 
 - Modell: [`bodenwanne.scad`](bodenwanne.scad) (OpenSCAD, parametrisch). STL erzeugen mit

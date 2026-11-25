@@ -23,9 +23,12 @@ def build(folder, proj):
     with open(os.path.join(d, proj + "-pos.csv"), newline="", encoding="utf-8") as f:
         pos = {r["Ref"]: r for r in csv.DictReader(f)}
 
-    groups, smt, hand = {}, [], []
+    groups, smt, hand, dnp = {}, [], [], []
     for r in bom:
         refs = [x.strip() for x in r["Refs"].replace(";", ",").split(",") if x.strip()]
+        if r.get("DNP", "").strip():          # im Schaltplan als "nicht bestuecken" markiert
+            dnp += refs
+            continue
         code = BY_VAL_FP.get((r["Value"], r["Footprint"]))
         for ref in refs:
             (smt if code else hand).append(ref)
@@ -53,7 +56,8 @@ def build(folder, proj):
         for fn in sorted(os.listdir(gdir)):
             if fn.endswith(".drl") or any(k in fn for k in KEEP):
                 z.write(os.path.join(gdir, fn), fn)
-    print(f"{proj}: {len(smt)} Teile JLCPCB ({len(groups)} Positionen), von Hand: {' '.join(sorted(hand))}")
+    print(f"{proj}: {len(smt)} Teile JLCPCB ({len(groups)} Positionen), von Hand: {' '.join(sorted(hand))}"
+          + (f"; unbestueckt: {' '.join(sorted(dnp))}" if dnp else ""))
 
 
 for folder, proj in BOARDS.items():

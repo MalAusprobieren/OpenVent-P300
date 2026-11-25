@@ -22,3 +22,6 @@ _autosave-*
 # Python / OpenSCAD
 __pycache__/
 *.pyc
+
+# lokale Zwischenstaende/Hilfsskripte beim Layouten
+_arbeitsstand/

@@ -1,9 +1,9 @@
-# Avent P300 – Ersatzsteuerung mit ESP32
+# OpenVent P300 – ESP32-Ersatzsteuerung für die Pluggit Avent P300
 
-Offene Ersatzsteuerung für die Lüftungsanlage **Pluggit Avent P300** (Wohnraumlüftung mit Wärmerückgewinnung).
+**OpenVent P300** ist eine offene Ersatzsteuerung für die Lüftungsanlage **Pluggit Avent P300** (Wohnraumlüftung mit Wärmerückgewinnung).
 Die Platine passt mechanisch und elektrisch an die Stelle der Original-Steuerung: gleiche Maße (80 × 127 mm),
 gleiche Befestigung, gleiche Stecker (Molex Mini-Fit Jr. für 230 V, KK-254 für Kleinspannung) in gleicher Lage.
-Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in Home Assistant.
+Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden in Home Assistant.
 
 > ⚠️ **Lebensgefahr durch Netzspannung.** Die Platine führt und schaltet 230 V. Bitte vor jeder Verwendung den
 > Abschnitt [Sicherheitshinweise und Haftungsausschluss](#sicherheitshinweise-und-haftungsausschluss) lesen.
@@ -13,7 +13,7 @@ Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in
 
 | Ordner | Inhalt |
 |---|---|
-| [`hardware/hauptplatine/`](hardware/hauptplatine/README.md) | KiCad-Projekt der Steuerplatine: ESP32-DevKitC, 2 Lüfter (PWM/Tacho), 4 NTC über MCP3208, Bypass-Relais, 2 potentialfreie Relais, HLK-PM01, Status-LEDs |
+| [`hardware/hauptplatine/`](hardware/hauptplatine/README.md) | KiCad-Projekt der Steuerplatine: ESP32-S3-Modul (externe Antenne), USB-C, 2 Lüfter (PWM/Tacho), 4 NTC über MCP3208, Bypass-Relais, 2 potentialfreie Relais, Mean-Well-Netzteil, Status-LEDs |
 | [`hardware/drucksensor/`](hardware/drucksensor/README.md) | Ersatz für die Drucksensorplatine: 2 × Sensirion SDP810 an I²C, ohne Mikrocontroller |
 | [`hardware/bodenwanne/`](hardware/bodenwanne/README.md) | optionale 3D-gedruckte Bodenwanne für den Betrieb auf dem Tisch |
 | [`hardware/fertigung/`](hardware/hauptplatine/README.md#fertigung-bei-jlcpcb) | Gerber, Stückliste und Bestückungsdaten für JLCPCB |
@@ -23,7 +23,8 @@ Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in
 
 ## Stand
 
-- Schaltpläne fertig (ERC ohne Fehler), Leiterplatten geroutet (DRC ohne Fehler), Fertigungsdaten erzeugt.
+- Schaltpläne fertig (ERC ohne Fehler), beide Leiterplatten geroutet (DRC ohne Fehler, Hauptplatine v1.0 mit
+  ESP32-S3-Modul), Fertigungsdaten für JLCPCB erzeugt.
 - **Noch nicht gefertigt und nicht am Gerät getestet.** Offene Punkte stehen in den READMEs der Platinen
   („Annahmen, die vor dem Bestellen geprüft werden müssen“).
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
@@ -39,7 +40,7 @@ Gesteuert wird mit einem ESP32 und [ESPHome](https://esphome.io), eingebunden in
 
 **Ohne 230 V:** Die Platine kann auch nur mit 5 V aus einem Steckernetzteil laufen, dann ohne Netzteilmodul,
 Sicherung und Relais. Die Sommerbypassklappe funktioniert dann nicht, und die Lüfter müssen im Gerät anders mit
-Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/README.md#5-v-variante-ohne-230-v-teil--geplant).
+Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/README.md#5-v-variante-ohne-230-v-teil).
 
 ## Werkzeuge
 

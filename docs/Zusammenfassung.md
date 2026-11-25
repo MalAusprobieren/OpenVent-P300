@@ -47,15 +47,16 @@ Fehler 01–08 (Liste im Handbuch S. 24–26).
 
 ## Entwurf Ersatzplatine
 
-Stand 2026-11-21, Details in [`hardware/hauptplatine/README.md`](../hardware/hauptplatine/README.md).
+Stand 2026-11-25 (v1.0), Details in [`hardware/hauptplatine/README.md`](../hardware/hauptplatine/README.md).
 
-- ESP32-DevKitC auf Buchsenleisten, HLK-PM01 (230 V → 5 V, 3 W), MCP3208 für die NTC, 4 × Finder 34.51
+- ESP32-S3-WROOM-1U-N8 direkt auf der Platine (externe Antenne, USB-C zum Flashen), Mean Well IRM-05-5
+  (230 V → 5 V, 5 W), MCP3208 für die NTC, 4 × Finder 34.51
   (K1/K2 Bypass, K3/K4 potentialfrei an J3, optional), Status-LEDs, Stecker wie Original (Mini-Fit Jr., KK-254).
 - **Lüfter-Treiber, je Lüfter:** GPIO → 4,7 kΩ → MMBT3904 (Pull-down 10 kΩ an Basis) → 47 kΩ Pull-up auf die roten 10 V
   des Lüfters → HEF4093 (Eingänge zusammen) → 470 Ω → gelb, 100 kΩ Pull-down. Der Schmitt-Trigger macht die Stufe
   nicht invertierend, sodass der Lüfter beim ESP-Reset **aus** bleibt (nur Transistor + Pull-up würde Vollgas geben).
 - **Keine galvanische Trennung am Lüfter nötig** (Steuerseite SELV). 230 V und Kleinspannung sind durch einen
-  L-förmigen Frässchlitz und Sperrflächen getrennt (Kriechstrecke > 8 mm).
+  L-förmigen Frässchlitz und Sperrflächen getrennt (Kriechstrecke ≥ 8 mm, auch um das Schlitzende am Steg).
 - Tacho: Pull-up auf 3,3 V, ESP32 `pulse_counter` (≤ 53 Hz).
 - Drucksensoren: neue Platine mit 2 × SDP810 an I²C ([`hardware/drucksensor/`](../hardware/drucksensor/README.md)).
 - Firmware: [`firmware/esphome/`](../firmware/esphome/README.md).
@@ -64,7 +65,7 @@ Stand 2026-11-21, Details in [`hardware/hauptplatine/README.md`](../hardware/hau
 
 - Lüfter-Typenschild, Anlaufschwelle am gelben Eingang; PWM-Pegel/Frequenz am Original (Oszi).
 - Bypass-Motor (230 V laut Handbuch, Laufzeit, Endlagen?), Strombedarf der 10-V-Leitung.
-- DevKit-Pinbelegung am echten Teil gegenprüfen.
+- Abluft-Sensorplatine entwerfen.
 - Belegung von J3 (K3/K4) am Kabelbaum prüfen.
 - Platinen fertigen lassen und in Betrieb nehmen.
 
