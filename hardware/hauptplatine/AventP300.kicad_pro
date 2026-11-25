@@ -535,19 +535,45 @@
     },
     "net_colors": null,
     "netclass_assignments": {
-      "/L": "Netz230V",
-      "/L_F": "Netz230V",
-      "/N": "Netz230V",
-      "/BYP_S": "Netz230V",
-      "/BYP_W": "Netz230V",
-      "/K3_COM": "Netz230V",
-      "/K3_NO": "Netz230V",
-      "/K4_COM": "Netz230V",
-      "/K4_NO": "Netz230V",
-      "+3V3": "Versorgung",
-      "+5V": "Versorgung",
-      "GND": "Versorgung",
-      "/VBUS": "Versorgung"
+      "+3V3": [
+        "Versorgung"
+      ],
+      "+5V": [
+        "Versorgung"
+      ],
+      "/BYP_S": [
+        "Netz230V"
+      ],
+      "/BYP_W": [
+        "Netz230V"
+      ],
+      "/K3_COM": [
+        "Netz230V"
+      ],
+      "/K3_NO": [
+        "Netz230V"
+      ],
+      "/K4_COM": [
+        "Netz230V"
+      ],
+      "/K4_NO": [
+        "Netz230V"
+      ],
+      "/L": [
+        "Netz230V"
+      ],
+      "/L_F": [
+        "Netz230V"
+      ],
+      "/N": [
+        "Netz230V"
+      ],
+      "/VBUS": [
+        "Versorgung"
+      ],
+      "GND": [
+        "Versorgung"
+      ]
     },
     "netclass_patterns": []
   },

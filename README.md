@@ -15,6 +15,7 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 |---|---|
 | [`hardware/hauptplatine/`](hardware/hauptplatine/README.md) | KiCad-Projekt der Steuerplatine: ESP32-S3-Modul (externe Antenne), USB-C, 2 Lüfter (PWM/Tacho), 4 NTC über MCP3208, Bypass-Relais, 2 potentialfreie Relais, Mean-Well-Netzteil, Status-LEDs |
 | [`hardware/drucksensor/`](hardware/drucksensor/README.md) | Ersatz für die Drucksensorplatine: 2 × Sensirion SDP810 an I²C, ohne Mikrocontroller |
+| [`hardware/abluftsensor/`](hardware/abluftsensor/README.md) | optionale Sensorplatine für die Abluft an J13: SHT40 (Feuchte), SGP41 (VOC/NOx), SCD41 (CO₂), jeder Sensor optional |
 | [`hardware/bodenwanne/`](hardware/bodenwanne/README.md) | optionale 3D-gedruckte Bodenwanne für den Betrieb auf dem Tisch |
 | [`hardware/fertigung/`](hardware/hauptplatine/README.md#fertigung-bei-jlcpcb) | Gerber, Stückliste und Bestückungsdaten für JLCPCB |
 | [`firmware/esphome/`](firmware/esphome/README.md) | ESPHome-Konfiguration |

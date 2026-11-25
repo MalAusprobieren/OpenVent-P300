@@ -354,6 +354,11 @@ LCSC = {
     ("Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"): "C318884",  # Basic
     ("RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1U-N8", "AventP300:ESP32-S3-WROOM-1U_Drill0.3"): "C2980297",  # Extended
     ("Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"): "C165948",  # Extended
+    # Abluftsensor (Schaltplan per KiCad-MCP angelegt, nicht generiert; Eintraege fuer gen_jlcpcb.py)
+    ("Device:R", "4.7", FP_R): "C17675",         # Basic, 4,7 Ohm (0805W8F470KT5E = 4R70)
+    ("Sensor_Humidity:SHT4x", "SHT40-AD1B", "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"): "C2909890",  # Extended
+    ("Connector_Generic:Conn_01x07", "SGP41-D-R4", "Abluftsensor:Sensirion_SGP41_DFN-6_2.44x2.44mm_P0.8mm"): "C3659325",  # Extended
+    ("Sensor_Gas:SCD40-D-R2", "SCD41-D-R2", "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm"): "C3659294",  # Extended, teuer
 }
 
 
