@@ -1,7 +1,7 @@
 // Bodenwanne für die Hauptplatine Avent P300 (optional, nur für den Betrieb auf dem Tisch)
 //
-// Die Platine (127 x 80 mm, 4 x M4 in den Ecken, Mitte 5 mm vom Rand) liegt auf vier Domen und wird mit
-// M4-Schrauben von oben durchgeschraubt; die Muttern sitzen in Sechskanttaschen im Boden. Die Wanne deckt die
+// Die Platine (128 x 80 mm, 4 Bohrungen 3,5 mm in den Ecken, Mitte 5 mm vom Rand) liegt auf vier Domen und wird mit
+// M3-Schrauben von oben durchgeschraubt; die Muttern sitzen in Sechskanttaschen im Boden. Die Wanne deckt die
 // Unterseite mit allen 230-V-Lötstellen ab und reicht seitlich bis über die Platinenkante.
 // Oben bleibt die Platine offen (Stecker, ESP32, Sicherung zugänglich) - 230 V an der Oberseite nicht berühren!
 //
@@ -9,7 +9,7 @@
 // Export: openscad -o bodenwanne.stl bodenwanne.scad
 
 /* [Platine] */
-pcb_l = 127;          // Länge (x)
+pcb_l = 128;          // Länge (x)
 pcb_b = 80;           // Breite (y)
 pcb_d = 1.6;          // Dicke
 loch_rand = 5;        // Lochmitte vom Rand
@@ -24,9 +24,9 @@ ecke_r = 3;
 
 /* [Befestigung] */
 dom_d = 8.5;
-schraube_d = 4.4;     // M4 Durchgang
-mutter_sw = 7.0;      // M4-Mutter Schlüsselweite
-mutter_h = 3.4;
+schraube_d = 3.4;     // M3 Durchgang
+mutter_sw = 5.7;      // M3-Mutter Schlüsselweite 5,5 + Spiel
+mutter_h = 2.6;
 
 /* [Lüftung unter dem Netzteil Mean Well IRM-05-5] */
 lueftung = true;
@@ -70,7 +70,7 @@ module wanne() {
 
 difference() {
     wanne();
-    // Sechskanttaschen für M4-Muttern von unten
+    // Sechskanttaschen für M3-Muttern von unten
     for (p = loecher()) translate([p[0], p[1], -0.01])
         cylinder(d = mutter_sw / cos(30), h = mutter_h, $fn = 6);
     // Kennzeichnung im Boden

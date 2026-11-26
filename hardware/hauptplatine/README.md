@@ -3,8 +3,8 @@
 > ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
 `AventP300.kicad_pro` öffnen (KiCad 10). Schaltplan: `AventP300.kicad_sch` (ERC: 0 Meldungen).
-Leiterplatte `AventP300.kicad_pcb`: **80 × 127 mm wie das Original**, 4 × M4 in den Ecken (Mittelpunkt 5 mm von
-beiden Rändern). Im Editor quer liegend (127 × 80 mm, gegenüber dem Foto 90° gegen den Uhrzeigersinn gedreht:
+Leiterplatte `AventP300.kicad_pcb`: **80 × 128 mm wie das Original** (nachgemessen), 4 Bohrungen 3,5 mm für M3 in den Ecken, Lochraster 118 × 70 mm (Mittelpunkt 5 mm von
+beiden Rändern). Im Editor quer liegend (128 × 80 mm, gegenüber dem Foto 90° gegen den Uhrzeigersinn gedreht:
 230 V oben rechts, Stecker J4–J13 links).
 
 **Stand 2026-11-24:** komplett verdrahtet (230 V von Hand), DRC ohne Fehler und ohne offene Verbindungen — nur die

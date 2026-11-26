@@ -11681,7 +11681,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "3,5 mm"
 			(at 25.4 76.835 0)
 			(effects
 				(font
@@ -11689,7 +11689,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.5mm"
 			(at 25.4 80.01 0)
 			(effects
 				(font
@@ -11742,7 +11742,7 @@
 				)
 			)
 		)
-		(property "Value" "M4 Kontakt"
+		(property "Value" "3,5 mm Kontakt"
 			(at 50.8 75.565 0)
 			(effects
 				(font
@@ -11750,7 +11750,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4_Pad_Via"
+		(property "Footprint" "MountingHole:MountingHole_3.5mm_Pad_Via"
 			(at 50.8 80.01 0)
 			(effects
 				(font
@@ -11827,7 +11827,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "3,5 mm"
 			(at 76.2 76.835 0)
 			(effects
 				(font
@@ -11835,7 +11835,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.5mm"
 			(at 76.2 80.01 0)
 			(effects
 				(font
@@ -11888,7 +11888,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "3,5 mm"
 			(at 101.6 76.835 0)
 			(effects
 				(font
@@ -11896,7 +11896,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.5mm"
 			(at 101.6 80.01 0)
 			(effects
 				(font
@@ -31634,7 +31634,7 @@
 		)
 		(uuid "8689ff90-fdb3-5186-b6fb-e67ffb03ffc2")
 	)
-	(text "H1-H4: M4 in den Ecken, Mittelpunkt 5 mm von beiden Raendern (Platine 80 x 127 mm wie Original)."
+	(text "H1-H4: Bohrung 3,5 mm in den Ecken, Lochraster 118 x 70 mm, Mittelpunkt 5 mm von beiden Raendern (Platine 128 x 80 mm, nachgemessen)."
 		(exclude_from_sim no)
 		(at 15 88 0)
 		(effects

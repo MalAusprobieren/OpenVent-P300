@@ -1,7 +1,7 @@
 # OpenVent P300 – ESP32-Ersatzsteuerung für die Pluggit Avent P300
 
 **OpenVent P300** ist eine offene Ersatzsteuerung für die Lüftungsanlage **Pluggit Avent P300** (Wohnraumlüftung mit Wärmerückgewinnung).
-Die Platine passt mechanisch und elektrisch an die Stelle der Original-Steuerung: gleiche Maße (80 × 127 mm),
+Die Platine passt mechanisch und elektrisch an die Stelle der Original-Steuerung: gleiche Maße (80 × 128 mm),
 gleiche Befestigung, gleiche Stecker (Molex Mini-Fit Jr. für 230 V, KK-254 für Kleinspannung) in gleicher Lage.
 Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden in Home Assistant.
 

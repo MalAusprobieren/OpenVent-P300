@@ -95,11 +95,11 @@ S.add("D1", "Diode:1N5819", "SS34", FP_SMA, U(112), 40, {"1": "+5V", "2": "VBUS"
       desc="USB-VBUS -> +5V; verhindert Rueckspeisung vom Netzteil in den USB-Host")
 for i, x in enumerate((U(10), U(20), U(30), U(40)), start=1):
     if i == 2:  # H2 liegt im Geraet auf Metall/Schutzleiter (wie Original): Kontakt ueber R||C nach GND
-        S.add("H2", "Mechanical:MountingHole_Pad", "M4 Kontakt", "MountingHole:MountingHole_4.3mm_M4_Pad_Via", x, 80,
+        S.add("H2", "Mechanical:MountingHole_Pad", "3,5 mm Kontakt", "MountingHole:MountingHole_3.5mm_Pad_Via", x, 80,
               {"1": "CHASSIS"}, desc="Montageloch mit Kontakt zum Geraetegehaeuse")
     else:
-        S.add(f"H{i}", "Mechanical:MountingHole", "M4", "MountingHole:MountingHole_4.3mm_M4", x, 80, {})
-S.note(15, 88, "H1-H4: M4 in den Ecken, Mittelpunkt 5 mm von beiden Raendern (Platine 80 x 127 mm wie Original).", 1.27)
+        S.add(f"H{i}", "Mechanical:MountingHole", "3,5 mm", "MountingHole:MountingHole_3.5mm", x, 80, {})
+S.note(15, 88, "H1-H4: Bohrung 3,5 mm in den Ecken, Lochraster 118 x 70 mm, Mittelpunkt 5 mm von beiden Raendern (Platine 128 x 80 mm, nachgemessen).", 1.27)
 S.note(15, 92, "Tuerkontakt (weisser Unterbrecher) sitzt extern in der Zuleitung vor J1 (Verdrahtungsplan S. 28).", 1.27)
 S.note(15, 96, "D1: USB-C (J14) speist ueber D1 in +5V ein; Netzteil und USB duerfen gleichzeitig angeschlossen sein.", 1.27)
 S.flags += [("V10_1", 150, 72), ("VBUS", 300, 22)]

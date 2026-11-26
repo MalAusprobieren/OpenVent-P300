@@ -36,10 +36,10 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D17","KT-0805Y","LED_0805_2012Metric",210.600000,-173.600000,0.000000,top
 "D18","KT-0805Y","LED_0805_2012Metric",214.600000,-173.600000,0.000000,top
 "F1","T2A 250V","Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open",223.000000,-117.600000,180.000000,top
-"H1","M4","MountingHole_4.3mm_M4",105.000000,-175.000000,0.000000,top
-"H2","M4 Kontakt","MountingHole_4.3mm_M4_Pad_Via",105.000000,-105.000000,0.000000,top
-"H3","M4","MountingHole_4.3mm_M4",222.000000,-175.000000,0.000000,top
-"H4","M4","MountingHole_4.3mm_M4",222.000000,-105.000000,0.000000,top
+"H1","3,5 mm","MountingHole_3.5mm",105.000000,-175.000000,0.000000,top
+"H2","3,5 mm Kontakt","MountingHole_3.5mm_Pad_Via",105.000000,-105.000000,0.000000,top
+"H3","3,5 mm","MountingHole_3.5mm",223.000000,-175.000000,0.000000,top
+"H4","3,5 mm","MountingHole_3.5mm",223.000000,-105.000000,0.000000,top
 "J1","J1 230V AC","Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",207.200000,-109.750000,180.000000,top
 "J2","J2 230V Ausgang","Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",198.800000,-109.750000,180.000000,top
 "J3","J3 Relaisausgaenge","Molex_Mini-Fit_Jr_5566-06A_2x03_P4.20mm_Vertical",177.600000,-109.750000,180.000000,top
