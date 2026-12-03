@@ -1,6 +1,6 @@
 # OpenVent P300 – Drucksensorplatine (v1.0, digital, I²C)
 
-> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+> ⚠️ Netzspannung, nicht normgeprüft: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
 Ersatz für das Drucksensorboard V4 aus <https://www.mikrocontroller.net/topic/477458> (die V4-Unterlagen selbst
 liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sensoren, von K1 und der M4-Löcher

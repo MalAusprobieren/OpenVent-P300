@@ -1,15 +1,25 @@
 # OpenVent P300 – Steuerplatine (v1.0)
 
-> ⚠️ Netzspannung, ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
+> ⚠️ Netzspannung, nicht normgeprüft: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
 `AventP300.kicad_pro` öffnen (KiCad 10). Schaltplan: `AventP300.kicad_sch` (ERC: 0 Meldungen).
 Leiterplatte `AventP300.kicad_pcb`: **80 × 128 mm wie das Original** (nachgemessen), 4 Bohrungen 3,5 mm für M3 in den Ecken, Lochraster 118 × 70 mm (Mittelpunkt 5 mm von
 beiden Rändern). Im Editor quer liegend (128 × 80 mm, gegenüber dem Foto 90° gegen den Uhrzeigersinn gedreht:
 230 V oben rechts, Stecker J4–J13 links).
 
-**Stand 2026-11-24:** komplett verdrahtet (230 V von Hand), DRC ohne Fehler und ohne offene Verbindungen — nur die
-gewollte Courtyard-Überlappung J5/J6 und Siebdruck-Warnungen. Luft- und Kriechstrecken nachgemessen (siehe unten).
-Vor dem Bestellen noch die Tabelle „Annahmen“ am Gerät/Original abarbeiten.
+**Stand 2026-12-03: v1.0 gefertigt (JLCPCB, 2026-11-26 bestellt), bestückt und im Gerät eingebaut – läuft.**
+DRC ohne Fehler und ohne offene Verbindungen (nur die gewollte Courtyard-Überlappung J5/J6 und Siebdruck-Warnungen),
+Luft- und Kriechstrecken nachgemessen (siehe unten).
+
+Inbetriebnahme, wie sie gelaufen ist:
+1. Nur JLCPCB-bestückt, per USB-C versorgt: ESP32-S3 meldet sich als COM-Port, ESPHome per USB geflasht.
+2. WLAN, Home-Assistant-API (verschlüsselt) und OTA-Updates funktionieren; Pinbelegung der Firmware gegen das
+   Modul-Symbol geprüft.
+3. Relais-Ansteuerung (LEDs K1–K4 schalten mit) und Lüfter-PWM an J4 gemessen.
+4. Handbestückung, Einbau ins Gerät, Betrieb.
+
+Der WLAN-Pigtail wird mit dem 3D-gedruckten [Antennenhalter](../antennenhalter/README.md) an der Platinenkante neben
+H1 befestigt.
 
 Die neue Drucksensorplatine (2 × SDP810, I²C) liegt in [`../drucksensor/`](../drucksensor/README.md).
 Fertigungsdaten für JLCPCB: [`../fertigung/`](#fertigung-bei-jlcpcb). Firmware: [`firmware/esphome/`](../../firmware/esphome/README.md).
@@ -212,7 +222,9 @@ Vor dem Bestellen Datenblatt und Verfügbarkeit prüfen.
 | J6 | 1 | KK 254 Stiftleiste 6-pol. | Molex **22-27-2061** | DigiKey WM4115-ND | 0,38 |
 | J4, J8 | 2 | KK 254 Stiftleiste 8-pol. | Molex **22-27-2081** | DigiKey WM4117-ND | 0,99 |
 | J12 | 0–1 | Stiftleiste 1 × 4, RM 2,54 (optional, I²C-Erweiterung) | beliebig | Meterware/Restposten | – |
-| – | 1 | WLAN-Antenne 2,4 GHz mit u.FL-(IPEX-MHF1-)Pigtail, Gehäusedurchführung | beliebig | Versandhandel | 3–5 |
+| – | 1 | Pigtail u.FL (IPEX MHF1) → RP-SMA Buchse, 0,1 m, Gehäusedurchführung | Onteck **IPEX-RP-SMA-100** | TME IPEX-RP-SMA-100 | – |
+| – | 0–1 | Verlängerung RP-SMA Stecker → RP-SMA Buchse, 0,5 m (optional) | **SMA-05-0.5** | TME SMA-05-0.5 | – |
+| – | 1 | WLAN-Antenne 2,4 GHz, Anschluss RP-SMA **Stecker** | beliebig, z. B. Delock **12714** (kurz, 1,7–3,7 dBi) | TME DELOCK-12714 | 3–5 |
 | F1 | 1 | Sicherungshalter 5 × 20 mm, offen, für Leiterplatte | Schurter **0031.8201** | DigiKey (Schurter 0031.8201) | 1,21 |
 | – | 1 | Feinsicherung 5 × 20 mm, träge, **T 2 A** 250 V | beliebig (z. B. Schurter FST) | Versandhandel | 0,30 |
 | RV1 | 1 | Varistor 275 V AC, Scheibe 10 mm, RM 7,5 | TDK **S10K275** (B72210S0271K101) | DigiKey 495-3786-ND | 0,31 |
@@ -228,8 +240,11 @@ Hinweise:
 - **KK 254:** Die Original-Stecker sind codiert (fehlende Pins, z. B. J8 Pin 6). Passenden Pin an der Stiftleiste
   vor dem Einlöten herausziehen, sonst passt der Kabelbaumstecker nicht.
 - **Sicherung:** T 2 A ist ein Platzhalter (Original T 4 A); Wert nach dem tatsächlichen Strom der Lüfter wählen.
-- **Antenne:** Die Antenne gehört außerhalb des Blechgehäuses oder an eine Kunststoffstelle; Pigtail-Länge nach
-  Einbauort wählen.
+- **Antenne:** Die Antenne gehört außerhalb des Blechgehäuses. Kette: u.FL an der Platine → Pigtail (RP-SMA-Buchse
+  in der Gehäusewand) → optional Verlängerung → Antenne. Alles **RP-SMA**, nicht normales SMA — die Stecker lassen
+  sich verschrauben, haben aber keinen Kontakt im Innenleiter. Das dünne u.FL-Kabel kurz halten; Verlängerungen aus
+  dünnem Kabel (RG174/RG316, ca. 1,5–2 dB/m bei 2,4 GHz) höchstens 1–2 m, für mehr dickes Kabel (RG58, LMR-195).
+  Bezugsnummern TME am 2026-11-27 gesucht, Preise und Bestand nicht geprüft.
 
 Drucksensorplatine: siehe [`../drucksensor/README.md`](../drucksensor/README.md#einkaufsliste-von-hand-bestückte-teile).
 
@@ -244,14 +259,18 @@ Freerouting (Java 25); vorher bekam jedes SMD-GND-Pad ein Via zur unteren GND-Fl
 abgeschnittene Masseinseln mit zusätzlichen Vias angebunden. Freerouting verschmälert an Engstellen auf 75 % und
 hält die 230-V-Abstände nicht ein — deshalb **230 V nie automatisch routen**.
 
-## Annahmen, die vor dem Bestellen geprüft werden müssen
+## Annahmen aus dem Entwurf
+
+Die Platine läuft im Gerät. Die Punkte unten sind damit nicht automatisch alle einzeln bestätigt – wer nachbaut oder
+eine neue Revision plant, sollte sie weiterhin prüfen. Abweichungen, die beim Einbau auffallen, bitte hier eintragen.
+Erledigt: **Antenne** – Pigtail-Buchse sitzt im [Antennenhalter](../antennenhalter/README.md); **Platinenmaße** –
+128 × 80 mm, Bohrungen 3,5 mm im Raster 118 × 70 mm (vor der Bestellung nachgemessen).
 
 | Punkt | Warum |
 |---|---|
 | Mini-Fit-Ausrichtung J1/J2 | Rastnasen zum Rand. Lage von Pin 1 am Original vergleichen, sonst passt der Kabelbaum verdreht. |
 | KK-Stecker J4–J8 | Pin 1 wie auf dem Foto. Codierung (z. B. fehlender Pin 6 an J8) ist im Footprint nicht abgebildet. |
 | USB-C J14 | Lage am Platinenrand: die Buchse steht ≈ 0,15 mm über; im Gerät Zugänglichkeit prüfen. |
-| Antenne | Platz für die u.FL-Pigtail-Durchführung im Gerät. |
 | Lüfter-Stufe | Schaltung nach Forum ([`docs/Konzept.md`](../../docs/Konzept.md)), nicht nachgemessen. PWM-Pegel/Frequenz offen. Rot (+10 V) < 1,1 mA prüfen. |
 | NTC-Referenz | 2,7 kΩ nach Handbuch-Tabelle. Fühler am Gerät nachmessen. |
 | Bypass-Motor | 230 V laut Handbuch (J2 Pin 3/4/7), Strom/Endlagen ungeprüft. K1/K2 nie gleichzeitig (Software). |
@@ -264,7 +283,7 @@ hält die 230-V-Abstände nicht ein — deshalb **230 V nie automatisch routen**
 
 | Idee | Stand |
 |---|---|
-| Abluft-Sensorplatine | Anschluss J13 fertig; eigene kleine Platine (≈ 25 × 40 mm, SHT40/SGP41/SCD41, eigener 3,3-V-Regler, Pull-ups, Pufferelko) noch zu entwerfen. Firmware-Paket `abluft.yaml` ist vorbereitet. |
+| Abluft-Sensorplatine | Entworfen: [`../abluftsensor/`](../abluftsensor/README.md) (45 × 25 mm, SHT40/SGP41/SCD41) an J13; Firmware-Paket `abluft.yaml`. |
 
 ## Nicht enthalten (Original-Funktionen)
 

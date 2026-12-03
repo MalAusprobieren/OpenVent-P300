@@ -7,7 +7,7 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 
 > ⚠️ **Lebensgefahr durch Netzspannung.** Die Platine führt und schaltet 230 V. Bitte vor jeder Verwendung den
 > Abschnitt [Sicherheitshinweise und Haftungsausschluss](#sicherheitshinweise-und-haftungsausschluss) lesen.
-> Das Projekt ist ein **ungeprüfter Entwurf** und kein fertiges Produkt.
+> Das Projekt ist ein **Hobby-Entwurf ohne Normprüfung** und kein fertiges Produkt.
 
 ## Was ist drin
 
@@ -17,6 +17,7 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 | [`hardware/drucksensor/`](hardware/drucksensor/README.md) | Ersatz für die Drucksensorplatine: 2 × Sensirion SDP810 an I²C, ohne Mikrocontroller |
 | [`hardware/abluftsensor/`](hardware/abluftsensor/README.md) | optionale Sensorplatine für die Abluft an J13: SHT40 (Feuchte), SGP41 (VOC/NOx), SCD41 (CO₂), jeder Sensor optional |
 | [`hardware/bodenwanne/`](hardware/bodenwanne/README.md) | optionale 3D-gedruckte Bodenwanne für den Betrieb auf dem Tisch |
+| [`hardware/antennenhalter/`](hardware/antennenhalter/README.md) | 3D-gedruckter Halter für die WLAN-Antennenbuchse (waagerecht, mit Mutterntasche), wird neben H1 auf die Platinenkante geklemmt |
 | [`hardware/fertigung/`](hardware/hauptplatine/README.md#fertigung-bei-jlcpcb) | Gerber, Stückliste und Bestückungsdaten für JLCPCB |
 | [`firmware/esphome/`](firmware/esphome/README.md) | ESPHome-Konfiguration |
 | [`docs/`](docs/) | Analyse der Original-Steuerung, Lüfter, Fehlersuche, Konzept |
@@ -24,10 +25,11 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 
 ## Stand
 
-- Schaltpläne fertig (ERC ohne Fehler), beide Leiterplatten geroutet (DRC ohne Fehler, Hauptplatine v1.0 mit
-  ESP32-S3-Modul), Fertigungsdaten für JLCPCB erzeugt.
-- **Noch nicht gefertigt und nicht am Gerät getestet.** Offene Punkte stehen in den READMEs der Platinen
-  („Annahmen, die vor dem Bestellen geprüft werden müssen“).
+- **Hauptplatine v1.0 ist gefertigt, im Gerät eingebaut und läuft** (Stand 2026-12-03); Inbetriebnahme im
+  [README der Hauptplatine](hardware/hauptplatine/README.md). Firmware-Updates gehen per WLAN (OTA).
+- Drucksensor- und Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
+- Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den
+  READMEs der Platinen („Annahmen aus dem Entwurf“).
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
 
 ## Nachbauen
@@ -60,7 +62,7 @@ Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/READ
    und jede Inbetriebnahme. Vor Arbeiten am Gerät: freischalten, gegen Wiedereinschalten sichern,
    Spannungsfreiheit feststellen.
 2. **Kein geprüftes Produkt.** Die Unterlagen sind ein Hobby-Entwurf zu Informations- und Entwicklungszwecken.
-   Schaltung, Leiterplatte und Firmware sind nicht gefertigt, nicht am Gerät getestet und weder nach den
+   Schaltung, Leiterplatte und Firmware sind nur als Einzelstück aufgebaut und im eigenen Gerät erprobt, aber weder nach den
    einschlägigen Normen geprüft noch zertifiziert. Es gibt **keine CE-Kennzeichnung** und keine
    Konformitätserklärung. Wer daraus ein Gerät baut oder in Betrieb nimmt, ist selbst Hersteller bzw. Betreiber
    im Sinne der Gesetze und für Sicherheit, Normenkonformität (u. a. Niederspannungs- und EMV-Richtlinie) und
