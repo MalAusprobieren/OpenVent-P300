@@ -54,8 +54,8 @@ S.note(100, 125, "Beide SDP810 haben die feste Adresse 0x25 -> getrennte Kanaele
 # Sensoren mit Pull-ups und Entkopplung je Kanal
 for i, x in ((1, 210), (2, 270)):
     S.add(f"S{i}", "Connector_Generic:Conn_01x04", "SDP810-500Pa", FP_SDP, x, 100,
-          {"1": f"SCL_S{i}", "2": "+3V3", "3": "GND", "4": f"SDA_S{i}"},
-          desc="Sensirion SDP810-500Pa, Pins 1 SCL, 2 VDD, 3 GND, 4 SDA; I2C 0x25; von Hand loeten")
+          {"1": f"SCL_S{i}", "2": "+3V3", "3": "GND", "4": f"SDA_S{i}"}, dnp=True,
+          desc="Sensirion SDP810-500Pa, Pins 1 SCL, 2 VDD, 3 GND, 4 SDA; I2C 0x25; unbestueckt, von der alten Platine umsetzen")
     R("4.7k", "+3V3", f"SDA_S{i}", x - 25, 70)
     R("4.7k", "+3V3", f"SCL_S{i}", x - 15, 70)
     C("100n", "+3V3", "GND", x + 15, 70)

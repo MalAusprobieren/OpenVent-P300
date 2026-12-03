@@ -14,6 +14,6 @@
 "R5","4.7k","Resistor_SMD:R_0805_2012Metric","1",""
 "R6","4.7k","Resistor_SMD:R_0805_2012Metric","1",""
 "R7","4.7k","Resistor_SMD:R_0805_2012Metric","1",""
-"S1","SDP810-500Pa","Drucksensor:Sensirion_SDP81x","1",""
-"S2","SDP810-500Pa","Drucksensor:Sensirion_SDP81x","1",""
+"S1","SDP810-500Pa","Drucksensor:Sensirion_SDP81x","1","yes"
+"S2","SDP810-500Pa","Drucksensor:Sensirion_SDP81x","1","yes"
 "U1","TCA9548APWR","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm","1",""

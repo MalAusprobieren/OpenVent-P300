@@ -3,7 +3,7 @@
 # ESPHome einen Fehler und die Status-LED blinkt:
 #   SHT40 (0x44)  Feuchte/Temperatur
 #   SGP41 (0x59)  VOC-/NOx-Index (nutzt Feuchte/Temperatur des SHT40 zur Kompensation)
-#   SCD41 (0x62)  CO₂ (photoakustisch)
+#   SCD41 (0x62)  CO₂ (photoakustisch) – standardmäßig NICHT bestückt, Block unten daher auskommentiert
 
 i2c:
   - id: bus_haupt
@@ -35,16 +35,17 @@ sensor:
       id: abluft_nox
       name: "Abluft NOx-Index"
 
-  - platform: scd4x
-    i2c_id: bus_haupt
-    update_interval: 60s
-    measurement_mode: periodic   # PRÜFEN: low_power_periodic spart Strom (≈ 3 mA statt 15 mA)
-    co2:
-      id: abluft_co2
-      name: "Abluft CO₂"
-    temperature:
-      name: "Abluft Temperatur (SCD41)"
-      internal: true
-    humidity:
-      name: "Abluft Feuchte (SCD41)"
-      internal: true
+  # SCD41 nur, wenn nachgerüstet:
+  # - platform: scd4x
+  #   i2c_id: bus_haupt
+  #   update_interval: 60s
+  #   measurement_mode: periodic   # PRÜFEN: low_power_periodic spart Strom (≈ 3 mA statt 15 mA)
+  #   co2:
+  #     id: abluft_co2
+  #     name: "Abluft CO₂"
+  #   temperature:
+  #     name: "Abluft Temperatur (SCD41)"
+  #     internal: true
+  #   humidity:
+  #     name: "Abluft Feuchte (SCD41)"
+  #     internal: true

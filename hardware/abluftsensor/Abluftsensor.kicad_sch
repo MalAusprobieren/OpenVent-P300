@@ -3051,6 +3051,16 @@
 		(hide yes)
 	)
 )
+	(property "DNP" "yes"
+	(id 2)
+	(at 236.22 76.2 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
 	(pin "10"
 	(uuid "f0832c1d-04e2-4fe1-83f6-652d8783751f")
 )

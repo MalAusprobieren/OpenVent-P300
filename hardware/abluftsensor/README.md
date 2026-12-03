@@ -3,13 +3,15 @@
 > ⚠️ Ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Die Sensorplatine selbst führt nur 5 V / 3,3 V, wird aber im Lüftungsgerät eingebaut.
 
 Kleine Sensorplatine (**45 × 25 mm**) für die Abluft, angeschlossen über ca. 30 cm Kabel an **J13** der Hauptplatine.
-Alle drei Sensoren sind optional, jeder kann beim Bestellen weggelassen werden:
+Alle drei Sensoren sind optional. **Standard: SHT40 und SGP41 bestückt, SCD41 (U4) nicht bestückt** – er kostet
+allein ca. 40–65 € und war bei JLCPCB/LCSC zuletzt nicht am Lager. Footprint und Entkopplung bleiben auf der
+Platine, der SCD41 kann später von Hand (Heißluft/Reflow) nachgerüstet werden.
 
 | Ref. | Sensor | misst | I²C | Bemerkung |
 |---|---|---|---|---|
 | U2 | Sensirion **SHT40-AD1B** | Temperatur, Feuchte | 0x44 | hinter einem Frässchlitz, thermisch vom Rest getrennt |
 | U3 | Sensirion **SGP41-D-R4** | VOC- und NOx-Index | 0x59 | nutzt Feuchte/Temperatur des SHT40 zur Kompensation |
-| U4 | Sensirion **SCD41-D-R2** | CO₂ (photoakustisch) | 0x62 | zieht bei jeder Messung kurz ca. 205 mA, deutlich das teuerste Teil |
+| U4 | Sensirion **SCD41-D-R2** | CO₂ (photoakustisch) | 0x62 | **nicht bestückt** (DNP); zieht bei jeder Messung kurz ca. 205 mA, deutlich das teuerste Teil |
 
 Schaltplan `Abluftsensor.kicad_sch` (ERC 0), Leiterplatte `Abluftsensor.kicad_pcb` (DRC 0 Fehler, 0 offen, nur
 Silkscreen-Warnungen). Beide wurden direkt in KiCad (über den KiCad-MCP-Server) angelegt, nicht per Skript – Änderungen
@@ -60,10 +62,12 @@ Nicht bestückte Sensoren dort auskommentieren.
 ## Fertigung
 
 Dateien in `../fertigung/abluftsensor/`, Vorgehen wie bei der Hauptplatine
-([Fertigung bei JLCPCB](../hauptplatine/README.md#fertigung-bei-jlcpcb)). JLCPCB bestückt 14 Teile:
-C1–C7, R1–R3, U1 (Basic) und U2 SHT40, U3 SGP41, U4 SCD41 (Extended). DFN/LGA-Gehäuse sind von Hand kaum lötbar –
-**wer einen Sensor nicht will, streicht ihn in der JLCPCB-Stückliste**, nicht nachträglich auslöten.
-In der Bestückungsvorschau von JLCPCB die Drehlage von U1–U4 prüfen (Pin-1-Markierung).
+([Fertigung bei JLCPCB](../hauptplatine/README.md#fertigung-bei-jlcpcb)). JLCPCB bestückt 13 Teile:
+C1–C7, R1–R3, U1 (Basic) und U2 SHT40, U3 SGP41 (Extended). U4 SCD41 ist als „nicht bestücken“ markiert und
+steht nicht in der JLCPCB-Stückliste. Wer ihn doch will: DNP-Feld an U4 im Schaltplan entfernen, Stückliste neu
+exportieren und `tools/gen_jlcpcb.py` laufen lassen (LCSC C3659294, vorher Bestand prüfen). DFN/LGA-Gehäuse sind
+von Hand kaum lötbar – **wer einen Sensor nicht will, streicht ihn in der JLCPCB-Stückliste**, nicht nachträglich
+auslöten. In der Bestückungsvorschau von JLCPCB die Drehlage von U1–U3 prüfen (Pin-1-Markierung).
 
 Von Hand: J1, Kabel, Befestigung.
 
@@ -79,7 +83,5 @@ Von Hand: J1, Kabel, Befestigung.
 
 ## Offen / vor dem Bestellen prüfen
 
-- Der Bestückungsdruck unten („OpenVent P300 Abluft v1.0  CERN-OHL-S-2.0“) ist etwas zu lang und läuft am rechten
-  Rand ins Leere – in KiCad kürzen oder verschieben.
 - Montageort und Befestigung im Gerät sind noch nicht festgelegt (Lochabstand H1–H2 18 mm).
 - Platine ist größer als ursprünglich geplant (45 statt 40 mm), damit der SHT40 thermisch abgesetzt werden kann.

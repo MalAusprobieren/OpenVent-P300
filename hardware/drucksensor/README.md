@@ -10,7 +10,8 @@ liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sen
 TCA9548A direkt am ESP32 der neuen Steuerung (beide Sensoren haben die feste Adresse 0x25).
 
 Schaltplan `Drucksensor.kicad_sch` (ERC 0, erzeugt mit `tools/gen_drucksensor.py`), Leiterplatte
-`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 5 Silkscreen-Warnungen). Footprint der Sensoren:
+`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 5 Silkscreen-Warnungen), GND-Fläche auf beiden Lagen, um die M4-Löcher Ø ≈ 10 mm
+kupferfrei (Schraubenkopf/Scheibe). Footprint der Sensoren:
 `lib/Drucksensor.pretty/Sensirion_SDP81x` (aus Datenblatt Fig. 3, erzeugt mit `tools/gen_sdp81x_footprint.py`).
 
 Beschriftung: „OpenVent P300 / Drucksensor v1.0 / CERN-OHL-S-2.0 2026-11“ am linken Rand, Platzhalter
@@ -68,15 +69,18 @@ Das V4-Programm teilte den Rohwert durch 56 statt 60 (Korrektur für ≈ 1 m 4-m
 
 Siehe [`../hauptplatine/README.md`](../hauptplatine/README.md#fertigung-bei-jlcpcb), Abschnitt „Fertigung bei JLCPCB" — Dateien in `../fertigung/drucksensor/`.
 JLCPCB bestückt C1–C4, R1–R7 (Basic) und U1 TCA9548APWR (Extended). Von Hand: K1 und die beiden SDP810.
+S1/S2 sind im Schaltplan als „nicht bestücken“ markiert: die SDP810 werden von der bisherigen Drucksensorplatine
+(V4) übernommen. Wer keine hat, kauft sie neu (Einkaufsliste).
 
 ## Einkaufsliste: von Hand bestückte Teile
 
 | Ref. | Anz. | Teil | Hersteller-Nr. | Bezug (Beispiel) | ca. € |
 |---|---|---|---|---|---|
-| S1, S2 | 2 | Differenzdrucksensor ±500 Pa, I²C | Sensirion **SDP810-500PA** | DigiKey 1649-1074-ND | 29 |
-| K1 | 1 | Stiftleiste 1 × 4, RM 2,54 (z. B. TE 640456-4 wie V4) | beliebig | Versandhandel | 0,30 |
+| S1, S2 | 2 | Differenzdrucksensor ±500 Pa, I²C (entfällt, wenn von der V4-Platine übernommen) | Sensirion **SDP810-500PA** (1-101532-01) | TME SDP810-500PA, DigiKey 1649-1074-ND | 22–29 |
+| K1 | 1 | Stiftleiste 1 × 4, RM 2,54 (z. B. TE 640456-4 wie V4) | beliebig | TME 640456-4 | 0,30 |
 
-Preis/Verfügbarkeit Stand 2026-11-21 (digikey.de, netto, 1 Stück). Die SMD-Teile bestückt JLCPCB.
+Preis/Verfügbarkeit: DigiKey Stand 2026-11-21 (netto, 1 Stück); TME Stand 2026-12-03 (SDP810-500PA ab Lager,
+netto ca. 23 USD ab 20 Stück, bei 1 Stück etwas mehr). Die SMD-Teile bestückt JLCPCB.
 
 ## Vor dem Bestellen prüfen
 

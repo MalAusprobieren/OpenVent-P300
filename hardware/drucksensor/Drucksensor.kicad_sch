@@ -3570,6 +3570,16 @@
 				(hide yes)
 			)
 		)
+		(property "DNP" "yes"
+	(id 0)
+	(at 209.55 100.33 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
 		(pin "1"
 			(uuid "6c657ace-42dc-56ff-8ec9-b26ff632017d")
 		)
@@ -4421,6 +4431,16 @@
 				(hide yes)
 			)
 		)
+		(property "DNP" "yes"
+	(id 0)
+	(at 270.51 100.33 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
 		(pin "1"
 			(uuid "cf5c7a03-981b-5cd7-9de1-875c057dd1cc")
 		)
