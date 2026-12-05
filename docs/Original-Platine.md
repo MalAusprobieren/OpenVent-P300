@@ -42,7 +42,8 @@ Zusätzlich: schwarzer Reset-Taster auf der Platine, weißer Unterbrecherschalte
   an 12 V; Ausgang nach Abgleich ≈ 2 V. Genauer Typ unbekannt → am Gerät auslesen (Aufdruck,
   Datenblatt), dann ADC/Verstärkung festlegen.
 - **Fernbedienung entfällt.** Funk (J9) wird nicht nachgebaut; HA ersetzt sie, Wochenprogramm
-  läuft in HA.
+  läuft in HA. Wie das Funkmodul angebunden ist (Modbus RTU, 4800 Baud) und wie man es per Adapter an J15/J16
+  weiter nutzen könnte: [Fernbedienung.md](Fernbedienung.md) (ungetestet).
 
 ## Regelung, die der ESP32 nachbilden muss
 

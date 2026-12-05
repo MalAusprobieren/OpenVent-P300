@@ -288,5 +288,6 @@ Erledigt: **Antenne** – Pigtail-Buchse sitzt im [Antennenhalter](../antennenha
 ## Nicht enthalten (Original-Funktionen)
 
 J8: nur 0 V belegt — Luftqualität (2), Feuchte (4), 0–10 V Vorheizregister (5) und externer Volumenstrom (7)
-nicht beschaltet. J9 (Funkmodul) entfällt. J3 ist vorhanden (K3/K4), die Funktion legt die Software/HA fest.
+nicht beschaltet. J9 (Funkmodul) entfällt; Weiterbetrieb der Original-Fernbedienung über J15/J16 siehe
+[`docs/Fernbedienung.md`](../../docs/Fernbedienung.md) (Rekonstruktion, ungetestet). J3 ist vorhanden (K3/K4), die Funktion legt die Software/HA fest.
 Türkontakt sitzt extern in der Zuleitung vor J1.
