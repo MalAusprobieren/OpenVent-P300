@@ -192,6 +192,10 @@ der JLCPCB-Stückliste. Bestückt werden die Teile mit LCSC-Nummer (Tabelle in `
 Vor dem Bestellen im JLCPCB-Vorschaufenster die **Drehung** prüfen (SOT-23, SOD-123, SOIC und das Modul haben bei
 JLCPCB oft Versatz zur KiCad-Bibliothek) und Lagerbestand/Basic-Status nachsehen (LCSC-Nummern Stand 2026-11-22).
 
+**Auftragsnummer:** Alle Platinen tragen den Platzhalter `JLCJLCJLCJLC` auf der Unterseite. JLCPCB druckt die Nummer
+nur dann an diese Stelle, wenn im Bestellformular bei „Mark on PCB“ **„Order Number (Specify Position)“** gewählt ist.
+Sonst setzt JLCPCB die Nummer an eine beliebige Stelle und der Platzhalter bleibt als Text stehen.
+
 **Regeldatei:** `AventP300.kicad_dru` (erzeugt mit `tools/gen_jlcpcb_rules.py`) enthält die Grenzen der günstigen
 JLCPCB-Standardklasse (Bahn/Abstand 0,127 mm, Bohrung ≥ 0,3 mm, Restring, Bohrabstände, Rand 0,3 mm, Siebdruck).
 Der DRC prüft damit automatisch gegen die Fertigung. Zusätzlich: GND-Pads von J4, J6, J14, J16 und C2 sind voll
