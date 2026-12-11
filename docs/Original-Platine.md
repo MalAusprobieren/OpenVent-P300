@@ -21,7 +21,7 @@ unten ist **aus dem Handbuch, nicht am Gerät gemessen** — Pegel und Strombeda
 | J8 | 2, 4 | Luftqualität, Luftfeuchte (Hygrostat: potentialfrei gegen 12 V) |
 | J8 | 5 | Vorheizregister 0–10 V Ausgang |
 | J8 | 7, 8 | externe Volumenstromvorgabe 0–10 V (3 V = Stufe 1, 6 V = 2, 9 V = 3) / 0 V |
-| J9 | 1-4 | 12 V, Senden, Empfangen, 0 V (Funkmodul der Fernbedienung) |
+| J9 | 1, 3, 5, 7 | 12 V, Senden, Empfangen, 0 V (Funkmodul der Fernbedienung). Bauform 2 × 4 Wannenstecker RM 2,54; das Handbuch zählt nur die belegte Reihe als 1–4, Pins 2, 4, 6, 8 sind frei |
 
 Zusätzlich: schwarzer Reset-Taster auf der Platine, weißer Unterbrecherschalter oben am Gerät
 (trennt die interne Stromversorgung).

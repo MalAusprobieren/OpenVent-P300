@@ -28,6 +28,8 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 - **Hauptplatine v1.0 ist gefertigt, im Gerät eingebaut und läuft** (Stand 2026-12-03); Inbetriebnahme im
   [README der Hauptplatine](hardware/hauptplatine/README.md). Firmware-Updates gehen per WLAN (OTA).
 - Drucksensor- und Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
+- Fernbedienungs-Adapter: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt; Firmware dafür fehlt
+  ([docs/Fernbedienung.md](docs/Fernbedienung.md)).
 - Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den
   READMEs der Platinen („Annahmen aus dem Entwurf“).
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.

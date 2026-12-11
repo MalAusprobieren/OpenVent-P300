@@ -9,7 +9,7 @@ Aufruf:  python -I tools/gen_jlcpcb_rules.py
 import os
 
 BASE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware"))
-BOARDS = {"hauptplatine": "AventP300", "drucksensor": "Drucksensor", "abluftsensor": "Abluftsensor"}
+BOARDS = {"hauptplatine": "AventP300", "drucksensor": "Drucksensor", "abluftsensor": "Abluftsensor", "fernbedienung": "Fernbedienung"}
 
 RULES = r'''(version 1)
 

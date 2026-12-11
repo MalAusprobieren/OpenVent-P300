@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kicadsch import LCSC
 
 BASE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware", "fertigung"))
-BOARDS = {"hauptplatine": "AventP300", "drucksensor": "Drucksensor", "abluftsensor": "Abluftsensor"}
+BOARDS = {"hauptplatine": "AventP300", "drucksensor": "Drucksensor", "abluftsensor": "Abluftsensor", "fernbedienung": "Fernbedienung"}
 BY_VAL_FP = {(v, fp): c for (_lib, v, fp), c in LCSC.items()}
 # Gerber-Lagen, die JLCPCB braucht (Rest wie User/Fab/Courtyard weglassen)
 KEEP = ("F_Cu", "B_Cu", "F_Mask", "B_Mask", "F_Silkscreen", "B_Silkscreen", "F_Paste", "Edge_Cuts")

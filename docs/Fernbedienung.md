@@ -12,7 +12,7 @@ nicht. Wer es umsetzt: bitte Messwerte und Ergebnis hier nachtragen.
 | Funkmodul („Wireless Module“) im Gerät | Product 055807-067850, PN 4DTH0010P01V04E01, **Versorgung 12 V DC**, Software V03.08.01 (Typenschild) |
 | Fernbedienung | z. B. DTH-029255-04, PN 4DTH0011P01V04E06 [2] |
 | Funk | 868,4 MHz, Nordic nRF905 (GFSK/ShockBurst), Reichweite laut Handbuch ca. 30 m [2] |
-| Anschluss an der Original-Steuerung | **J9**: 1 = 12 V, 2 = Senden, 3 = Empfangen, 4 = 0 V (Handbuch, Verdrahtungsplan S. 28) |
+| Anschluss an der Original-Steuerung | **J9**, 2 × 4 Wannenstecker RM 2,54 (Foto der Original-Platine). Belegt ist nur die Reihe mit Pin 1: Pin 1 = 12 V, Pin 3 = Senden, Pin 5 = Empfangen, Pin 7 = 0 V; Pins 2, 4, 6, 8 sind frei. Das Handbuch (Verdrahtungsplan S. 28) zählt die belegte Reihe als „1–4“. **Nicht** auf eine 1 × 4-Leiste umstecken: Ein um eine Reihe oder Spalte versetzter Stecker legt 12 V an eine Datenleitung. |
 
 ## Wie die Fernbedienung angebunden ist
 
@@ -26,7 +26,8 @@ Version wie auf dem Typenschild oben, mit 02.00.03 dagegen nicht.
 | Parameter | Wert | Quelle, Sicherheit |
 |---|---|---|
 | Schnittstelle | UART, 4800 Baud, 8N1 | [1] Quelltext, sicher |
-| Pegel | 3,3 V, „kein 5-V-Arduino anschließen“ | [2] Behauptung, **nicht gemessen** |
+| Pegel | **3,3 V**: Funkmodul allein mit 12 V an Pin 1/7 versorgt, J9 Pin 5 („Empfangen“) gegen Pin 7 in Ruhe 3,19 V | gemessen (2026-12), bestätigt [2] („kein 5-V-Arduino anschließen“) |
+| Strombedarf Funkmodul | ca. 20 mA bei 12 V | gemessen (2026-12) |
 | Protokoll | Modbus RTU, Slave-Adresse 1, Funktion 0x03 (Lesen) und 0x10 (Schreiben), CRC-16/Modbus (Low-Byte zuerst) | [1] Quelltext und Testvektor, sicher |
 | Pausen | Frame-Ende nach 3,5 Zeichen (ca. 7 ms) | [1] |
 | Beispiel | `01 03 00 05 00 02 D4 0A` = lies Register 5–6 | [1] test.cpp |
@@ -60,25 +61,25 @@ Eine Fehlercode-Tabelle fehlt im Wiki. Aus einem Forumsbeitrag zu einer älteren
 verschmutzt, 21 = Drucksensor (S1 blinkt), 52 = Zuluftlüfter (S2 blinkt). Wo diese Codes im neuen Protokoll stehen, ist
 offen.
 
-## Anschluss an die OpenVent-Platine (Vorschlag)
+## Anschluss an die OpenVent-Platine: Adapterplatine
 
-Die Platine hat keinen J9. Es geht aber ohne neue Platine mit einem Adapterkabel:
+Die Hauptplatine hat keinen J9. Dafür gibt es die Aufsteckplatine
+[hardware/fernbedienung](../hardware/fernbedienung/README.md) (entworfen, noch nicht gefertigt und nicht getestet). Sie
+steckt auf **J15** (+5V, GND) und **J16** (GND, TX IO43, RX IO44) der Hauptplatine. Darauf sitzen:
 
-| Funkmodul (Kabel vom alten J9) | OpenVent |
-|---|---|
-| 12 V | Step-up-Modul 5 V → 12 V (z. B. MT3608, auf 12 V einstellen), Eingang von **J15** Pin 1 (+5V) und Pin 2 (GND). Strombedarf des Moduls unbekannt, vermutlich deutlich unter 100 mA. |
-| Senden / Empfangen | **J16** Pin 2 TX (IO43) und Pin 3 RX (IO44), über je 1 kΩ in Reihe. Welcher Draht wohin, vorher messen. |
-| 0 V | J16 Pin 1 (GND) |
+- ein Step-up MT3608 von 5 V auf ca. 12,4 V für das Funkmodul;
+- je 1 kΩ in Reihe in „Senden“ und „Empfangen“, sonst direkt an den ESP32, weil das Modul 3,3-V-Logik hat;
+- ein Wannenstecker 2 × 4 mit derselben Belegung wie J9, sodass das Originalkabel 1:1 passt.
 
-J15 und J16 sind unbestückt, also Stiftleisten einlöten. Der Logger der Firmware läuft über USB, UART0 an J16 ist frei.
+J15 und J16 sind auf der Hauptplatine unbestückt, also Stiftleisten einlöten. Der Logger der Firmware läuft über USB,
+UART0 an J16 ist frei.
 
-**Vorher an der Original-Steuerung messen** (Gerät offen, Elektrofachkraft, siehe Sicherheitshinweise):
-1. Spannung an J9 Pin 2 und Pin 3 gegen Pin 4 im Ruhezustand: Ruhepegel 3,3 V oder 5 V? Wer sendet (Oszilloskop
-   oder Logic-Analyzer an beiden Leitungen, dann eine Taste auf der Fernbedienung drücken)?
-2. Liegt der Pegel bei 5 V, braucht der ESP32-Eingang einen Spannungsteiler (z. B. 1 kΩ / 2 kΩ) oder einen Pegelwandler.
-3. Mitschnitt von 4800 8N1 auf beiden Leitungen. Damit lässt sich prüfen, welche Register das Funkmodul tatsächlich liest
+**Noch zu messen bzw. zu sichern**, wer eine funktionierende Original-Steuerung hat (Gerät offen, Elektrofachkraft,
+siehe Sicherheitshinweise):
+1. Wer sendet: Oszilloskop oder Logic-Analyzer an J9 Pin 3 und Pin 5, dann eine Taste auf der Fernbedienung drücken.
+2. Mitschnitt von 4800 8N1 auf beiden Leitungen. Damit lässt sich prüfen, welche Register das Funkmodul tatsächlich liest
    und schreibt.
-4. **Die Funkadresse sichern:** Register 5 und 6 auslesen (`01 03 00 05 00 02 D4 0A`, z. B. mit USB-UART-Adapter
+3. **Die Funkadresse sichern:** Register 5 und 6 auslesen (`01 03 00 05 00 02 D4 0A`, z. B. mit USB-UART-Adapter
    anstelle des Funkmoduls). Die Adresse steht im EEPROM der *alten* Steuerung. Liefert die neue Steuerung eine andere,
    erkennt das Funkmodul die gekoppelte Fernbedienung vermutlich nicht mehr. Wie ein neues Anlernen abläuft, ist unbekannt.
 
@@ -94,7 +95,8 @@ J15 und J16 sind unbestückt, also Stiftleisten einlöten. Der Logger der Firmwa
 
 ## Offene Punkte
 
-- J9-Pegel, Senderichtung, Strombedarf des Moduls: nicht gemessen.
+- Senderichtung nicht gemessen. Gemessen am Modul allein: Pegel 3,3 V (Pin 5 liegt in Ruhe auf 3,19 V, vermutlich
+  der Sendeausgang des Moduls) und Strombedarf ca. 20 mA bei 12 V.
 - Bedeutung von Stufe 9, Lage der Fehlercodes, Register für Filteranzeige.
 - Ob das Funkmodul eine nachgebaute Steuerung akzeptiert: Es gibt keinen dokumentierten Versuch. Bekannt ist nur, dass
   ein Proxy *zwischen* Modul und Original-Steuerung funktioniert [1].

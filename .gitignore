@@ -25,3 +25,7 @@ __pycache__/
 
 # lokale Zwischenstaende/Hilfsskripte beim Layouten
 _arbeitsstand/
+
+# Bestellungen (private Preise/Auftragsnummern) und Freerouting-Zwischendateien
+order_*.csv
+temp-freerouting.dsn

@@ -359,6 +359,10 @@ LCSC = {
     ("Sensor_Humidity:SHT4x", "SHT40-AD1B", "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"): "C2909890",  # Extended
     ("Connector_Generic:Conn_01x07", "SGP41-D-R4", "Abluftsensor:Sensirion_SGP41_DFN-6_2.44x2.44mm_P0.8mm"): "C3659325",  # Extended
     ("Sensor_Gas:SCD40-D-R2", "SCD41-D-R2", "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm"): "C3659294",  # Extended, teuer
+    # Fernbedienungs-Adapter (per KiCad-MCP angelegt)
+    ("Regulator_Switching:MT3608", "MT3608", "Package_TO_SOT_SMD:SOT-23-6"): "C84817",          # Extended
+    ("Device:L", "22u", "Inductor_SMD:L_Sunlord_SWPA5040S"): "C9391",                            # SXN SMNR5040-220MT, 1,4 A (pruefen)
+    ("Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123"): "C8598",                             # Basic
 }
 
 
