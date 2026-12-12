@@ -5,6 +5,11 @@ Die Platine passt mechanisch und elektrisch an die Stelle der Original-Steuerung
 gleiche Befestigung, gleiche Stecker (Molex Mini-Fit Jr. für 230 V, KK-254 für Kleinspannung) in gleicher Lage.
 Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden in Home Assistant.
 
+<p align="center">
+  <img src="docs/bilder/PCB_komplett.jpeg" width="720"
+       alt="Bestückte Hauptplatine v1.0: ESP32-S3-Modul mit externer Antenne, zwei Relais, Netzteilmodul und Status-LEDs">
+</p>
+
 > ⚠️ **Lebensgefahr durch Netzspannung.** Die Platine führt und schaltet 230 V. Bitte vor jeder Verwendung den
 > Abschnitt [Sicherheitshinweise und Haftungsausschluss](#sicherheitshinweise-und-haftungsausschluss) lesen.
 > Das Projekt ist ein **Hobby-Entwurf ohne Normprüfung** und kein fertiges Produkt.
@@ -62,6 +67,12 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 - Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den
   READMEs der Platinen („Annahmen aus dem Entwurf“).
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
+
+<p align="center">
+  <img src="docs/bilder/eingebaut_ohne_Drucksensor.jpeg" width="480"
+       alt="Hauptplatine eingebaut in der Pluggit Avent P300, noch ohne Ersatz-Drucksensorplatine">
+  <br><em>Eingebaut in der Pluggit Avent P300 (noch ohne Ersatz-Drucksensorplatine)</em>
+</p>
 
 ## Nachbauen
 
