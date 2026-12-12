@@ -211,12 +211,16 @@ Neu erzeugen: mit dem KiCad-MCP-Server `export_bom`, `export_positions`, `export
 
 Diese Teile bestückt JLCPCB nicht; sie werden selbst gekauft und eingelötet. Die TME-Spalte ist eine erprobte
 Bestellung (TME Germany, geliefert 2026-11-28, Preise netto pro Stück bei Kleinmenge); alles außer der Antenne kam
-aus einer Hand. Die Warenkorb-Datei unten kostet rund 29 € netto plus Versand (7,90 €). DigiKey-Nummern als
+aus einer Hand. Die Warenkorb-Datei unten kostet rund 26 € netto plus Versand (7,90 €). DigiKey-Nummern als
 Alternative, nachgesehen am 2026-11-21.
 Vor dem Bestellen Datenblatt und Verfügbarkeit prüfen.
 
-Für den Warenkorb bei TME: [`tme-warenkorb.csv`](tme-warenkorb.csv) (Symbol;Menge, Pflichtteile plus
-Verlängerung 0,5 m), im Warenkorb über den Import einer Liste bzw. Datei einfügen.
+Für den Warenkorb bei TME: [`tme-warenkorb.csv`](tme-warenkorb.csv) (Symbol;Menge, nur die Pflichtteile), im
+Warenkorb über den Import einer Liste bzw. Datei einfügen.
+
+> **Nicht in der Warenkorb-Datei:** die **WLAN-Antenne** (wird gebraucht, Anschluss RP-SMA-Stecker, siehe
+> Tabelle) und die **Verlängerung**. Ob und welche Länge, hängt davon ab, wo die Antenne hin soll (siehe Hinweis
+> „Antenne“ unten). Beides passend dazubestellen.
 
 | Ref. | Anz. | Teil | Hersteller-Nr. | TME | DigiKey | € (TME) |
 |---|---|---|---|---|---|---|
@@ -238,8 +242,8 @@ Verlängerung 0,5 m), im Warenkorb über den Import einer Liste bzw. Datei einf�
 | RV1 | 1 | Varistor 275 V AC, Scheibe 10 mm, RM 7,5 | TDK **S10K275** (B72210S0271K101) | B72210S0271K101 | 495-3786-ND | 0,23 |
 | C1 | 1 | Elko 470 µF 10 V, low ESR, radial Ø 8 mm, RM 3,5 | Panasonic **EEU-FC1A471** | EEUFC1A471 | – | 0,38 |
 | – | 1 | Pigtail u.FL (IPEX MHF1) → RP-SMA Buchse, 0,1 m, Gehäusedurchführung | Onteck **IPEX-RP-SMA-100** | IPEX-RP-SMA-100 | – | 1,45 |
-| – | 0–1 | Verlängerung RP-SMA Stecker → RP-SMA Buchse, 0,5 m oder 1 m (optional) | Onteck **SMA-05-0.5** / **SMA-05-1.0** | SMA-05-0.5 / SMA-05-1.0 | – | 2,24 / 2,49 |
-| – | 1 | WLAN-Antenne 2,4 GHz, Anschluss RP-SMA **Stecker** | beliebig, z. B. Delock **12714** (kurz, 1,7–3,7 dBi) | DELOCK-12714 (nicht erprobt) | – | 3–5 |
+| – | 0–1 | Verlängerung RP-SMA Stecker → RP-SMA Buchse, 0,5 m **oder** 1 m, je nach Antennenort (optional) | Onteck **SMA-05-0.5** / **SMA-05-1.0** | SMA-05-0.5 / SMA-05-1.0 | – | 2,24 / 2,49 |
+| – | 1 | **WLAN-Antenne** 2,4 GHz, Anschluss RP-SMA **Stecker** (wird gebraucht, nicht im Warenkorb) | beliebig, z. B. Delock **12714** (kurz, 1,7–3,7 dBi) | DELOCK-12714 (nicht erprobt) | – | 3–5 |
 
 Optional (unbestückt vorgesehen): J15 KK 254 2-pol. (22-27-2021, TME MX-6410-02A; für den Fernbedienungs-Adapter),
 J16 Stiftleiste 1 × 3, C16 Elko wie C1,
@@ -253,9 +257,11 @@ Hinweise:
   vor dem Einlöten herausziehen, sonst passt der Kabelbaumstecker nicht.
 - **Sicherung:** T 2 A ist ein Platzhalter (Original T 4 A); Wert nach dem tatsächlichen Strom der Lüfter wählen.
 - **Antenne:** Die Antenne gehört außerhalb des Blechgehäuses. Kette: u.FL an der Platine → Pigtail (RP-SMA-Buchse
-  in der Gehäusewand) → optional Verlängerung → Antenne. Alles **RP-SMA**, nicht normales SMA — die Stecker lassen
-  sich verschrauben, haben aber keinen Kontakt im Innenleiter. Das dünne u.FL-Kabel kurz halten; Verlängerungen aus
-  dünnem Kabel (RG174/RG316, ca. 1,5–2 dB/m bei 2,4 GHz) höchstens 1–2 m, für mehr dickes Kabel (RG58, LMR-195).
+  in der Gehäusewand) → optional Verlängerung → Antenne. Sitzt die Antenne direkt an der Gehäusewand, entfällt die
+  Verlängerung; soll sie weiter weg (z. B. aus dem Technikraum heraus), eine Länge wählen, nicht beide. Alles
+  **RP-SMA**, nicht normales SMA — die Stecker lassen sich verschrauben, haben aber keinen Kontakt im Innenleiter.
+  Das dünne u.FL-Kabel kurz halten; Verlängerungen aus dünnem Kabel (RG174/RG316, ca. 1,5–2 dB/m bei 2,4 GHz)
+  höchstens 1–2 m, für mehr dickes Kabel (RG58, LMR-195).
 
 Drucksensorplatine: siehe [`../drucksensor/README.md`](../drucksensor/README.md#einkaufsliste-von-hand-bestückte-teile).
 
