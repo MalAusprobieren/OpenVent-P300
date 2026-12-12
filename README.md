@@ -9,6 +9,33 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 > Abschnitt [Sicherheitshinweise und Haftungsausschluss](#sicherheitshinweise-und-haftungsausschluss) lesen.
 > Das Projekt ist ein **Hobby-Entwurf ohne Normprüfung** und kein fertiges Produkt.
 
+<details>
+<summary><b>🇬🇧 English summary</b></summary>
+
+**OpenVent P300** is an open-source replacement controller for the **Pluggit Avent P300** heat recovery
+ventilation unit (MVHR / HRV; German *KWL*, Dutch *WTW*, Italian *VMC*). The board is a drop-in replacement for
+the original control board: same size (80 × 128 mm), same mounting holes, same connectors in the same positions.
+It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Home Assistant.
+
+- **Status:** main board v1.0 is manufactured, installed and running in the author's unit (December 2026).
+  Pressure sensor board, exhaust air sensor board (humidity, VOC, CO₂) and the adapter for the original radio
+  remote are designed but not yet manufactured.
+- **What's included:** KiCad 10 projects, JLCPCB manufacturing files (Gerber, BOM, CPL), a
+  [PDF schematic](hardware/hauptplatine/AventP300-Schaltplan.pdf), ESPHome configuration, 3D-printable parts
+  and a reverse-engineering analysis of the original controller in [`docs/`](docs/).
+- **Language:** the documentation is in German. Machine translation works well; questions in English are
+  welcome in GitHub Discussions.
+- **Compatibility:** built and tested only on the Pluggit Avent P300. The original manual also covers the
+  P300N, P300D and P450, but the P450 is **untested**. This is **not** for the Brink Renovent Excellent
+  P300, which is a different unit, nor for the newer Pluggit AP series (AP190/AP310/AP460).
+
+> ⚠️ **Mains voltage (230 V).** This is a hobby design without any safety certification and no CE marking.
+> Installation must be done by a qualified electrician. Use entirely at your own risk; see the
+> [safety notice and disclaimer](#sicherheitshinweise-und-haftungsausschluss) (German) and the licences.
+> Not affiliated with Pluggit GmbH.
+
+</details>
+
 ## Was ist drin
 
 | Ordner | Inhalt |
@@ -48,6 +75,19 @@ Gesteuert wird mit einem ESP32-S3 und [ESPHome](https://esphome.io), eingebunden
 **Ohne 230 V:** Die Platine kann auch nur mit 5 V aus einem Steckernetzteil laufen, dann ohne Netzteilmodul,
 Sicherung und Relais. Die Sommerbypassklappe funktioniert dann nicht, und die Lüfter müssen im Gerät anders mit
 Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/README.md#5-v-variante-ohne-230-v-teil).
+
+## Passende Geräte und verwandte Projekte
+
+- **Gebaut und erprobt für die Pluggit Avent P300.** Die Betriebsanleitung gilt auch für P300N, P300D und
+  P450; ob die Platine in die **P450** passt, ist **nicht geprüft**. Rückmeldungen dazu gern in den
+  Discussions.
+- **Nicht passend:** die *Brink Renovent Excellent P300* ist trotz des gleichen Namensteils ein anderes Gerät.
+  Auch die neuere Pluggit-AP-Reihe (AP190/AP310/AP460, Modbus TCP) hat eine andere Steuerung.
+- **Vorgänger:** [herrfrei/pluggit-ctrl](https://github.com/herrfrei/pluggit-ctrl) ist eine ältere
+  Ersatzsteuerung auf Arduino-Mega-Basis für P300/P450.
+- **Diskussionen:** FHEM-Forum „Steuerung Pluggit Avent P300 / P450“
+  ([Thread 85116](https://forum.fhem.de/index.php?topic=85116)),
+  mikrocontroller.net [Thread 477458](https://www.mikrocontroller.net/topic/477458) (Drucksensorplatine).
 
 ## Werkzeuge
 
