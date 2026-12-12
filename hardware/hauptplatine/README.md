@@ -209,33 +209,40 @@ Neu erzeugen: mit dem KiCad-MCP-Server `export_bom`, `export_positions`, `export
 
 ## Einkaufsliste: von Hand bestückte Teile
 
-Diese Teile bestückt JLCPCB nicht; sie werden selbst gekauft und eingelötet. DigiKey-Nummern und Preise (netto,
-Stückpreis bei 1 Stück) am 2026-11-21 auf digikey.de nachgesehen, neue Teile ohne geprüfte Bestellnummer.
+Diese Teile bestückt JLCPCB nicht; sie werden selbst gekauft und eingelötet. Die TME-Spalte ist eine erprobte
+Bestellung (TME Germany, geliefert 2026-11-28, Preise netto pro Stück bei Kleinmenge); alles außer der Antenne kam
+aus einer Hand. Die Warenkorb-Datei unten kostet rund 29 € netto plus Versand (7,90 €). DigiKey-Nummern als
+Alternative, nachgesehen am 2026-11-21.
 Vor dem Bestellen Datenblatt und Verfügbarkeit prüfen.
 
-| Ref. | Anz. | Teil | Hersteller-Nr. | Bezug (Beispiel) | ca. € |
-|---|---|---|---|---|---|
-| PS1 | 1 | AC/DC-Modul 230 V → 5 V, 5 W | Mean Well **IRM-05-5** | DigiKey, Mouser, Reichelt | 8–10 |
-| K1, K2 | 2 | Relais 1 × UM, 6 A, Spule 5 V DC | Finder **34.51.7.005.0010** | DigiKey 2066-34.51.7.005.0010-ND | 8,72 |
-| K3, K4 | 0–2 | wie K1 (optional, nur für J3) | Finder 34.51.7.005.0010 | wie oben | 8,72 |
-| J1 | 1 | Mini-Fit Jr. Stiftleiste 2 × 1, gerade | Molex **39-28-1023** (alt 5566-02A) | DigiKey WM3800-ND | 0,56 |
-| J2 | 1 | Mini-Fit Jr. Stiftleiste 2 × 4, gerade | Molex **39-28-1083** (alt 5566-08A) | DigiKey, Mouser | 1,32 |
-| J3 | 0–1 | Mini-Fit Jr. Stiftleiste 2 × 3, gerade (optional) | Molex **39-28-1063** (alt 5566-06A) | DigiKey WM3802-ND | 0,98 |
-| J5 | 1 | KK 254 Stiftleiste 2-pol., gerade, Friction Lock | Molex **22-27-2021** | DigiKey WM4111-ND | 0,20 |
-| J7 | 1 | KK 254 Stiftleiste 4-pol. | Molex **22-27-2041** | DigiKey WM4113-ND | 0,33 |
-| J13 | 1 | KK 254 Stiftleiste 5-pol. | Molex **22-27-2051** | DigiKey, Mouser | 0,35 |
-| J6 | 1 | KK 254 Stiftleiste 6-pol. | Molex **22-27-2061** | DigiKey WM4115-ND | 0,38 |
-| J4, J8 | 2 | KK 254 Stiftleiste 8-pol. | Molex **22-27-2081** | DigiKey WM4117-ND | 0,99 |
-| J12 | 0–1 | Stiftleiste 1 × 4, RM 2,54 (optional, I²C-Erweiterung) | beliebig | Meterware/Restposten | – |
-| – | 1 | Pigtail u.FL (IPEX MHF1) → RP-SMA Buchse, 0,1 m, Gehäusedurchführung | Onteck **IPEX-RP-SMA-100** | TME IPEX-RP-SMA-100 | – |
-| – | 0–1 | Verlängerung RP-SMA Stecker → RP-SMA Buchse, 0,5 m (optional) | **SMA-05-0.5** | TME SMA-05-0.5 | – |
-| – | 1 | WLAN-Antenne 2,4 GHz, Anschluss RP-SMA **Stecker** | beliebig, z. B. Delock **12714** (kurz, 1,7–3,7 dBi) | TME DELOCK-12714 | 3–5 |
-| F1 | 1 | Sicherungshalter 5 × 20 mm, offen, für Leiterplatte | Schurter **0031.8201** | DigiKey (Schurter 0031.8201) | 1,21 |
-| – | 1 | Feinsicherung 5 × 20 mm, träge, **T 2 A** 250 V | beliebig (z. B. Schurter FST) | Versandhandel | 0,30 |
-| RV1 | 1 | Varistor 275 V AC, Scheibe 10 mm, RM 7,5 | TDK **S10K275** (B72210S0271K101) | DigiKey 495-3786-ND | 0,31 |
-| C1 | 1 | Elko 470 µF 10 V, radial Ø 8 mm, RM 3,5 | beliebig (z. B. Panasonic EEU-FR1A471) | Versandhandel | 0,30 |
+Für den Warenkorb bei TME: [`tme-warenkorb.csv`](tme-warenkorb.csv) (Symbol;Menge, Pflichtteile plus
+Verlängerung 0,5 m), im Warenkorb über den Import einer Liste bzw. Datei einfügen.
 
-Optional (unbestückt vorgesehen): J15 KK 254 2-pol. (22-27-2021), J16 Stiftleiste 1 × 3, C16 Elko wie C1,
+| Ref. | Anz. | Teil | Hersteller-Nr. | TME | DigiKey | € (TME) |
+|---|---|---|---|---|---|---|
+| PS1 | 1 | AC/DC-Modul 230 V → 5 V, 5 W | Mean Well **IRM-05-5** | IRM-05-5 | – | 6,10 |
+| K1, K2 | 2 | Relais 1 × UM, 6 A, Spule 5 V DC | Finder **34.51.7.005.0010** | 34.51.7.005.001 | 2066-34.51.7.005.0010-ND | 6,23 |
+| K3, K4 | 0–2 | wie K1 (optional, nur für J3) | Finder 34.51.7.005.0010 | wie oben | wie oben | 6,23 |
+| J1 | 1 | Mini-Fit Jr. Stiftleiste 2 × 1, gerade | Molex **39-28-1023** (alt 5566-02A) | MX-5566-02A | WM3800-ND | 0,47 |
+| J2 | 1 | Mini-Fit Jr. Stiftleiste 2 × 4, gerade | Molex **39-28-1083** (alt 5566-08A) | MX-5566-08A | – | 0,44 |
+| J3 | 0–1 | Mini-Fit Jr. Stiftleiste 2 × 3, gerade (optional) | Molex **39-28-1063** (alt 5566-06A) | MX-5566-06A | WM3802-ND | 0,88 |
+| J5 | 1 | KK 254 Stiftleiste 2-pol., gerade, Friction Lock | Molex **22-27-2021** | MX-6410-02A | WM4111-ND | 0,16 |
+| J7 | 1 | KK 254 Stiftleiste 4-pol. | Molex **22-27-2041** | MX-6410-04A | WM4113-ND | 0,24 |
+| J13 | 1 | KK 254 Stiftleiste 5-pol. | Molex **22-27-2051** | MX-6410-05A | – | 0,35 |
+| J6 | 1 | KK 254 Stiftleiste 6-pol. | Molex **22-27-2061** | MX-6410-06A | WM4115-ND | 0,43 |
+| J4, J8 | 2 | KK 254 Stiftleiste 8-pol. | Molex **22-27-2081** | MX-6410-08A | WM4117-ND | 0,69 |
+| J12 | 0–1 | Stiftleiste 1 × 4, RM 2,54 (optional, I²C-Erweiterung) | beliebig | – | – | – |
+| F1 | 1 | Sicherungshalter 5 × 20 mm, offen, für Leiterplatte | Schurter **0031.8201** (OGN) | 0031.8201 | Schurter 0031.8201 | 0,74 |
+| – | 0–1 | Schutzkappe für F1 (empfohlen, Berührschutz) | Schurter **0853.0551** | 0853.0551 | – | 0,74 |
+| – | 1 | Feinsicherung 5 × 20 mm, träge, **T 2 A** 250 V (Ersatz gleich mitbestellen) | Schurter **0034.3120** (FST) | 0034.3120 | – | 0,41 |
+| RV1 | 1 | Varistor 275 V AC, Scheibe 10 mm, RM 7,5 | TDK **S10K275** (B72210S0271K101) | B72210S0271K101 | 495-3786-ND | 0,23 |
+| C1 | 1 | Elko 470 µF 10 V, low ESR, radial Ø 8 mm, RM 3,5 | Panasonic **EEU-FC1A471** | EEUFC1A471 | – | 0,38 |
+| – | 1 | Pigtail u.FL (IPEX MHF1) → RP-SMA Buchse, 0,1 m, Gehäusedurchführung | Onteck **IPEX-RP-SMA-100** | IPEX-RP-SMA-100 | – | 1,45 |
+| – | 0–1 | Verlängerung RP-SMA Stecker → RP-SMA Buchse, 0,5 m oder 1 m (optional) | Onteck **SMA-05-0.5** / **SMA-05-1.0** | SMA-05-0.5 / SMA-05-1.0 | – | 2,24 / 2,49 |
+| – | 1 | WLAN-Antenne 2,4 GHz, Anschluss RP-SMA **Stecker** | beliebig, z. B. Delock **12714** (kurz, 1,7–3,7 dBi) | DELOCK-12714 (nicht erprobt) | – | 3–5 |
+
+Optional (unbestückt vorgesehen): J15 KK 254 2-pol. (22-27-2021, TME MX-6410-02A; für den Fernbedienungs-Adapter),
+J16 Stiftleiste 1 × 3, C16 Elko wie C1,
 R37/C10 auf der Rückseite, U5 USBLC6-2SC6.
 
 Hinweise:
@@ -249,7 +256,6 @@ Hinweise:
   in der Gehäusewand) → optional Verlängerung → Antenne. Alles **RP-SMA**, nicht normales SMA — die Stecker lassen
   sich verschrauben, haben aber keinen Kontakt im Innenleiter. Das dünne u.FL-Kabel kurz halten; Verlängerungen aus
   dünnem Kabel (RG174/RG316, ca. 1,5–2 dB/m bei 2,4 GHz) höchstens 1–2 m, für mehr dickes Kabel (RG58, LMR-195).
-  Bezugsnummern TME am 2026-11-27 gesucht, Preise und Bestand nicht geprüft.
 
 Drucksensorplatine: siehe [`../drucksensor/README.md`](../drucksensor/README.md#einkaufsliste-von-hand-bestückte-teile).
 
