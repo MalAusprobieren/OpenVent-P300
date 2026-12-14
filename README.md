@@ -23,8 +23,9 @@ the original control board: same size (80 × 128 mm), same mounting holes, same 
 It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Home Assistant.
 
 - **Status:** main board v1.0 is manufactured, installed and running in the author's unit (December 2026).
-  Pressure sensor board, exhaust air sensor board (humidity, VOC, CO₂) and the adapter for the original radio
-  remote are designed but not yet manufactured.
+  The pressure sensor board is manufactured and bench-tested (both sensors working), not yet installed.
+  The exhaust air sensor board (humidity, VOC, CO₂) and the adapter for the original radio remote are designed
+  but not yet manufactured.
 - **What's included:** KiCad 10 projects, JLCPCB manufacturing files (Gerber, BOM, CPL), a
   [PDF schematic](hardware/hauptplatine/AventP300-Schaltplan.pdf), ESPHome configuration, 3D-printable parts
   and a reverse-engineering analysis of the original controller in [`docs/`](docs/).
@@ -61,7 +62,9 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 
 - **Hauptplatine v1.0 ist gefertigt, im Gerät eingebaut und läuft** (Stand 2026-12-03); Inbetriebnahme im
   [README der Hauptplatine](hardware/hauptplatine/README.md). Firmware-Updates gehen per WLAN (OTA).
-- Drucksensor- und Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
+- Drucksensorplatine: gefertigt und am Tisch getestet (beide SDP810 antworten, Nullpunkt ±0,05 Pa), noch nicht
+  eingebaut; Testfirmware ohne WLAN: [`firmware/esphome/inbetriebnahme-druck.yaml`](firmware/esphome/README.md#testfirmware-drucksensorplatine-ohne-wlan).
+- Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
 - Fernbedienungs-Adapter: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt; Firmware dafür fehlt
   ([docs/Fernbedienung.md](docs/Fernbedienung.md)).
 - Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den

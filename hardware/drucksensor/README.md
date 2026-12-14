@@ -17,6 +17,9 @@ kupferfrei (Schraubenkopf/Scheibe). Footprint der Sensoren:
 Beschriftung: „OpenVent P300 / Drucksensor v1.0 / CERN-OHL-S-2.0 2026-11“ am linken Rand, Platzhalter
 `JLCJLCJLCJLC` für die JLCPCB-Auftragsnummer, Open-Source-Hardware-Logo auf der Unterseite.
 
+**Stand (2026-12-14):** gefertigt und am Tisch an der Hauptplatine getestet: TCA9548A und beide SDP810
+antworten, Nullpunkt ±0,05 Pa, beide Sensoren reagieren auf Druck. Einbau ins Gerät steht noch aus.
+
 ## K1 — ACHTUNG neue Belegung
 
 | Pin | V4 (Original-Steuerung) | neu |
@@ -31,35 +34,9 @@ Auf der Platine steht der Hinweis im Bestückungsdruck.
 
 ## ESPHome
 
-```yaml
-i2c:
-  - id: bus_druck
-    sda: GPIO32
-    scl: GPIO33
-    frequency: 100kHz
-
-tca9548a:
-  - address: 0x70
-    i2c_id: bus_druck
-    id: mux
-    channels:
-      - bus_id: druck1   # S1
-        channel: 0
-      - bus_id: druck2   # S2
-        channel: 1
-
-sensor:
-  - platform: sdp3x       # unterstützt SDP8xx
-    i2c_id: druck1
-    address: 0x25
-    name: "Differenzdruck 1"
-    update_interval: 5s
-  - platform: sdp3x
-    i2c_id: druck2
-    address: 0x25
-    name: "Differenzdruck 2"
-    update_interval: 5s
-```
+Fertige Konfiguration: [`firmware/esphome/packages/druck.yaml`](../../firmware/esphome/packages/druck.yaml)
+(I²C-Bus 2 an J7: GPIO10 SDA, GPIO11 SCL; TCA9548A 0x70, Kanal 0 = S1, Kanal 1 = S2; Ausgabe in Pa).
+Zur Inbetriebnahme ohne WLAN, mit Log über USB: [`inbetriebnahme-druck.yaml`](../../firmware/esphome/README.md#testfirmware-drucksensorplatine-ohne-wlan).
 
 Das V4-Programm teilte den Rohwert durch 56 statt 60 (Korrektur für ≈ 1 m 4-mm-Schlauch) — bei Bedarf mit
 `filters: - multiply: 1.07` nachbilden. Zeigt ein Druck negativ, sind die Schläuche P+/P- vertauscht: umstecken oder
