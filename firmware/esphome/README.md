@@ -8,6 +8,7 @@ Teile leicht austauschen lassen:
 | Datei | Inhalt |
 |---|---|
 | `avent-p300.yaml` | Hauptdatei, bindet die Pakete ein |
+| `inbetriebnahme-druck.yaml` | Testfirmware für die Drucksensorplatine, ohne WLAN, Log über USB |
 | `packages/basis.yaml` | ESP32-S3, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Log über USB, Status-LEDs |
 | `packages/luefter.yaml` | 2 Lüfter (PWM IO4/IO5), Tacho (IO6/IO7), Störungserkennung |
 | `packages/temperatur.yaml` | NTC T1–T4 über MCP3208 (SPI IO12–IO15), Fühlerstörung |
@@ -29,6 +30,20 @@ Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Kalibrierun
    Die 230-V-Seite muss dafür nicht angeschlossen sein; sie darf es aber (D1 trennt USB- und Netzteil-5-V).
    Log-Ausgabe kommt ebenfalls über USB (`esphome logs`); UART0 liegt zusätzlich an J16.
 3. Danach geht jedes Update per WLAN (OTA).
+
+## Testfirmware Drucksensorplatine (ohne WLAN)
+
+`inbetriebnahme-druck.yaml` prüft die Drucksensorplatine an J7, ohne WLAN, API und OTA. Sie braucht weder
+Antenne noch `secrets.yaml` und läuft komplett über USB-C J14:
+
+```
+esphome run inbetriebnahme-druck.yaml
+```
+
+Alle 2 s steht im Log eine Zeile `[pruefung]`: ob TCA9548A (0x70) und beide SDP810 (0x25, Kanal 0/1) antworten,
+ob die ESPHome-Komponente läuft, und die Drücke in Pa (Messung jede Sekunde). Sanft in einen Schlauch pusten:
+an P+ muss der Wert positiv werden. FE (rot) leuchtet, solange ein Teil nicht antwortet. Danach wieder
+`avent-p300.yaml` per USB aufspielen (die Testfirmware hat kein OTA).
 
 ## WLAN nachträglich einrichten oder ändern
 

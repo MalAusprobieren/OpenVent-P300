@@ -1,6 +1,7 @@
 # Drucksensorplatine (hardware/drucksensor) an J7: I²C-Bus 2 (IO10 SDA2, IO11 SCL2).
 # Zwei Sensirion SDP810-500Pa mit fester Adresse 0x25 hinter einem TCA9548A (0x70).
 # Kanal 0 = Sensor S1, Kanal 1 = Sensor S2.
+# sdp3x liefert hPa; die Filter rechnen in Pa um (Messbereich ±500 Pa).
 
 i2c:
   - id: bus_druck
@@ -25,6 +26,10 @@ sensor:
     i2c_id: bus_druck1
     address: 0x25
     update_interval: 5s
+    unit_of_measurement: Pa
+    accuracy_decimals: 1
+    filters:
+      - multiply: 100
     # Die V4-Firmware nutzte Teiler 56 statt 60 (Schlauchkorrektur) → bei Bedarf "- multiply: 1.07".
     # Negativer Druck → Schläuche P+/P- vertauscht: umstecken oder "- multiply: -1".
   - platform: sdp3x
@@ -33,3 +38,7 @@ sensor:
     i2c_id: bus_druck2
     address: 0x25
     update_interval: 5s
+    unit_of_measurement: Pa
+    accuracy_decimals: 1
+    filters:
+      - multiply: 100

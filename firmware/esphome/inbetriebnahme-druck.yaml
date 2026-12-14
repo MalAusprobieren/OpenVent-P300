@@ -1,0 +1,71 @@
+# Inbetriebnahme der Drucksensorplatine (hardware/drucksensor) an J7 der Hauptplatine.
+#
+# Testfirmware OHNE WLAN, API und OTA: Die Hauptplatine braucht dafür weder Antenne noch secrets.yaml.
+# Alles läuft über die USB-C-Buchse J14, auch die Log-Ausgabe.
+#
+#   Flashen + Log:  esphome run inbetriebnahme-druck.yaml   (Port wählen; ggf. BOOT halten, RESET tippen)
+#   Nur Log:        esphome logs inbetriebnahme-druck.yaml
+#
+# Alle 2 s erscheint eine Zeile "[pruefung]" mit:
+#   - Antwort des TCA9548A (0x70) am I²C-Bus 2 (IO10/IO11)
+#   - Antwort der SDP810 (0x25) auf Mux-Kanal 0 (S1) und 1 (S2)
+#   - Status der ESPHome-Komponente (ok / FEHLER = Setup gescheitert, z. B. Sensor beim Start nicht gefunden)
+#   - Druckwerte in Pa (zum Test sanft in einen Schlauch pusten: P+ → positiv, P- → negativ)
+# LED ST (grün, IO1) blinkt bei einem Komponentenfehler, LED FE (rot, IO2) leuchtet, solange ein Teil
+# der Drucksensorplatine nicht antwortet.
+#
+# Später wieder die normale Firmware aufspielen: esphome run avent-p300.yaml (per USB, da diese hier kein OTA hat).
+
+substitutions:
+  name: avent-p300-test
+  friendly_name: Avent P300 Test
+
+packages:
+  druck: !include packages/druck.yaml
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  # Schneller messen als im Betrieb (5 s), damit man beim Pusten sofort etwas sieht.
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          for (auto *s : {id(druck1), id(druck2)}) {
+            s->stop_poller();
+            s->set_update_interval(1000);
+            s->start_poller();
+          }
+
+esp32:
+  variant: esp32s3
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+status_led:
+  pin: GPIO1
+
+output:
+  - platform: gpio
+    id: led_fehler
+    pin: GPIO2
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: |-
+          // Leere Schreibzugriffe = Adress-Abfrage (ACK ja/nein). Die Kanal-Busse schalten den Mux selbst um.
+          bool mux = id(bus_druck)->write(0x70, nullptr, 0) == i2c::ERROR_OK;
+          bool s1 = mux && id(bus_druck1)->write(0x25, nullptr, 0) == i2c::ERROR_OK;
+          bool s2 = mux && id(bus_druck2)->write(0x25, nullptr, 0) == i2c::ERROR_OK;
+          ESP_LOGI("pruefung", "Mux 0x70: %s | S1 0x25: %s (%s) %7.2f Pa | S2 0x25: %s (%s) %7.2f Pa",
+                   mux ? "ja  " : "NEIN",
+                   s1 ? "ja  " : "NEIN", id(druck1).is_failed() ? "FEHLER" : "ok", id(druck1).state,
+                   s2 ? "ja  " : "NEIN", id(druck2).is_failed() ? "FEHLER" : "ok", id(druck2).state);
+          if (mux && s1 && s2) id(led_fehler).turn_off(); else id(led_fehler).turn_on();
