@@ -12,14 +12,21 @@ Teile leicht austauschen lassen:
 | `packages/basis.yaml` | ESP32-S3, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Log über USB, Status-LEDs |
 | `packages/luefter.yaml` | 2 Lüfter (PWM IO4/IO5), Tacho (IO6/IO7), Störungserkennung |
 | `packages/temperatur.yaml` | NTC T1–T4 über MCP3208 (SPI IO12–IO15), Fühlerstörung |
-| `packages/druck.yaml` | 2 × SDP810 über TCA9548A an J7 (I²C-Bus 2, IO10/IO11) |
+| `packages/druck.yaml` | 2 × SDP810 über TCA9548A an J7 (I²C-Bus 2, IO10/IO11): Druckverlust über den Wärmetauscher, Zu- und Abluft, in Pa |
 | `packages/abluft.yaml` | Abluft-Sensorplatine an J13 (I²C-Bus 1, IO8/IO9): SHT40, SGP41, SCD41 |
 | `packages/relais.yaml` | Bypass (K1/K2 IO16/IO17, gegenseitig verriegelt) als Klappe, K3/K4 (IO18/IO21) als Schalter |
 | `packages/regelung.yaml` | Lüfterstufen, Bypass-Automatik, Frostschutz, Fehler-LED |
 
-**Stand: Entwurf.** Die Konfiguration ist mit ESPHome 2026.11 geprüft (`esphome config`, `esphome compile`), aber noch nicht am
-Gerät getestet. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad, Laufzeit des Bypass-Motors) sind Annahmen.
+**Stand:** Die Firmware läuft seit Dezember 2026 auf der Anlage des Autors (ESPHome 2026.11): Lüfter, Drehzahlen,
+Temperaturen und Druckverlust über den Wärmetauscher funktionieren. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad,
+Laufzeit des Bypass-Motors) sind weiterhin Annahmen.
 Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Kalibrierung, Vorheizregister.
+
+<p align="center">
+  <img src="../../docs/bilder/esphome-weboberflaeche.png" width="360"
+       alt="Weboberfläche der ESPHome-Firmware mit allen Sensoren, Lüftern, Bypass und Einstellungen">
+  <br><em>Weboberfläche unter http://avent-p300.local (Abluft-Sensorplatine nicht angeschlossen, daher „NA“)</em>
+</p>
 
 ## Erste Inbetriebnahme
 

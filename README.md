@@ -23,7 +23,7 @@ the original control board: same size (80 × 128 mm), same mounting holes, same 
 It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Home Assistant.
 
 - **Status:** main board v1.0 is manufactured, installed and running in the author's unit (December 2026).
-  The pressure sensor board is manufactured and bench-tested (both sensors working), not yet installed.
+  The pressure sensor board is manufactured, installed and working.
   The exhaust air sensor board (humidity, VOC, CO₂) and the adapter for the original radio remote are designed
   but not yet manufactured.
 - **What's included:** KiCad 10 projects, JLCPCB manufacturing files (Gerber, BOM, CPL), a
@@ -62,8 +62,8 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 
 - **Hauptplatine v1.0 ist gefertigt, im Gerät eingebaut und läuft** (Stand 2026-12-03); Inbetriebnahme im
   [README der Hauptplatine](hardware/hauptplatine/README.md). Firmware-Updates gehen per WLAN (OTA).
-- Drucksensorplatine: gefertigt und am Tisch getestet (beide SDP810 antworten, Nullpunkt ±0,05 Pa), noch nicht
-  eingebaut; Testfirmware ohne WLAN: [`firmware/esphome/inbetriebnahme-druck.yaml`](firmware/esphome/README.md#testfirmware-drucksensorplatine-ohne-wlan).
+- Drucksensorplatine: gefertigt, eingebaut und in Betrieb (Druckverlust über den Wärmetauscher je Luftweg);
+  Befestigungslöcher ab 2026-12-15 für M3 statt M4; Testfirmware ohne WLAN: [`firmware/esphome/inbetriebnahme-druck.yaml`](firmware/esphome/README.md#testfirmware-drucksensorplatine-ohne-wlan).
 - Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
 - Fernbedienungs-Adapter: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt; Firmware dafür fehlt
   ([docs/Fernbedienung.md](docs/Fernbedienung.md)).
@@ -72,9 +72,15 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 - Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
 
 <p align="center">
-  <img src="docs/bilder/eingebaut_ohne_Drucksensor.jpeg" width="480"
-       alt="Hauptplatine eingebaut in der Pluggit Avent P300, noch ohne Ersatz-Drucksensorplatine">
-  <br><em>Eingebaut in der Pluggit Avent P300 (noch ohne Ersatz-Drucksensorplatine)</em>
+  <img src="docs/bilder/eingebaut.jpeg" width="480"
+       alt="Hauptplatine und darunter die Drucksensorplatine, eingebaut in der Pluggit Avent P300; die Messschläuche zum Wärmetauscher sind angeschlossen">
+  <br><em>Eingebaut in der Pluggit Avent P300: oben die Hauptplatine, darunter die Drucksensorplatine</em>
+</p>
+
+<p align="center">
+  <img src="docs/bilder/esphome-weboberflaeche.png" width="360"
+       alt="Weboberfläche der ESPHome-Firmware: Drehzahlen, Druckverlust über den Wärmetauscher, Temperaturen T1–T4, Lüfterstufe, Bypass und Einstellungen">
+  <br><em>Weboberfläche der Firmware im Betrieb (Stufe 1; die Abluft-Sensorplatine ist noch nicht angeschlossen, daher „NA“)</em>
 </p>
 
 ## Nachbauen
