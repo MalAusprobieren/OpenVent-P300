@@ -1,7 +1,11 @@
 # Drucksensorplatine (hardware/drucksensor) an J7: I²C-Bus 2 (IO10 SDA2, IO11 SCL2).
 # Zwei Sensirion SDP810-500Pa mit fester Adresse 0x25 hinter einem TCA9548A (0x70).
 # Kanal 0 = Sensor S1, Kanal 1 = Sensor S2.
-# sdp3x liefert hPa; die Filter rechnen in Pa um (Messbereich ±500 Pa).
+# Jeder Sensor misst den Druckverlust über den Kreuzwärmetauscher in einem Luftweg (am Gerät ermittelt durch
+# Drosseln des Zuluftlüfters, 2026-12-15): S1 = Zuluftseite, S2 = Abluftseite. Sauberer Wärmetauscher und
+# ausgeglichene Luftmengen → beide Werte etwa gleich (Stufe 1: ≈ 18 Pa).
+# sdp3x liefert hPa; die Filter rechnen in Pa um (Messbereich ±500 Pa) und nehmen den Betrag: Die Luft strömt
+# immer in dieselbe Richtung durch den Wärmetauscher, die Schlauchrichtung P+/P- spielt deshalb keine Rolle.
 
 i2c:
   - id: bus_druck
@@ -22,7 +26,7 @@ tca9548a:
 sensor:
   - platform: sdp3x
     id: druck1
-    name: "Differenzdruck 1"
+    name: "Druckverlust WT Zuluft"
     i2c_id: bus_druck1
     address: 0x25
     update_interval: 5s
@@ -30,11 +34,11 @@ sensor:
     accuracy_decimals: 1
     filters:
       - multiply: 100
+      - lambda: return fabsf(x);
     # Die V4-Firmware nutzte Teiler 56 statt 60 (Schlauchkorrektur) → bei Bedarf "- multiply: 1.07".
-    # Negativer Druck → Schläuche P+/P- vertauscht: umstecken oder "- multiply: -1".
   - platform: sdp3x
     id: druck2
-    name: "Differenzdruck 2"
+    name: "Druckverlust WT Abluft"
     i2c_id: bus_druck2
     address: 0x25
     update_interval: 5s
@@ -42,3 +46,4 @@ sensor:
     accuracy_decimals: 1
     filters:
       - multiply: 100
+      - lambda: return fabsf(x);
