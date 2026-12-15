@@ -28,7 +28,7 @@ def C(val, a, b, x, y):
 
 
 S.note(15, 12, "Drucksensorplatine fuer Avent P300 - digital, ohne Mikrocontroller", 2)
-S.note(15, 18, "Ersetzt Board V4 (ATtiny85 + PWM + LM358, 0-10 V). Gleiche Masse 80 x 40 mm, gleiche Lage von Sensoren, K1 und M4-Loechern.", 1.27)
+S.note(15, 18, "Ersetzt Board V4 (ATtiny85 + PWM + LM358, 0-10 V). Gleiche Masse 80 x 40 mm, gleiche Lage von Sensoren, K1 und Befestigungsloechern (M3).", 1.27)
 S.note(15, 22, "ACHTUNG: K1-Belegung ist neu (3V3, SDA, SCL, GND). Nie an die Original-Steuerung stecken (dort 12 V an Pin 1)!", 1.27)
 
 # Stecker K1 (Lage wie V4, TE MTA-100 640456-4 bzw. kompatible 2,54-mm-Stiftleiste)
@@ -62,7 +62,7 @@ for i, x in ((1, 210), (2, 270)):
 S.note(185, 125, "S1 = Sensor 1 (Kanal 0), S2 = Sensor 2 (Kanal 1). Vorzeichen des Drucks ggf. in ESPHome umkehren (Schlauch P+/P-).", 1.27)
 
 for i, x in enumerate((40, 55, 70), start=1):
-    S.add(f"H{i}", "Mechanical:MountingHole", "M4", FP_M4, x, 140, {})
+    S.add(f"H{i}", "Mechanical:MountingHole", "M3", FP_M3, x, 140, {})
 S.note(15, 150, "H1/H2: Ecken einer Laengsseite, 4 mm von beiden Raendern; H3: Mitte der anderen Laengsseite, 4 mm vom Rand.", 1.27)
 
 S.write(os.path.join(OUT, PROJECT + ".kicad_sch"))

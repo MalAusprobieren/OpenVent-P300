@@ -5255,7 +5255,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "M3"
 			(at 39.37 136.525 0)
 			(effects
 				(font
@@ -5263,7 +5263,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
 			(at 39.37 139.7 0)
 			(effects
 				(font
@@ -5316,7 +5316,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "M3"
 			(at 54.61 136.525 0)
 			(effects
 				(font
@@ -5324,7 +5324,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
 			(at 54.61 139.7 0)
 			(effects
 				(font
@@ -5377,7 +5377,7 @@
 				)
 			)
 		)
-		(property "Value" "M4"
+		(property "Value" "M3"
 			(at 69.85 136.525 0)
 			(effects
 				(font
@@ -5385,7 +5385,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_4.3mm_M4"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
 			(at 69.85 139.7 0)
 			(effects
 				(font
@@ -5604,17 +5604,6 @@
 		)
 		(uuid "c957fd3d-6250-58c6-bf53-a2c6864fa9fd")
 	)
-	(text "Ersetzt Board V4 (ATtiny85 + PWM + LM358, 0-10 V). Gleiche Masse 80 x 40 mm, gleiche Lage von Sensoren, K1 und M4-Loechern."
-		(exclude_from_sim no)
-		(at 15 18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "8689ff90-fdb3-5186-b6fb-e67ffb03ffc2")
-	)
 	(text "ACHTUNG: K1-Belegung ist neu (3V3, SDA, SCL, GND). Nie an die Original-Steuerung stecken (dort 12 V an Pin 1)!"
 		(exclude_from_sim no)
 		(at 15 22 0)
@@ -5659,6 +5648,35 @@
 		)
 		(uuid "37dfec15-2686-50a2-87b0-b2548c638208")
 	)
+	(text "Ersetzt Board V4 (ATtiny85 + PWM + LM358, 0-10 V). Gleiche Masse 80 x 40 mm, gleiche Lage von Sensoren, K1 und Befestigungsloechern (M3)."
+	(at 15 18 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+	)
+	(uuid "87380b20-5678-4087-b6a8-031384f1e170")
+)
+	(symbol_instances
+		(path "/f166fc46-66fd-5d8c-a42b-b9d9fcd7c880/279e4e83-5db8-53fd-b7ee-5dfbe755a14b"
+			(reference "H1")
+			(unit 1)
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+		)
+		(path "/f166fc46-66fd-5d8c-a42b-b9d9fcd7c880/8c1eec80-c3d7-55b7-944d-d0a344d66bae"
+			(reference "H2")
+			(unit 1)
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+		)
+		(path "/f166fc46-66fd-5d8c-a42b-b9d9fcd7c880/a7c5e6d4-1409-5a6b-b6a7-4b7bdb11fb08"
+			(reference "H3")
+			(unit 1)
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+		)
+)
 	(sheet_instances
 		(path "/"
 			(page "1")

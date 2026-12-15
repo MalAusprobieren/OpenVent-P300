@@ -317,6 +317,7 @@ FP_MF = {2: "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
          6: "Connector_Molex:Molex_Mini-Fit_Jr_5566-06A_2x03_P4.20mm_Vertical",
          8: "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"}
 FP_M4 = "MountingHole:MountingHole_4.3mm_M4"
+FP_M3 = "MountingHole:MountingHole_3.2mm_M3"
 FP_LED = "LED_SMD:LED_0805_2012Metric"
 FP_R1206 = "Resistor_SMD:R_1206_3216Metric"
 FP_C1206 = "Capacitor_SMD:C_1206_3216Metric"

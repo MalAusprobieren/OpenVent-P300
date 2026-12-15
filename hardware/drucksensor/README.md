@@ -3,14 +3,14 @@
 > ⚠️ Netzspannung, nicht normgeprüft: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
 Ersatz für das Drucksensorboard V4 aus <https://www.mikrocontroller.net/topic/477458> (die V4-Unterlagen selbst
-liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sensoren, von K1 und der M4-Löcher
+liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sensoren, von K1 und der Befestigungslöcher für M3 (Ø 3,2 mm)
 (H1/H2 in den Ecken einer Längsseite, Mitte 4 mm von beiden Rändern; H3 mittig auf der anderen Längsseite, 4 mm vom Rand).
 
 **Kein Mikrocontroller, kein Analogteil mehr:** die zwei Sensirion SDP810-500Pa hängen über einen I²C-Umschalter
 TCA9548A direkt am ESP32 der neuen Steuerung (beide Sensoren haben die feste Adresse 0x25).
 
 Schaltplan `Drucksensor.kicad_sch` (ERC 0, erzeugt mit `tools/gen_drucksensor.py`), Leiterplatte
-`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 5 Silkscreen-Warnungen), GND-Fläche auf beiden Lagen, um die M4-Löcher Ø ≈ 10 mm
+`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 4 Silkscreen-Warnungen), GND-Fläche auf beiden Lagen, um die Befestigungslöcher Ø ≈ 10 mm
 kupferfrei (Schraubenkopf/Scheibe). Footprint der Sensoren:
 `lib/Drucksensor.pretty/Sensirion_SDP81x` (aus Datenblatt Fig. 3, erzeugt mit `tools/gen_sdp81x_footprint.py`).
 
@@ -18,7 +18,9 @@ Beschriftung: „OpenVent P300 / Drucksensor v1.0 / CERN-OHL-S-2.0 2026-11“ am
 `JLCJLCJLCJLC` für die JLCPCB-Auftragsnummer, Open-Source-Hardware-Logo auf der Unterseite.
 
 **Stand (2026-12-14):** gefertigt und am Tisch an der Hauptplatine getestet: TCA9548A und beide SDP810
-antworten, Nullpunkt ±0,05 Pa, beide Sensoren reagieren auf Druck. Einbau ins Gerät steht noch aus.
+antworten, Nullpunkt ±0,05 Pa, beide Sensoren reagieren auf Druck. Im Gerät eingebaut und in Betrieb.
+Die Befestigungslöcher waren in v1.0 für M4 (Ø 4,3 mm) ausgelegt, die Gewindebolzen im Gehäuse sind aber M3; seit
+2026-12-15 sind sie auf Ø 3,2 mm geändert (Lage unverändert).
 
 ## K1 — ACHTUNG neue Belegung
 
