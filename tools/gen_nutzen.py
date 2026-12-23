@@ -107,7 +107,7 @@ def build_panel():
     panel.addCornerFiducials(3, int(10 * mm), int(2.5 * mm), int(1 * mm), int(2 * mm))
     minx, miny, maxx, maxy = (int(v) for v in panel.panelBBox())
     midx = (minx + maxx) // 2
-    panel.addText("OpenVent P300 - Nutzen v1.0 (Drucksensor, Abluftsensor, Fernbedienung)",
+    panel.addText("OpenVent P300 - Nutzen v1.1 (Drucksensor, Abluftsensor, Fernbedienung)",
                   pcbnew.VECTOR2I(midx, int(miny + 2.5 * mm)), width=int(1.2 * mm), height=int(1.2 * mm),
                   thickness=int(0.2 * mm))
     panel.addText(PLACEHOLDER, pcbnew.VECTOR2I(midx, int(maxy - 2.5 * mm)), width=int(1 * mm),

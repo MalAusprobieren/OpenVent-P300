@@ -366,43 +366,7 @@
     "netclass_patterns": [
       {
         "netclass": "DR-Default",
-        "pattern": "DR-/SCL"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-/SDA"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-GND"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SD6-Pad17)"
-      },
-      {
-        "netclass": "DR-Default",
         "pattern": "DR-unconnected-(U1-SC2-Pad9)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SC4-Pad14)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-/SCL_S2"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SC6-Pad18)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SC3-Pad11)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SC5-Pad16)"
       },
       {
         "netclass": "DR-Default",
@@ -410,27 +374,7 @@
       },
       {
         "netclass": "DR-Default",
-        "pattern": "DR-/SDA_S2"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SD3-Pad10)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SC7-Pad20)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-/RST"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SD5-Pad15)"
-      },
-      {
-        "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SD2-Pad8)"
+        "pattern": "DR-/SDA"
       },
       {
         "netclass": "DR-Default",
@@ -438,7 +382,15 @@
       },
       {
         "netclass": "DR-Default",
-        "pattern": "DR-unconnected-(U1-SD4-Pad13)"
+        "pattern": "DR-unconnected-(U1-SC3-Pad11)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SC7-Pad20)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-/SCL"
       },
       {
         "netclass": "DR-Default",
@@ -446,15 +398,59 @@
       },
       {
         "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SD5-Pad15)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SC5-Pad16)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SD2-Pad8)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-/SDA_S2"
+      },
+      {
+        "netclass": "DR-Default",
         "pattern": "DR-+3V3"
       },
       {
-        "netclass": "AB-Default",
-        "pattern": "AB-/3V3_EXT"
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SD4-Pad13)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-GND"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-/SCL_S2"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SC4-Pad14)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-/RST"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SC6-Pad18)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SD6-Pad17)"
+      },
+      {
+        "netclass": "DR-Default",
+        "pattern": "DR-unconnected-(U1-SD3-Pad10)"
       },
       {
         "netclass": "AB-Default",
-        "pattern": "AB-/SCL"
+        "pattern": "AB-/GND"
       },
       {
         "netclass": "AB-Default",
@@ -470,51 +466,15 @@
       },
       {
         "netclass": "AB-Default",
-        "pattern": "AB-/+3V3"
+        "pattern": "AB-/SCL"
       },
       {
         "netclass": "AB-Default",
-        "pattern": "AB-/GND"
+        "pattern": "AB-/3V3_EXT"
       },
       {
-        "netclass": "FE-Default",
-        "pattern": "FE-unconnected-(J3-Pin_4-Pad4)"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/FB"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/EMPFANGEN"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/ESP_RX"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/SENDEN"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/SW"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-/+5V"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-unconnected-(J3-Pin_2-Pad2)"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-unconnected-(J3-Pin_6-Pad6)"
-      },
-      {
-        "netclass": "FE-Default",
-        "pattern": "FE-unconnected-(J3-Pin_8-Pad8)"
+        "netclass": "AB-Default",
+        "pattern": "AB-/+3V3"
       },
       {
         "netclass": "FE-Default",
@@ -526,11 +486,51 @@
       },
       {
         "netclass": "FE-Default",
-        "pattern": "FE-/GND"
+        "pattern": "FE-/SENDEN"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-unconnected-(J3-Pin_4-Pad4)"
       },
       {
         "netclass": "FE-Default",
         "pattern": "FE-/ESP_TX"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-unconnected-(J3-Pin_8-Pad8)"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/GND"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/SW"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-unconnected-(J3-Pin_2-Pad2)"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/EMPFANGEN"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/ESP_RX"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/+5V"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-unconnected-(J3-Pin_6-Pad6)"
+      },
+      {
+        "netclass": "FE-Default",
+        "pattern": "FE-/FB"
       }
     ]
   },

@@ -22,8 +22,7 @@ antworten, Nullpunkt ±0,05 Pa, beide Sensoren reagieren auf Druck. Im Gerät ei
 Die Befestigungslöcher waren in v1.0 für M4 (Ø 4,3 mm) ausgelegt, die Gewindebolzen im Gehäuse sind aber M3; seit
 2026-12-15 sind sie auf Ø 3,2 mm geändert (v1.1, Lage unverändert).
 
-> **Achtung:** Die Fertigungsdateien in `../fertigung/drucksensor/` und `../fertigung/nutzen/` sind noch von v1.0
-> (Befestigungslöcher Ø 4,3 mm), die Dateien für v1.1 folgen.
+Die Fertigungsdateien in `../fertigung/drucksensor/` und `../fertigung/nutzen/` sind auf dem Stand v1.1 (M3).
 
 ## K1 — ACHTUNG neue Belegung
 
