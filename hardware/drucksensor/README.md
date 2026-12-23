@@ -1,4 +1,4 @@
-# OpenVent P300 – Drucksensorplatine (v1.0, digital, I²C)
+# OpenVent P300 – Drucksensorplatine (v1.1, digital, I²C)
 
 > ⚠️ Netzspannung, nicht normgeprüft: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Arbeiten an Netzspannung nur durch Elektrofachkräfte.
 
@@ -10,17 +10,20 @@ liegen nicht im Repository). Gleiche Maße **80 × 40 mm**, gleiche Lage der Sen
 TCA9548A direkt am ESP32 der neuen Steuerung (beide Sensoren haben die feste Adresse 0x25).
 
 Schaltplan `Drucksensor.kicad_sch` (ERC 0, erzeugt mit `tools/gen_drucksensor.py`), Leiterplatte
-`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 4 Silkscreen-Warnungen), GND-Fläche auf beiden Lagen, um die Befestigungslöcher Ø ≈ 10 mm
+`Drucksensor.kicad_pcb` (DRC 0 Fehler, 0 offen, 2 Silkscreen-Warnungen), GND-Fläche auf beiden Lagen, um die Befestigungslöcher Ø ≈ 10 mm
 kupferfrei (Schraubenkopf/Scheibe). Footprint der Sensoren:
 `lib/Drucksensor.pretty/Sensirion_SDP81x` (aus Datenblatt Fig. 3, erzeugt mit `tools/gen_sdp81x_footprint.py`).
 
-Beschriftung: „OpenVent P300 / Drucksensor v1.0 / CERN-OHL-S-2.0 2026-11“ am linken Rand, Platzhalter
+Beschriftung: „OpenVent P300 / Drucksensor v1.1 / CERN-OHL-S-2.0 2026-11“ am linken Rand, Platzhalter
 `JLCJLCJLCJLC` für die JLCPCB-Auftragsnummer, Open-Source-Hardware-Logo auf der Unterseite.
 
 **Stand (2026-12-14):** gefertigt und am Tisch an der Hauptplatine getestet: TCA9548A und beide SDP810
 antworten, Nullpunkt ±0,05 Pa, beide Sensoren reagieren auf Druck. Im Gerät eingebaut und in Betrieb.
 Die Befestigungslöcher waren in v1.0 für M4 (Ø 4,3 mm) ausgelegt, die Gewindebolzen im Gehäuse sind aber M3; seit
-2026-12-15 sind sie auf Ø 3,2 mm geändert (Lage unverändert).
+2026-12-15 sind sie auf Ø 3,2 mm geändert (v1.1, Lage unverändert).
+
+> **Achtung:** Die Fertigungsdateien in `../fertigung/drucksensor/` und `../fertigung/nutzen/` sind noch von v1.0
+> (Befestigungslöcher Ø 4,3 mm), die Dateien für v1.1 folgen.
 
 ## K1 — ACHTUNG neue Belegung
 
