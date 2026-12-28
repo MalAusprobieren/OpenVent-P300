@@ -16,7 +16,7 @@ Teile leicht austauschen lassen:
 | `packages/druck.yaml` | 2 × SDP810 über TCA9548A an J7 (I²C-Bus 2, IO10/IO11): Druckverlust über den Wärmetauscher, Zu- und Abluft, in Pa |
 | `packages/abluft.yaml` | Abluft-Sensorplatine an J13 (I²C-Bus 1, IO8/IO9): SHT40, SGP41, SCD41 |
 | `packages/relais.yaml` | Bypass (K1/K2 IO16/IO17, gegenseitig verriegelt) als Klappe, K3/K4 (IO18/IO21) als Schalter |
-| `packages/regelung.yaml` | Lüfterstufen, Bypass-Automatik, Frostschutz, Fehler-LED |
+| `packages/regelung.yaml` | Lüfterstufen 0–5, Bypass-Automatik, Frostschutz, Fehler-LED |
 | `packages/filter.yaml`, `packages/filterpruefung.h` | [Filterwarnung](#filterwarnung) über den Druckverlust am Wärmetauscher |
 
 **Stand:** Die Firmware läuft seit Dezember 2026 auf der Anlage des Autors (ESPHome 2026.11): Lüfter, Drehzahlen,
@@ -42,6 +42,30 @@ Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Vorheizregi
    Log-Ausgabe kommt ebenfalls über USB (`esphome logs`); UART0 liegt zusätzlich an J16.
 3. Danach geht jedes Update per WLAN (OTA).
 
+## Lüfterstufen
+
+Schieberegler „Lüfterstufe“ von 0 bis 5. Die Prozentwerte beziehen sich auf „Basis-Tastgrad Stufe 3“ (Voreinstellung 50 %):
+
+| Stufe | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Tastgrad in % der Basis | aus | 70 | 85 | 100 | 115 | 130 |
+| Stufe des Originals | – | 1 | – | 2 | – | 3 |
+
+## Luftqualität
+
+„Luftqualität“ übersetzt die Indizes des SGP41 (Abluft-Sensorplatine) in Worte. Es zählt der schlechtere der beiden
+Werte; ist es der NOx-Index, steht „(Verbrennungsgase)“ dabei. In der ersten Stunde nach dem Start steht dort „lernt noch“.
+
+| Anzeige | VOC-Index | NOx-Index |
+|---|---|---|
+| gut | unter 80 | 1–19 |
+| normal | 80–149 | 1–19 |
+| erhöht | 150–249 | 20–149 |
+| schlecht | ab 250 | ab 150 |
+
+Die Grenzen sind Annahmen (**PRÜFEN**). Beide Indizes vergleichen nur mit den letzten Tagen und ersetzen keine
+CO₂-Messung.
+
 ## Filterwarnung
 
 Braucht die Drucksensorplatine. Der Wärmetauscher dient als Messblende: Setzt sich ein Filter zu, strömt bei gleicher
@@ -49,8 +73,8 @@ Drehzahl weniger Luft, und der Druckverlust über den Wärmetauscher sinkt. Die 
 einer Referenz, die mit frischen Filtern gemessen wurde.
 
 1. Beide Filter durch neue ersetzen, Gerät schließen, Bypass geschlossen lassen.
-2. **„Neue Filter eingesetzt“** drücken. Die Anlage fährt 15 Minuten lang die Stufen 1 bis 3 ab und kehrt dann zur
-   eingestellten Stufe zurück. Eine Stufe von Hand zu wählen bricht die Messung ab, die alte Referenz bleibt erhalten.
+2. **„Neue Filter eingesetzt“** drücken. Die Anlage fährt 15 Minuten lang die Stufen 1, 3 und 5 ab und kehrt dann
+   zur eingestellten Stufe zurück. Eine Stufe von Hand zu wählen bricht die Messung ab, die alte Referenz bleibt erhalten.
 3. „Filterprüfung“ zeigt danach „aktiv“. „Filter Außenluft“ und „Filter Abluft“ zeigen den Druckverlust in Prozent der
    Referenz (100 % = wie neu, Mittelwert über etwa 30 Minuten).
 

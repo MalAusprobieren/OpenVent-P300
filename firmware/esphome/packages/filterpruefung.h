@@ -2,13 +2,13 @@
 // Rechenteil der Filterprüfung (packages/filter.yaml). Ohne ESPHome-Abhängigkeiten, damit er sich am PC testen lässt.
 //
 // Prinzip: Der Wärmetauscher ist die Messblende. Ein voller Filter senkt bei gleicher Drehzahl den Luftstrom und damit
-// den Druckverlust über den Wärmetauscher. Verglichen wird mit einer Referenz aus drei Punkten (Stufe 1–3).
+// den Druckverlust über den Wärmetauscher. Verglichen wird mit einer Referenz aus drei Punkten (Stufe 1, 3 und 5).
 #include <algorithm>
 #include <cmath>
 
 namespace filterpruefung {
 
-// Referenz eines Luftwegs: Druckverlust [Pa] und Drehzahl [min⁻¹] in Stufe 1, 2, 3. Alles 0 = keine Referenz.
+// Referenz eines Luftwegs: Druckverlust [Pa] und Drehzahl [min⁻¹] in Stufe 1, 3, 5. Alles 0 = keine Referenz.
 struct Referenz {
   float dp[3];
   float n[3];

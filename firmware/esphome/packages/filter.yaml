@@ -2,9 +2,10 @@
 #
 # Voller Filter → bei gleicher Drehzahl weniger Luft → weniger Druckverlust am Wärmetauscher als mit frischem Filter.
 #
-# Bedienung: nur nach dem Einsetzen NEUER Filter (beide) "Neue Filter eingesetzt" drücken, nicht nach dem Reinigen. Die Anlage fährt dann 15 min lang die Stufen 1–3 ab
-# (je 3 min einschwingen, 2 min messen) und speichert Druck und Drehzahl als Referenz. Eine Stufe von Hand wählen
-# bricht ab, die alte Referenz bleibt dann erhalten.
+# Bedienung: nur nach dem Einsetzen NEUER Filter (beide) "Neue Filter eingesetzt" drücken, nicht nach dem Reinigen. Die Anlage fährt
+# dann 15 min lang die Stufen 1, 3 und 5 ab (je 3 min einschwingen, 2 min messen) und speichert Druck und Drehzahl als
+# Referenz; Stufe 2 und 4 werden dazwischen interpoliert. Eine Stufe von Hand wählen bricht ab, die alte Referenz
+# bleibt dann erhalten.
 #
 # Pause bei Anlage aus, Frostschutz (Zuluft gedrosselt), nicht geschlossenem Bypass (Luft am Wärmetauscher vorbei),
 # Lüfterstörung und Drucksensorfehler. Der letzte Wert bleibt so lange stehen.
@@ -16,7 +17,7 @@ esphome:
 
 globals:
   # [0] = Zuluftweg (Außenluftfilter: Lüfter 2, druck1), [1] = Abluftweg (Abluftfilter: Lüfter 1, druck2)
-  # Inhalt: Druckverlust Stufe 1–3 [Pa], Drehzahl Stufe 1–3 [min⁻¹]. Einfache Zahlenfelder, weil ESPHome die globals
+  # Inhalt: Druckverlust Stufe 1/3/5 [Pa], Drehzahl Stufe 1/3/5 [min⁻¹]. Einfache Zahlenfelder, weil ESPHome die globals
   # vor den eigenen Includes anlegt; der flüchtige Teil (neu, weg) steht deshalb in filterpruefung.h.
   - id: filter_ref_zu
     type: float[6]
@@ -125,7 +126,8 @@ interval:
           if (takt >= 0) {
             // Referenzmessung: je Stufe 30 Takte, davon die letzten 12 mitteln.
             int schritt = takt / 30, pos = takt % 30;
-            bool von_hand = pos > 0 && id(stufe_test) != schritt + 1;
+            int mess_stufe = 2 * schritt + 1;  // Stufe 1, 3, 5
+            bool von_hand = pos > 0 && id(stufe_test) != mess_stufe;
             if (von_hand || !pause.empty()) {
               id(filter_meldung) = "Referenzmessung abgebrochen: " + (von_hand ? std::string("Stufe geändert") : pause);
               id(filter_takt) = -1;
@@ -135,7 +137,7 @@ interval:
             } else {
               if (takt == 0) neu[0] = neu[1] = Referenz{};
               if (pos == 0) {
-                id(stufe_test) = schritt + 1;
+                id(stufe_test) = mess_stufe;
                 id(stufe_anwenden).execute();
               }
               if (pos >= 18) {
@@ -151,7 +153,7 @@ interval:
                 id(stufe_anwenden).execute();
                 for (int w = 0; w < 2; w++)
                   for (int i = 0; i < 3; i++)
-                    ESP_LOGI("filter", "Referenz %s Stufe %d: %.1f Pa bei %.0f min-1", w ? "Abluft" : "Zuluft", i + 1,
+                    ESP_LOGI("filter", "Referenz %s Stufe %d: %.1f Pa bei %.0f min-1", w ? "Abluft" : "Zuluft", 2 * i + 1,
                              neu[w].dp[i], neu[w].n[i]);
                 if (gueltig(neu[0]) && gueltig(neu[1])) {
                   speichern(neu[0], id(filter_ref_zu));
@@ -162,7 +164,7 @@ interval:
                   id(filter_meldung) = "Referenzmessung unplausibel, nicht gespeichert";
                 }
               }
-              status = "Referenzmessung Stufe " + std::to_string(schritt + 1) + " von 3";
+              status = "Referenzmessung Stufe " + std::to_string(mess_stufe) + " (" + std::to_string(schritt + 1) + " von 3)";
             }
           } else {
             filterpruefung::weg[0].takt(laden(id(filter_ref_zu)), dp[0], n[0], pause.empty());

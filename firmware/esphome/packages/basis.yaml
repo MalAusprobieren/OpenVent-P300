@@ -61,6 +61,7 @@ light:
   - platform: binary
     id: led_fehler
     name: "LED Fehler"
+    internal: true            # wird von "Störung" geschaltet (regelung.yaml), Bedienung von Hand wäre sinnlos
     output: led_fehler_out
     restore_mode: ALWAYS_OFF
 

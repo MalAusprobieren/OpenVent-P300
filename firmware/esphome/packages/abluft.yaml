@@ -51,3 +51,37 @@ sensor:
   #   humidity:
   #     name: "Abluft Feuchte (SCD41)"
   #     internal: true
+
+# Luftqualität in Worten: Es zählt der schlechtere der beiden Indizes. Beide sind relativ zu den letzten Tagen
+# (VOC: 100 = wie üblich, NOx: 1 = wie üblich) und ersetzen keine CO₂-Messung.
+text_sensor:
+  - platform: template
+    id: luftqualitaet
+    name: "Luftqualität"
+    icon: mdi:air-filter
+    update_interval: 10s
+    lambda: |-
+      static const char *const TEXT[] = {"gut", "normal", "erhöht", "schlecht"};
+      static bool eingelaufen = false;
+      static int stufe = -1;
+      // Grenzen PRÜFEN: nach einigen Wochen mit dem Verlauf vergleichen.
+      auto voc_stufe = [](float v) { return v < 80 ? 0 : v < 150 ? 1 : v < 250 ? 2 : 3; };
+      auto nox_stufe = [](float n) { return n < 20 ? 0 : n < 150 ? 2 : 3; };
+
+      std::string text;
+      float voc = id(abluft_voc).state, nox = id(abluft_nox).state;
+      if (millis() > 3600000UL) eingelaufen = true;   // erste Stunde nach dem Start
+      if (id(abluft_sgp41).is_failed() || id(abluft_sgp41).status_has_warning()) {
+        text = "Sensor antwortet nicht";
+      } else if (!eingelaufen || std::isnan(voc) || std::isnan(nox)) {
+        text = "lernt noch";
+      } else {
+        int neu = std::max(voc_stufe(voc), nox_stufe(nox));
+        // Erst zurückschalten, wenn der Wert deutlich unter der Grenze liegt, sonst springt die Anzeige hin und her.
+        if (neu < stufe) neu = std::min(stufe, std::max(voc_stufe(voc + 10), nox_stufe(nox + 5)));
+        stufe = neu;
+        text = TEXT[stufe];
+        if (stufe >= 2 && nox_stufe(nox) > voc_stufe(voc)) text += " (Verbrennungsgase)";
+      }
+      if (id(luftqualitaet).has_state() && id(luftqualitaet).state == text) return {};
+      return text;
