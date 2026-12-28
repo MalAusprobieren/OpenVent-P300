@@ -1,6 +1,6 @@
 # OpenVent P300 – Abluftsensor (v1.0, I²C)
 
-> ⚠️ Ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Die Sensorplatine selbst führt nur 5 V / 3,3 V, wird aber im Lüftungsgerät eingebaut.
+> ⚠️ Im eigenen Gerät erprobt, aber nicht normgeprüft: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Die Sensorplatine selbst führt nur 5 V / 3,3 V, wird aber im Lüftungsgerät eingebaut.
 
 Kleine Sensorplatine (**45 × 25 mm**) für die Abluft, angeschlossen über ca. 30 cm Kabel an **J13** der Hauptplatine.
 Alle drei Sensoren sind optional. **Standard: SHT40 und SGP41 bestückt, SCD41 (U4) nicht bestückt** – er kostet
