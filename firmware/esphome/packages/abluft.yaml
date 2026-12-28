@@ -13,6 +13,7 @@ i2c:
 
 sensor:
   - platform: sht4x
+    id: abluft_sht40
     i2c_id: bus_haupt
     address: 0x44
     update_interval: 30s
@@ -24,6 +25,7 @@ sensor:
       name: "Abluft Feuchte"
 
   - platform: sgp4x
+    id: abluft_sgp41
     i2c_id: bus_haupt
     compensation:
       humidity_source: abluft_feuchte

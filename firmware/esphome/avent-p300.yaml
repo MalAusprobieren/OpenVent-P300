@@ -18,3 +18,4 @@ packages:
   abluft: !include packages/abluft.yaml
   relais: !include packages/relais.yaml
   regelung: !include packages/regelung.yaml
+  filter: !include packages/filter.yaml

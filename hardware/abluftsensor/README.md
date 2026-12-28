@@ -18,6 +18,23 @@ Silkscreen-Warnungen). Beide wurden direkt in KiCad (über den KiCad-MCP-Server)
 also in KiCad machen. Footprint SGP41: `lib/Abluftsensor.pretty/Sensirion_SGP41_DFN-6_2.44x2.44mm_P0.8mm` nach
 Datenblatt V1.0 Fig. 18 (erzeugt mit `tools/gen_sgp41_footprint.py`, KiCad 10 bringt keinen mit).
 
+## Stand
+
+**2026-12-28:** gefertigt, am Tisch an der Hauptplatine geprüft und danach im Gerät an J13 eingebaut. SHT40 und SGP41
+antworten und liefern Werte, der SCD41 ist nicht bestückt. Messwerte etwa 30 min nach dem Start, Lüfterstufe 1:
+
+| Messwert | Wert |
+|---|---|
+| Temperatur (SHT40) | 20,1 °C |
+| Relative Feuchte (SHT40) | 55 % |
+| VOC-Index / NOx-Index (SGP41) | 100 / 1 (Normalwerte) |
+
+Offen:
+
+- Der SHT40 zeigt 1,5 K mehr als der NTC T3 in der Abluft (18,6 °C). Die Ursache ist ungeklärt: Eigenerwärmung,
+  Einbauort oder Toleranz des NTC. Falls T3 stimmt, liegt die relative Feuchte in der Abluft eher bei 60 %.
+- Reaktion auf Feuchte und VOC (Duschen, Kochen) noch nicht geprüft.
+
 ## Schaltung
 
 - **Versorgung:** eigener Regler U1 AMS1117-3.3 aus +5 V (J1 Pin 1), C1 10 µF am Eingang, C2 22 µF am Ausgang,
@@ -58,6 +75,7 @@ Nicht an J7 (Drucksensor, 4-polig) stecken.
 
 Paket [`firmware/esphome/packages/abluft.yaml`](../../firmware/esphome/packages/abluft.yaml) (I²C-Bus 1, IO8/IO9).
 Nicht bestückte Sensoren dort auskommentieren.
+Zur Inbetriebnahme ohne WLAN, mit Log über USB: [`inbetriebnahme-abluft.yaml`](../../firmware/esphome/README.md#testfirmware-abluft-sensorplatine-ohne-wlan).
 
 ## Fertigung
 

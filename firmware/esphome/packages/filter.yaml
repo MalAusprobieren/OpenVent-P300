@@ -1,0 +1,178 @@
+# Filterprüfung über den Druckverlust am Wärmetauscher (Drucksensorplatine, druck.yaml).
+#
+# Voller Filter → bei gleicher Drehzahl weniger Luft → weniger Druckverlust am Wärmetauscher als mit frischem Filter.
+#
+# Bedienung: nur nach dem Einsetzen NEUER Filter (beide) "Neue Filter eingesetzt" drücken, nicht nach dem Reinigen. Die Anlage fährt dann 15 min lang die Stufen 1–3 ab
+# (je 3 min einschwingen, 2 min messen) und speichert Druck und Drehzahl als Referenz. Eine Stufe von Hand wählen
+# bricht ab, die alte Referenz bleibt dann erhalten.
+#
+# Pause bei Anlage aus, Frostschutz (Zuluft gedrosselt), nicht geschlossenem Bypass (Luft am Wärmetauscher vorbei),
+# Lüfterstörung und Drucksensorfehler. Der letzte Wert bleibt so lange stehen.
+# Auch verstellte Ventile oder geänderte Kanäle verschieben den Wert → danach ebenfalls neue Referenz messen.
+
+esphome:
+  includes:
+    - packages/filterpruefung.h
+
+globals:
+  # [0] = Zuluftweg (Außenluftfilter: Lüfter 2, druck1), [1] = Abluftweg (Abluftfilter: Lüfter 1, druck2)
+  # Inhalt: Druckverlust Stufe 1–3 [Pa], Drehzahl Stufe 1–3 [min⁻¹]. Einfache Zahlenfelder, weil ESPHome die globals
+  # vor den eigenen Includes anlegt; der flüchtige Teil (neu, weg) steht deshalb in filterpruefung.h.
+  - id: filter_ref_zu
+    type: float[6]
+    restore_value: true
+  - id: filter_ref_ab
+    type: float[6]
+    restore_value: true
+  - id: filter_takt           # Referenzmessung: 10-s-Takte seit Start, -1 = keine Messung
+    type: int
+    initial_value: "-1"
+  - id: filter_meldung        # Ergebnis der letzten Referenzmessung, falls sie nicht geklappt hat
+    type: std::string
+
+button:
+  - platform: template
+    name: "Neue Filter eingesetzt"
+    icon: mdi:air-filter
+    entity_category: config
+    on_press:
+      - lambda: |-
+          if (id(filter_takt) >= 0) return;
+          id(filter_meldung) = "";
+          id(filter_takt) = 0;
+
+number:
+  - platform: template
+    id: filter_schwelle
+    name: "Filterwarnung unter"
+    icon: mdi:air-filter
+    unit_of_measurement: "%"
+    min_value: 40
+    max_value: 90
+    step: 5
+    initial_value: 70         # PRÜFEN: mit dem Wert beim nächsten fälligen Filterwechsel vergleichen
+    restore_value: true
+    optimistic: true
+    entity_category: config
+
+sensor:
+  - platform: template
+    id: filter_prozent_zu
+    name: "Filter Außenluft"
+    icon: mdi:air-filter
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    state_class: measurement
+    update_interval: 60s
+    lambda: return filterpruefung::weg[0].prozent();
+  - platform: template
+    id: filter_prozent_ab
+    name: "Filter Abluft"
+    icon: mdi:air-filter
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    state_class: measurement
+    update_interval: 60s
+    lambda: return filterpruefung::weg[1].prozent();
+
+binary_sensor:
+  - platform: template
+    id: filter_warnung_zu
+    name: "Filter Außenluft prüfen"
+    device_class: problem
+    lambda: |-
+      float p = id(filter_prozent_zu).state;
+      return p < id(filter_schwelle).state + (id(filter_warnung_zu).state ? 5.0f : 0.0f);
+    filters:
+      - delayed_on: 1h
+  - platform: template
+    id: filter_warnung_ab
+    name: "Filter Abluft prüfen"
+    device_class: problem
+    lambda: |-
+      float p = id(filter_prozent_ab).state;
+      return p < id(filter_schwelle).state + (id(filter_warnung_ab).state ? 5.0f : 0.0f);
+    filters:
+      - delayed_on: 1h
+
+text_sensor:
+  - platform: template
+    id: filter_status
+    name: "Filterprüfung"
+    icon: mdi:air-filter
+
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          using namespace filterpruefung;
+          const float dp[2] = {id(druck1).state, id(druck2).state};
+          const float n[2] = {id(drehzahl2).state, id(drehzahl1).state};
+
+          std::string pause;
+          if (id(stufe_gespeichert) == 0) pause = "Anlage aus";
+          else if (id(luefter_stoerung).state) pause = "Lüfterstörung";
+          else if (id(frostschutz).state) pause = "Frostschutz";
+          else if (id(bypass)->position > 0.01f || id(bypass)->current_operation != cover::COVER_OPERATION_IDLE)
+            pause = "Bypass nicht geschlossen";
+          // Nach einem Lesefehler behält der Sensor den alten Wert, deshalb auch den Fehlerstatus prüfen.
+          else if (std::isnan(dp[0]) || std::isnan(dp[1]) || id(druck1).status_has_warning() ||
+                   id(druck2).status_has_warning() || id(druck1).is_failed() || id(druck2).is_failed())
+            pause = "Drucksensor antwortet nicht";
+
+          std::string status;
+          int takt = id(filter_takt);
+          if (takt >= 0) {
+            // Referenzmessung: je Stufe 30 Takte, davon die letzten 12 mitteln.
+            int schritt = takt / 30, pos = takt % 30;
+            bool von_hand = pos > 0 && id(stufe_test) != schritt + 1;
+            if (von_hand || !pause.empty()) {
+              id(filter_meldung) = "Referenzmessung abgebrochen: " + (von_hand ? std::string("Stufe geändert") : pause);
+              id(filter_takt) = -1;
+              id(stufe_test) = 0;
+              // Bei Lüfterstörung bleiben beide Lüfter aus.
+              if (!id(luefter_stoerung).state) id(stufe_anwenden).execute();
+            } else {
+              if (takt == 0) neu[0] = neu[1] = Referenz{};
+              if (pos == 0) {
+                id(stufe_test) = schritt + 1;
+                id(stufe_anwenden).execute();
+              }
+              if (pos >= 18) {
+                for (int w = 0; w < 2; w++) {
+                  neu[w].dp[schritt] += dp[w] / 12.0f;
+                  neu[w].n[schritt] += n[w] / 12.0f;
+                }
+              }
+              id(filter_takt) = takt + 1;
+              if (takt + 1 == 90) {
+                id(filter_takt) = -1;
+                id(stufe_test) = 0;
+                id(stufe_anwenden).execute();
+                for (int w = 0; w < 2; w++)
+                  for (int i = 0; i < 3; i++)
+                    ESP_LOGI("filter", "Referenz %s Stufe %d: %.1f Pa bei %.0f min-1", w ? "Abluft" : "Zuluft", i + 1,
+                             neu[w].dp[i], neu[w].n[i]);
+                if (gueltig(neu[0]) && gueltig(neu[1])) {
+                  speichern(neu[0], id(filter_ref_zu));
+                  speichern(neu[1], id(filter_ref_ab));
+                  filterpruefung::weg[0].zuruecksetzen();
+                  filterpruefung::weg[1].zuruecksetzen();
+                } else {
+                  id(filter_meldung) = "Referenzmessung unplausibel, nicht gespeichert";
+                }
+              }
+              status = "Referenzmessung Stufe " + std::to_string(schritt + 1) + " von 3";
+            }
+          } else {
+            filterpruefung::weg[0].takt(laden(id(filter_ref_zu)), dp[0], n[0], pause.empty());
+            filterpruefung::weg[1].takt(laden(id(filter_ref_ab)), dp[1], n[1], pause.empty());
+          }
+
+          if (status.empty()) {
+            if (!id(filter_meldung).empty()) status = id(filter_meldung);
+            else if (!gueltig(laden(id(filter_ref_zu))) || !gueltig(laden(id(filter_ref_ab)))) status = "Referenz fehlt";
+            else if (!pause.empty()) status = "Pause: " + pause;
+            else status = "aktiv";
+          }
+          if (!id(filter_status).has_state() || id(filter_status).state != status) id(filter_status).publish_state(status);

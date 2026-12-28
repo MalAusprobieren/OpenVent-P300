@@ -65,7 +65,7 @@ Stand 2026-11-25 (v1.0), Details in [`hardware/hauptplatine/README.md`](../hardw
 
 - Lüfter-Typenschild, Anlaufschwelle am gelben Eingang; PWM-Pegel/Frequenz am Original (Oszi).
 - Bypass-Motor (230 V laut Handbuch, Laufzeit, Endlagen?), Strombedarf der 10-V-Leitung.
-- Abluft-Sensorplatine entwerfen.
+- Abluft-Sensorplatine (in Betrieb): Temperaturabweichung zu T3 klären, Reaktion auf Feuchte und VOC prüfen.
 - Belegung von J3 (K3/K4) am Kabelbaum prüfen.
 - Platinen fertigen lassen und in Betrieb nehmen.
 

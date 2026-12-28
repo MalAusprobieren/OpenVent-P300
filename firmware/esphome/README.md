@@ -9,6 +9,7 @@ Teile leicht austauschen lassen:
 |---|---|
 | `avent-p300.yaml` | Hauptdatei, bindet die Pakete ein |
 | `inbetriebnahme-druck.yaml` | Testfirmware für die Drucksensorplatine, ohne WLAN, Log über USB |
+| `inbetriebnahme-abluft.yaml` | Testfirmware für die Abluft-Sensorplatine, ohne WLAN, Log über USB |
 | `packages/basis.yaml` | ESP32-S3, WLAN mit Notfall-Hotspot, Home-Assistant-API, OTA, Log über USB, Status-LEDs |
 | `packages/luefter.yaml` | 2 Lüfter (PWM IO4/IO5), Tacho (IO6/IO7), Störungserkennung |
 | `packages/temperatur.yaml` | NTC T1–T4 über MCP3208 (SPI IO12–IO15), Fühlerstörung |
@@ -16,16 +17,19 @@ Teile leicht austauschen lassen:
 | `packages/abluft.yaml` | Abluft-Sensorplatine an J13 (I²C-Bus 1, IO8/IO9): SHT40, SGP41, SCD41 |
 | `packages/relais.yaml` | Bypass (K1/K2 IO16/IO17, gegenseitig verriegelt) als Klappe, K3/K4 (IO18/IO21) als Schalter |
 | `packages/regelung.yaml` | Lüfterstufen, Bypass-Automatik, Frostschutz, Fehler-LED |
+| `packages/filter.yaml`, `packages/filterpruefung.h` | [Filterwarnung](#filterwarnung) über den Druckverlust am Wärmetauscher |
 
 **Stand:** Die Firmware läuft seit Dezember 2026 auf der Anlage des Autors (ESPHome 2026.11): Lüfter, Drehzahlen,
-Temperaturen und Druckverlust über den Wärmetauscher funktionieren. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad,
+Temperaturen, Druckverlust über den Wärmetauscher und die Abluft-Sensorplatine (SHT40, SGP41) funktionieren. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad,
 Laufzeit des Bypass-Motors) sind weiterhin Annahmen.
-Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Kalibrierung, Vorheizregister.
+Filterwarnung: Die Referenzmessung ist an der Anlage durchgelaufen, die Prüfung ist aktiv (2026-12-28: Außenluft 104 %,
+Abluft 101 %). Ob die Warnung bei einem vollen Filter rechtzeitig kommt, muss sich noch zeigen.
+Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Vorheizregister.
 
 <p align="center">
   <img src="../../docs/bilder/esphome-weboberflaeche.png" width="360"
        alt="Weboberfläche der ESPHome-Firmware mit allen Sensoren, Lüftern, Bypass und Einstellungen">
-  <br><em>Weboberfläche unter http://avent-p300.local (Abluft-Sensorplatine nicht angeschlossen, daher „NA“)</em>
+  <br><em>Weboberfläche unter http://avent-p300.local (Aufnahme noch ohne Abluft-Sensorplatine, daher „NA“)</em>
 </p>
 
 ## Erste Inbetriebnahme
@@ -37,6 +41,28 @@ Noch nicht umgesetzt: Konstantvolumenstrom über den Differenzdruck, Kalibrierun
    Die 230-V-Seite muss dafür nicht angeschlossen sein; sie darf es aber (D1 trennt USB- und Netzteil-5-V).
    Log-Ausgabe kommt ebenfalls über USB (`esphome logs`); UART0 liegt zusätzlich an J16.
 3. Danach geht jedes Update per WLAN (OTA).
+
+## Filterwarnung
+
+Braucht die Drucksensorplatine. Der Wärmetauscher dient als Messblende: Setzt sich ein Filter zu, strömt bei gleicher
+Drehzahl weniger Luft, und der Druckverlust über den Wärmetauscher sinkt. Die Firmware vergleicht ihn je Luftweg mit
+einer Referenz, die mit frischen Filtern gemessen wurde.
+
+1. Beide Filter durch neue ersetzen, Gerät schließen, Bypass geschlossen lassen.
+2. **„Neue Filter eingesetzt“** drücken. Die Anlage fährt 15 Minuten lang die Stufen 1 bis 3 ab und kehrt dann zur
+   eingestellten Stufe zurück. Eine Stufe von Hand zu wählen bricht die Messung ab, die alte Referenz bleibt erhalten.
+3. „Filterprüfung“ zeigt danach „aktiv“. „Filter Außenluft“ und „Filter Abluft“ zeigen den Druckverlust in Prozent der
+   Referenz (100 % = wie neu, Mittelwert über etwa 30 Minuten).
+
+**Nach dem Reinigen den Taster nicht drücken.** Der Wert steigt dann von selbst wieder und zeigt, wie viel das Reinigen
+gebracht hat. Eine neue Referenz würde den gebrauchten Filter zu 100 % erklären, und die Warnung käme zu spät.
+
+Liegt ein Wert eine Stunde lang unter „Filterwarnung unter“ (Voreinstellung 70 %, **PRÜFEN**), meldet „Filter … prüfen“
+ein Problem. Die rote LED bleibt aus, weil es keine Störung ist. Der Prozentwert ist der Druckverlust, nicht die
+Luftmenge; diese sinkt meist weniger stark.
+
+Die Prüfung pausiert bei abgeschalteter Anlage, Frostschutz, nicht geschlossenem Bypass, Lüfterstörung und
+Drucksensorfehler. Verstellte Ventile verändern den Wert ebenfalls, danach die Referenz neu messen.
 
 ## Testfirmware Drucksensorplatine (ohne WLAN)
 
@@ -51,6 +77,18 @@ Alle 2 s steht im Log eine Zeile `[pruefung]`: ob TCA9548A (0x70) und beide SDP8
 ob die ESPHome-Komponente läuft, und die Drücke in Pa (Messung jede Sekunde). Sanft in einen Schlauch pusten:
 an P+ muss der Wert positiv werden. FE (rot) leuchtet, solange ein Teil nicht antwortet. Danach wieder
 `avent-p300.yaml` per USB aufspielen (die Testfirmware hat kein OTA).
+
+## Testfirmware Abluft-Sensorplatine (ohne WLAN)
+
+`inbetriebnahme-abluft.yaml` prüft auf dieselbe Weise die Abluft-Sensorplatine an J13:
+
+```
+esphome run inbetriebnahme-abluft.yaml
+```
+
+Die Zeile `[pruefung]` zeigt, ob SHT40 (0x44), SGP41 (0x59) und SCD41 (0x62, normalerweise nicht bestückt) antworten,
+und die Messwerte. Beim Anhauchen müssen Feuchte und Temperatur steigen. FE (rot) leuchtet, solange SHT40 oder SGP41
+nicht antwortet.
 
 ## WLAN nachträglich einrichten oder ändern
 

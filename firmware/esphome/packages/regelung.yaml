@@ -10,6 +10,10 @@ globals:
     type: int
     restore_value: true
     initial_value: "2"
+  # Vorübergehende Stufe für Messläufe (filter.yaml), 0 = keine. Wird nicht gespeichert; eine Wahl von Hand hat Vorrang.
+  - id: stufe_test
+    type: int
+    initial_value: "0"
 
 select:
   - platform: template
@@ -25,6 +29,7 @@ select:
           else if (x == "Stufe 1") id(stufe_gespeichert) = 1;
           else if (x == "Stufe 2") id(stufe_gespeichert) = 2;
           else id(stufe_gespeichert) = 3;
+          id(stufe_test) = 0;
       - script.execute: stufe_anwenden
 
 number:
@@ -105,7 +110,7 @@ script:
     then:
       - lambda: |-
           static const float faktor[] = {0.0f, 0.7f, 1.0f, 1.3f};
-          int s = id(stufe_gespeichert);
+          int s = id(stufe_test) > 0 ? id(stufe_test) : id(stufe_gespeichert);
           if (s < 0 || s > 3) s = 2;
           float basis = id(basis_prozent).state;
           if (std::isnan(basis)) basis = 50;

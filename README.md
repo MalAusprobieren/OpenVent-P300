@@ -64,12 +64,14 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
   [README der Hauptplatine](hardware/hauptplatine/README.md). Firmware-Updates gehen per WLAN (OTA).
 - Drucksensorplatine: gefertigt, eingebaut und in Betrieb (Druckverlust über den Wärmetauscher je Luftweg);
   Befestigungslöcher ab 2026-12-15 für M3 statt M4; Testfirmware ohne WLAN: [`firmware/esphome/inbetriebnahme-druck.yaml`](firmware/esphome/README.md#testfirmware-drucksensorplatine-ohne-wlan).
-- Abluftsensorplatine: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt.
+- Abluftsensorplatine: gefertigt und seit 2026-12-28 im Gerät in Betrieb (SHT40 und SGP41, ohne SCD41);
+  [erste Messwerte und offene Punkte](hardware/abluftsensor/README.md#stand). Ein Sensor für die Zuluft ist geplant,
+  aber noch nicht angeschlossen.
 - Fernbedienungs-Adapter: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt; Firmware dafür fehlt
   ([docs/Fernbedienung.md](docs/Fernbedienung.md)).
 - Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den
   READMEs der Platinen („Annahmen aus dem Entwurf“).
-- Firmware: Grundfunktionen vorhanden, Regelung über Differenzdruck fehlt noch.
+- Firmware: Grundfunktionen und [Filterwarnung](firmware/esphome/README.md#filterwarnung) vorhanden, Regelung über Differenzdruck fehlt noch.
 
 <p align="center">
   <img src="docs/bilder/eingebaut.jpeg" width="480"
@@ -80,7 +82,7 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 <p align="center">
   <img src="docs/bilder/esphome-weboberflaeche.png" width="360"
        alt="Weboberfläche der ESPHome-Firmware: Drehzahlen, Druckverlust über den Wärmetauscher, Temperaturen T1–T4, Lüfterstufe, Bypass und Einstellungen">
-  <br><em>Weboberfläche der Firmware im Betrieb (Stufe 1; die Abluft-Sensorplatine ist noch nicht angeschlossen, daher „NA“)</em>
+  <br><em>Weboberfläche der Firmware im Betrieb (Stufe 1; Aufnahme noch ohne Abluft-Sensorplatine, daher „NA“)</em>
 </p>
 
 ## Nachbauen

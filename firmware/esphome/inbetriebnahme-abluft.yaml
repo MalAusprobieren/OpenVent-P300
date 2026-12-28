@@ -1,0 +1,68 @@
+# Inbetriebnahme der Abluft-Sensorplatine (hardware/abluftsensor) an J13 der Hauptplatine.
+#
+# Testfirmware OHNE WLAN, API und OTA: Die Hauptplatine braucht dafür weder Antenne noch secrets.yaml.
+# Alles läuft über die USB-C-Buchse J14, auch die Log-Ausgabe.
+#
+#   Flashen + Log:  esphome run inbetriebnahme-abluft.yaml   (Port wählen; ggf. BOOT halten, RESET tippen)
+#   Nur Log:        esphome logs inbetriebnahme-abluft.yaml
+#
+# Alle 2 s erscheint eine Zeile "[pruefung]" mit:
+#   - Antwort von SHT40 (0x44), SGP41 (0x59) und SCD41 (0x62, standardmäßig nicht bestückt) am I²C-Bus 1 (IO8/IO9)
+#   - Status der ESPHome-Komponente (ok / FEHLER = Setup gescheitert, z. B. Sensor beim Start nicht gefunden)
+#   - Messwerte (zum Test anhauchen: Feuchte und Temperatur steigen)
+# VOC- und NOx-Index bleiben nach dem Start zunächst ohne Wert bzw. bei 0, bis der Algorithmus eingelaufen ist.
+# LED ST (grün, IO1) blinkt bei einem Komponentenfehler, LED FE (rot, IO2) leuchtet, solange SHT40 oder SGP41
+# nicht antwortet.
+#
+# Später wieder die normale Firmware aufspielen: esphome run avent-p300.yaml (per USB, da diese hier kein OTA hat).
+
+substitutions:
+  name: avent-p300-test-abluft
+  friendly_name: Avent P300 Test Abluft
+
+packages:
+  abluft: !include packages/abluft.yaml
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32s3
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+status_led:
+  pin: GPIO1
+
+output:
+  - platform: gpio
+    id: led_fehler
+    pin: GPIO2
+
+# Schneller messen als im Betrieb (30 s), damit man beim Anhauchen sofort etwas sieht.
+sensor:
+  - id: !extend abluft_sht40
+    update_interval: 2s
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: |-
+          // Leere Schreibzugriffe = Adress-Abfrage (ACK ja/nein).
+          bool sht = id(bus_haupt)->write(0x44, nullptr, 0) == i2c::ERROR_OK;
+          bool sgp = id(bus_haupt)->write(0x59, nullptr, 0) == i2c::ERROR_OK;
+          bool scd = id(bus_haupt)->write(0x62, nullptr, 0) == i2c::ERROR_OK;
+          ESP_LOGI("pruefung", "SHT40: %s (%s) %.2f C %.1f %% | SGP41: %s (%s) VOC %.0f NOx %.0f | SCD41: %s",
+                   sht ? "ja" : "NEIN", id(abluft_sht40).is_failed() ? "FEHLER" : "ok",
+                   id(abluft_temperatur).state, id(abluft_feuchte).state,
+                   sgp ? "ja" : "NEIN", id(abluft_sgp41).is_failed() ? "FEHLER" : "ok",
+                   id(abluft_voc).state, id(abluft_nox).state,
+                   scd ? "ja" : "nein (normal, wenn nicht bestückt)");
+          if (sht && sgp) id(led_fehler).turn_off(); else id(led_fehler).turn_on();

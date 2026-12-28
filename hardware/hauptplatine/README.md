@@ -300,7 +300,7 @@ Erledigt: **Antenne** – Pigtail-Buchse sitzt im [Antennenhalter](../antennenha
 
 | Idee | Stand |
 |---|---|
-| Abluft-Sensorplatine | Entworfen: [`../abluftsensor/`](../abluftsensor/README.md) (45 × 25 mm, SHT40/SGP41/SCD41) an J13; Firmware-Paket `abluft.yaml`. |
+| Abluft-Sensorplatine | In Betrieb seit 2026-12-28: [`../abluftsensor/`](../abluftsensor/README.md) (45 × 25 mm, SHT40/SGP41, SCD41 optional) an J13; Firmware-Paket `abluft.yaml`. |
 
 ## Nicht enthalten (Original-Funktionen)
 
