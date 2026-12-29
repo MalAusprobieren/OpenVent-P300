@@ -21,7 +21,7 @@ unten ist **aus dem Handbuch, nicht am Gerät gemessen** — Pegel und Strombeda
 | J8 | 2, 4 | Luftqualität, Luftfeuchte (Hygrostat: potentialfrei gegen 12 V) |
 | J8 | 5 | Vorheizregister 0–10 V Ausgang |
 | J8 | 7, 8 | externe Volumenstromvorgabe 0–10 V (3 V = Stufe 1, 6 V = 2, 9 V = 3) / 0 V |
-| J9 | 1, 3, 5, 7 | 12 V, Senden, Empfangen, 0 V (Funkmodul der Fernbedienung). Bauform 2 × 4 Wannenstecker RM 2,54; das Handbuch zählt nur die belegte Reihe als 1–4, Pins 2, 4, 6, 8 sind frei |
+| J9 | 1–4 (Zählung im Handbuch) | 12 V, Senden, Empfangen, 0 V (Funkmodul der Fernbedienung). Bauform 2 × 4 Wannenstecker RM 2,54. **Achtung:** Die frühere Zuordnung auf 1, 3, 5, 7 war am Adapter v1.0 gespiegelt (12 V und 0 V vertauscht), siehe [Fernbedienung.md](Fernbedienung.md); vor dem Anschließen messen |
 
 Zusätzlich: schwarzer Reset-Taster auf der Platine, weißer Unterbrecherschalter oben am Gerät
 (trennt die interne Stromversorgung).
@@ -43,7 +43,7 @@ Zusätzlich: schwarzer Reset-Taster auf der Platine, weißer Unterbrecherschalte
   Datenblatt), dann ADC/Verstärkung festlegen.
 - **Fernbedienung entfällt.** Funk (J9) wird nicht nachgebaut; HA ersetzt sie, Wochenprogramm
   läuft in HA. Wie das Funkmodul angebunden ist (Modbus RTU, 4800 Baud) und wie man es per Adapter an J15/J16
-  weiter nutzen könnte: [Fernbedienung.md](Fernbedienung.md) (ungetestet).
+  weiter nutzen könnte: [Fernbedienung.md](Fernbedienung.md) (Adapter v1.0 fehlerhaft).
 
 ## Regelung, die der ESP32 nachbilden muss
 

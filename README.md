@@ -49,8 +49,8 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 | [`hardware/hauptplatine/`](hardware/hauptplatine/README.md) | KiCad-Projekt der Steuerplatine: ESP32-S3-Modul (externe Antenne), USB-C, 2 Lüfter (PWM/Tacho), 4 NTC über MCP3208, Bypass-Relais, 2 potentialfreie Relais, Mean-Well-Netzteil, Status-LEDs |
 | [`hardware/drucksensor/`](hardware/drucksensor/README.md) | Ersatz für die Drucksensorplatine: 2 × Sensirion SDP810 an I²C, ohne Mikrocontroller |
 | [`hardware/abluftsensor/`](hardware/abluftsensor/README.md) | optionale Sensorplatine für die Abluft an J13: SHT40 (Feuchte), SGP41 (VOC/NOx), SCD41 (CO₂), jeder Sensor optional |
-| [`hardware/fernbedienung/`](hardware/fernbedienung/README.md) | optionaler Adapter für die Original-Funkfernbedienung: steckt auf J15/J16, Step-up 5 → 12 V, Wannenstecker für das alte J9-Kabel |
-| [`hardware/nutzen/`](hardware/nutzen/README.md) | Fertigungsnutzen: Drucksensor, Abluftsensor und Fernbedienungs-Adapter als eine JLCPCB-Bestellung (erzeugt mit KiKit) |
+| [`hardware/fernbedienung/`](hardware/fernbedienung/README.md) | optionaler Adapter für die Original-Funkfernbedienung: steckt auf J15/J16, Step-up 5 → 12 V, Wannenstecker für das alte J9-Kabel. **🛑 v1.0 falsch belegt, nicht nachbauen (kann Schäden verursachen)** |
+| [`hardware/nutzen/`](hardware/nutzen/README.md) | Fertigungsnutzen: Drucksensor, Abluftsensor und Fernbedienungs-Adapter als eine JLCPCB-Bestellung (erzeugt mit KiKit). **🛑 Enthält den fehlerhaften Adapter v1.0, so nicht bestellen** |
 | [`hardware/bodenwanne/`](hardware/bodenwanne/README.md) | optionale 3D-gedruckte Bodenwanne für den Betrieb auf dem Tisch |
 | [`hardware/antennenhalter/`](hardware/antennenhalter/README.md) | 3D-gedruckter Halter für die WLAN-Antennenbuchse (waagerecht, mit Mutterntasche), wird neben H1 auf die Platinenkante geklemmt |
 | [`hardware/fertigung/`](hardware/hauptplatine/README.md#fertigung-bei-jlcpcb) | Gerber, Stückliste und Bestückungsdaten für JLCPCB |
@@ -67,7 +67,8 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 - Abluftsensorplatine: gefertigt und seit 2026-12-28 im Gerät in Betrieb (SHT40 und SGP41, ohne SCD41);
   [erste Messwerte und offene Punkte](hardware/abluftsensor/README.md#stand). Ein Sensor für die Zuluft ist geplant,
   aber noch nicht angeschlossen.
-- Fernbedienungs-Adapter: entworfen und geroutet (DRC ohne Fehler), noch nicht gefertigt; Firmware dafür fehlt
+- Fernbedienungs-Adapter: **v1.0 ist fehlerhaft** (12 V und 0 V an J3 vertauscht, kann Funkmodul und ESP32 beschädigen),
+  die Platine muss geändert werden; Firmware dafür fehlt
   ([docs/Fernbedienung.md](docs/Fernbedienung.md)).
 - Weiterhin **kein geprüftes Produkt** (keine Normprüfung, siehe Sicherheitshinweise). Offene Punkte stehen in den
   READMEs der Platinen („Annahmen aus dem Entwurf“).

@@ -1,5 +1,9 @@
 # OpenVent P300 – Fertigungsnutzen (Drucksensor, Abluftsensor, Fernbedienung)
 
+> 🛑 **So nicht bestellen:** Der enthaltene Fernbedienungs-Adapter v1.0 ist falsch belegt (12 V und 0 V an J3 vertauscht)
+> und kann Funkmodul und ESP32 beschädigen, siehe [Fehler in v1.0](../fernbedienung/README.md#fehler-in-v10). Der Nutzen
+> muss nach der Korrektur neu erzeugt werden. Drucksensor und Abluftsensor sind davon nicht betroffen.
+
 Die drei kleinen Platinen als **ein** Nutzen für JLCPCB. Grund: Jede hat eigene Extended-Teile, und der SGP41 auf dem
 Abluftsensor gibt es nur mit „Standard PCBA“. Einzeln bestellt fielen Einrichtungsgebühr, Leiterplattenauftrag und
 Versand dreimal an, als Nutzen einmal.

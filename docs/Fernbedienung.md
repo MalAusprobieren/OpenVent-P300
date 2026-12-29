@@ -1,7 +1,11 @@
-# Original-Funkfernbedienung weiter nutzen (Rekonstruktion, ungetestet)
+# Original-Funkfernbedienung weiter nutzen (Rekonstruktion, Adapter v1.0 fehlerhaft)
 
-Für alle, die an der Lüftung kein WLAN haben oder die Original-Fernbedienung behalten wollen. **Nichts davon ist mit
-der OpenVent-Platine ausprobiert.** Alles stammt aus dem Handbuch, dem Typenschild des Funkmoduls und zwei
+> 🛑 **Der Adapter v1.0 ist falsch belegt.** J3 ist gegenüber dem Originalkabel gespiegelt, 12 V und 0 V sind vertauscht. Das kann
+> Funkmodul, Adapter und ESP32 beschädigen. Nicht nachbauen und das Originalkabel nicht aufstecken. Details und nötige
+> Änderungen: [hardware/fernbedienung](../hardware/fernbedienung/README.md#fehler-in-v10).
+
+Für alle, die an der Lüftung kein WLAN haben oder die Original-Fernbedienung behalten wollen. **Die
+Kommunikation mit der OpenVent-Platine ist nicht ausprobiert.** Alles stammt aus dem Handbuch, dem Typenschild des Funkmoduls und zwei
 Hobbyprojekten, die die Schnittstelle an der *Original*-Steuerung mitgeschnitten haben. Firmware dafür gibt es noch
 nicht. Wer es umsetzt: bitte Messwerte und Ergebnis hier nachtragen.
 
@@ -12,7 +16,7 @@ nicht. Wer es umsetzt: bitte Messwerte und Ergebnis hier nachtragen.
 | Funkmodul („Wireless Module“) im Gerät | Product 055807-067850, PN 4DTH0010P01V04E01, **Versorgung 12 V DC**, Software V03.08.01 (Typenschild) |
 | Fernbedienung | z. B. DTH-029255-04, PN 4DTH0011P01V04E06 [2] |
 | Funk | 868,4 MHz, Nordic nRF905 (GFSK/ShockBurst), Reichweite laut Handbuch ca. 30 m [2] |
-| Anschluss an der Original-Steuerung | **J9**, 2 × 4 Wannenstecker RM 2,54 (Foto der Original-Platine). Belegt ist nur die Reihe mit Pin 1: Pin 1 = 12 V, Pin 3 = Senden, Pin 5 = Empfangen, Pin 7 = 0 V; Pins 2, 4, 6, 8 sind frei. Das Handbuch (Verdrahtungsplan S. 28) zählt die belegte Reihe als „1–4“. **Nicht** auf eine 1 × 4-Leiste umstecken: Ein um eine Reihe oder Spalte versetzter Stecker legt 12 V an eine Datenleitung. |
+| Anschluss an der Original-Steuerung | **J9**, 2 × 4 Wannenstecker RM 2,54 (Foto der Original-Platine). Laut Handbuch (Verdrahtungsplan S. 28, einreihig gezählt): 1 = 12 V (rot), 2 = Senden (gelb), 3 = Empfangen (grün), 4 = 0 V (rosa). Auf J3 des Adapters bezogen liegt das Originalkabel so: **Pin 1 = 0 V, 3 = Empfangen, 5 = Senden, 7 = 12 V** (Versorgung am Gerät bestätigt, Datenleitungen noch nicht). Die frühere, aus Fotos abgeleitete Zuordnung war genau gespiegelt und falsch. Vor dem Anschließen messen. **Nicht** auf eine 1 × 4-Leiste umstecken: Ein um eine Reihe oder Spalte versetzter Stecker legt 12 V an eine Datenleitung. |
 
 ## Wie die Fernbedienung angebunden ist
 
@@ -64,12 +68,13 @@ offen.
 ## Anschluss an die OpenVent-Platine: Adapterplatine
 
 Die Hauptplatine hat keinen J9. Dafür gibt es die Aufsteckplatine
-[hardware/fernbedienung](../hardware/fernbedienung/README.md) (entworfen, noch nicht gefertigt und nicht getestet). Sie
+[hardware/fernbedienung](../hardware/fernbedienung/README.md) (v1.0 gefertigt, **J3 falsch belegt**, wird geändert). Sie
 steckt auf **J15** (+5V, GND) und **J16** (GND, TX IO43, RX IO44) der Hauptplatine. Darauf sitzen:
 
 - ein Step-up MT3608 von 5 V auf ca. 12,4 V für das Funkmodul;
 - je 1 kΩ in Reihe in „Senden“ und „Empfangen“, sonst direkt an den ESP32, weil das Modul 3,3-V-Logik hat;
-- ein Wannenstecker 2 × 4 mit derselben Belegung wie J9, sodass das Originalkabel 1:1 passt.
+- ein Wannenstecker 2 × 4 für das J9-Kabel. **In v1.0 sind 12 V und 0 V vertauscht, das Originalkabel darf nicht
+  aufgesteckt werden.**
 
 J15 und J16 sind auf der Hauptplatine unbestückt, also Stiftleisten einlöten. Der Logger der Firmware läuft über USB,
 UART0 an J16 ist frei.
@@ -95,6 +100,8 @@ siehe Sicherheitshinweise):
 
 ## Offene Punkte
 
+- Adapter korrigieren (v1.1): J3 spiegeln. Die übrigen Pin-Nummern in diesem Dokument (Messwerte, Mitschnitt) folgen noch
+  der alten Zuordnung 1 = 12 V, 3 = Senden, 5 = Empfangen, 7 = 0 V; maßgeblich ist der Signalname.
 - Senderichtung nicht gemessen. Gemessen am Modul allein: Pegel 3,3 V (Pin 5 liegt in Ruhe auf 3,19 V, vermutlich
   der Sendeausgang des Moduls) und Strombedarf ca. 20 mA bei 12 V.
 - Bedeutung von Stufe 9, Lage der Fehlercodes, Register für Filteranzeige.

@@ -1,11 +1,46 @@
-# OpenVent P300 – Adapter für die Original-Funkfernbedienung (v1.0, ungetestet)
+# OpenVent P300 – Adapter für die Original-Funkfernbedienung (v1.0, fehlerhaft)
+
+> 🛑 **v1.0 ist falsch belegt: nicht nachbauen, nicht bestellen, das Originalkabel nicht auf J3 stecken.**
+> An J3 ist die **Belegung gegenüber dem Originalkabel gespiegelt, 12 V und 0 V sind vertauscht** (festgestellt am 2026-12-29 am gefertigten Adapter).
+> Das Funkmodul wird verpolt versorgt, die Drossel L1 wird sehr heiß. **Funkmodul, Adapter und der ESP32 auf der
+> Hauptplatine können dabei beschädigt werden.** Schaltplan, Layout und alle Fertigungsdateien (auch im
+> [Nutzen](../nutzen/README.md)) enthalten den Fehler noch. Siehe [Fehler in v1.0](#fehler-in-v10).
 
 > ⚠️ Ungeprüfter Entwurf: vor jeder Verwendung die [Sicherheitshinweise und den Haftungsausschluss](../../README.md#sicherheitshinweise-und-haftungsausschluss) lesen. Der Adapter selbst führt nur 5 V / 12 V, wird aber im Lüftungsgerät auf die Hauptplatine gesteckt.
 
-Kleine Aufsteckplatine, mit der das **Original-Funkmodul** der Pluggit-Fernbedienung an der neuen Steuerung weiterläuft,
+Kleine Aufsteckplatine, mit der das **Original-Funkmodul** der Pluggit-Fernbedienung an der neuen Steuerung weiterlaufen soll,
 z. B. für alle, die an der Lüftung kein WLAN haben. Hintergrund, Protokoll (Modbus RTU, 4800 8N1) und Messwerte:
-[docs/Fernbedienung.md](../../docs/Fernbedienung.md). **Firmware dafür gibt es noch nicht**, der Adapter ist nicht
-gefertigt und nicht getestet.
+[docs/Fernbedienung.md](../../docs/Fernbedienung.md). **Firmware dafür gibt es noch nicht.** Der Adapter v1.0
+ist gefertigt: Der Step-up liefert 12,5 V, die Belegung von J3 ist falsch.
+
+## Fehler in v1.0
+
+- **Befund:** Mit dem Originalkabel an J3 wurde L1 sehr heiß. Ohne Funkmodul bleibt sie kalt, und an J3 liegen 12,5 V.
+  Ursache: Die vier belegten Pins sind gespiegelt, also 12 V mit 0 V und Senden mit Empfangen vertauscht. Mit komplett
+  gespiegeltem Anschluss leuchtet die LED am Funkmodul.
+
+  | J3 Pin | v1.0 (falsch) | v1.1 (soll, für das Originalkabel) |
+  |---|---|---|
+  | 1 | +12 V | GND |
+  | 3 | Senden | Empfangen |
+  | 5 | Empfangen | Senden |
+  | 7 | GND | +12 V |
+  | 2, 4, 6, 8 | frei | frei |
+
+- **Wie es dazu kam:** Das Handbuch zählt J9 einreihig (1–4). Die Zuordnung auf die Pins 1/3/5/7 des 2 × 4-Steckers war
+  aus Fotos abgeleitet und nicht am Kabel nachgemessen.
+- **Noch offen:** Die Versorgung ist mit der gespiegelten Belegung bestätigt, die Datenleitungen nicht. Die Kommunikation
+  ist nicht getestet.
+- **Vorhandene v1.0-Platinen:** nur mit einzeln zugeordneten Adern verwenden, nach Signal und nicht nach Steckerposition.
+  Vor dem Anschließen 12 V und 0 V am Kabelende nachmessen, zuerst nur die Versorgung anschließen, mit Strombegrenzung.
+
+**Für die nächste Version (v1.1) zu ändern:**
+
+1. J3 in Schaltplan und Layout nach der Tabelle oben spiegeln.
+2. Vor der Bestellung die Datenleitungen mit einem Mitschnitt bestätigen (4800 8N1).
+3. Signalnamen neben J3 in den Bestückungsdruck, Versionsnummer auf v1.1.
+4. Verpolschutz oder Strombegrenzung für den 12-V-Ausgang prüfen.
+5. ERC/DRC, Fertigungsdateien neu erzeugen, danach auch den Nutzen.
 
 Schaltplan `Fernbedienung.kicad_sch` (ERC 0), Leiterplatte `Fernbedienung.kicad_pcb` (DRC 0 Fehler, 0 offen, nur
 Silkscreen-Warnungen). Beide direkt in KiCad bzw. über den KiCad-MCP-Server angelegt, Änderungen also in KiCad machen.
@@ -27,11 +62,11 @@ Platine 24,5 × 44,7 mm (L-Form), GND-Fläche auf beiden Lagen, OSHW-Logo und Be
 |---|---|---|---|
 | J1 | Buchsenleiste 1 × 3, **Unterseite** | Hauptplatine **J16** (UART0) | 1 GND, 2 ESP_TX (IO43), 3 ESP_RX (IO44) |
 | J2 | Buchsenleiste 1 × 2, **Unterseite** | Hauptplatine **J15** (5 V) | 1 +5 V, 2 GND |
-| J3 | Wannenstecker 2 × 4, RM 2,54, Oberseite | Kabel vom Funkmodul (früher J9 der Original-Steuerung) | 1 +12 V, 3 Senden, 5 Empfangen, 7 GND; 2, 4, 6, 8 frei |
+| J3 | Wannenstecker 2 × 4, RM 2,54, Oberseite | Kabel vom Funkmodul (früher J9 der Original-Steuerung) | v1.0: 1 +12 V, 3 Senden, 5 Empfangen, 7 GND; 2, 4, 6, 8 frei. **Passt nicht zum Originalkabel** |
 
-J3 hat dieselbe Bauform und Belegung wie J9 auf der Original-Platine. Das Originalkabel passt 1:1 und ist durch die
-Wanne verpolsicher. **Nicht** mit losen Steckbrücken oder einem 1 × 4-Stecker verbinden: Um eine Position versetzt
-liegen 12 V an einer Datenleitung, und es gibt keinen Pegelwandler mehr, der das abfängt.
+Die Tabelle zeigt, was auf der Platine v1.0 tatsächlich an J3 liegt. Die frühere Angabe, das Originalkabel passe 1:1 und
+sei durch die Wanne verpolsicher, war **falsch**. Beim Verdrahten einzelner Adern sorgfältig nachzählen: Um eine Position
+versetzt liegen 12 V an einer Datenleitung, und es gibt keinen Pegelwandler, der das abfängt.
 
 ## Aufbau und Einbau
 
@@ -39,7 +74,7 @@ liegen 12 V an einer Datenleitung, und es gibt keinen Pegelwandler mehr, der das
 2. Auf dem Adapter J1 und J2 als **Buchsenleisten von unten** einlöten, J3 von oben (Kerbe der Wanne wie im
    Bestückungsdruck).
 3. **Vor dem ersten Aufstecken** den Adapter allein an 5 V legen (J2) und an J3 Pin 1 gegen Pin 7 messen: ca. 12,4 V.
-4. Adapter auf J15/J16 stecken, Funkmodulkabel auf J3.
+4. Adapter auf J15/J16 stecken. **Bei v1.0 das Funkmodulkabel nicht auf J3 stecken**, siehe [Fehler in v1.0](#fehler-in-v10).
 5. Unter dem Adapter liegt das ESP32-Modul mit dem U.FL-Pigtail. Prüfen, dass das Antennenkabel nicht gequetscht wird
    und der Gehäusedeckel schließt.
 
@@ -47,6 +82,8 @@ UART0 an J16 ist frei, weil der Logger der Firmware über USB läuft. Beim Start
 115200 Baud auf IO43 aus; das Funkmodul sieht dabei bei 4800 Baud nur Datenmüll mit falscher Prüfsumme.
 
 ## Fertigung
+
+> 🛑 Die Dateien von v1.0 nicht bestellen, J3 ist falsch belegt.
 
 Günstiger ist die Bestellung zusammen mit den Sensorplatinen als [Fertigungsnutzen](../nutzen/README.md).
 Einzeln: Dateien in `../fertigung/fernbedienung/`, Vorgehen wie bei der Hauptplatine
@@ -77,6 +114,7 @@ Nummer an eine beliebige Stelle.
 
 ## Offen
 
+- **J3 korrigieren (v1.1)**, siehe [Fehler in v1.0](#fehler-in-v10).
 - Firmware (Modbus-RTU-Slave an UART0), siehe [docs/Fernbedienung.md](../../docs/Fernbedienung.md#was-die-firmware-können-müsste).
 - Ob das Funkmodul eine nachgebaute Steuerung akzeptiert und ob die Funkadresse übernommen werden muss.
 - Senderichtung: „Empfangen“ (Pin 5) ist nach der Ruhepegel-Messung sehr wahrscheinlich der Sendeausgang des Moduls,
