@@ -51,12 +51,18 @@ sensor:
       falling_edge: DISABLE
     update_interval: 10s
 
+globals:
+  # Lüfterstörung bleibt gespeichert, bis sie quittiert oder der ESP32 neu gestartet wird. So lange schaltet
+  # stufe_anwenden (regelung.yaml) die Lüfter nicht wieder ein.
+  - id: luefter_gesperrt
+    type: bool
+    initial_value: "false"
+
 binary_sensor:
   # Fehler 05 des Originals: Lüfter soll laufen, dreht aber nicht.
   - platform: template
-    id: luefter_stoerung
-    name: "Störung Lüfter"
-    device_class: problem
+    id: luefter_steht
+    internal: true
     lambda: |-
       bool s1 = id(luefter1).state && id(luefter1).speed >= 20 && id(drehzahl1).state < 200;
       bool s2 = id(luefter2).state && id(luefter2).speed >= 20 && id(drehzahl2).state < 200;
@@ -64,6 +70,26 @@ binary_sensor:
     filters:
       - delayed_on: 60s
     on_press:
+      - lambda: |-
+          ESP_LOGE("luefter", "Lüfter steht: Fortluft %.0f min-1, Zuluft %.0f min-1", id(drehzahl1).state, id(drehzahl2).state);
+          id(luefter_gesperrt) = true;
       # Wie das Original: beide Lüfter aus, damit kein Unter-/Überdruck entsteht.
       - fan.turn_off: luefter1
       - fan.turn_off: luefter2
+  - platform: template
+    id: luefter_stoerung
+    name: "Störung Lüfter"
+    device_class: problem
+    lambda: return id(luefter_gesperrt);
+
+button:
+  - platform: template
+    name: "Lüfterstörung quittieren"
+    icon: mdi:fan-alert
+    on_press:
+      - if:
+          condition:
+            lambda: return id(luefter_gesperrt);
+          then:
+            - lambda: id(luefter_gesperrt) = false;
+            - script.execute: stufe_anwenden

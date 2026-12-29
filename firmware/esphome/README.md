@@ -52,6 +52,13 @@ Schieberegler „Lüfterstufe“ von 0 bis 5. Die Prozentwerte beziehen sich auf
 | Tastgrad in % der Basis | aus | 70 | 85 | 100 | 115 | 130 |
 | Stufe des Originals | – | 1 | – | 2 | – | 3 |
 
+## Lüfterstörung
+
+Soll ein Lüfter laufen, dreht aber 60 Sekunden lang nicht (unter 200 min⁻¹), schaltet die Firmware beide Lüfter ab.
+„Störung Lüfter“ und die rote LED bleiben an, auch ein Wechsel der Lüfterstufe startet die Lüfter dann nicht. Nach dem
+Beheben **„Lüfterstörung quittieren“** drücken, die Anlage läuft auf der eingestellten Stufe weiter. Ein Neustart
+quittiert ebenfalls. Steht der Lüfter immer noch, kommt die Störung nach einer Minute wieder.
+
 ## Luftqualität
 
 „Luftqualität“ übersetzt die Indizes des SGP41 (Abluft-Sensorplatine) in Worte. Es zählt der schlechtere der beiden

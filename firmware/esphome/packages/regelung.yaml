@@ -125,7 +125,7 @@ script:
           if (std::isnan(basis)) basis = 50;
           float soll = basis * faktor[s];
           if (soll > 100) soll = 100;
-          if (s == 0) {
+          if (s == 0 || id(luefter_gesperrt)) {  // Lüfterstörung: aus bis zum Quittieren (luefter.yaml)
             id(luefter1).turn_off().perform();
             id(luefter2).turn_off().perform();
             return;
