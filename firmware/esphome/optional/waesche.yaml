@@ -1,0 +1,129 @@
+# Optionale Erweiterung, eingebunden in avent-p300-waesche.yaml.
+# Wäsche trocknen: zwei Klappen (Zu- und Abluft) zum Trockenraum an Relais K3, dazu eine höhere Lüfterstufe.
+#
+# Antriebe: 2 × Belimo LM230A (230 V, Auf/Zu, 150 s), parallel:
+#   1 blau = N, 2 braun = L dauerhaft, 3 weiß = L über K3 (J3 Pin 1–4, Schließer).
+#   K3 an = Klappen auf, K3 aus = Klappen zu. Drehrichtung am Antrieb einstellen (PRÜFEN).
+#
+# Wann getrocknet wird, entscheidet Home Assistant (firmware/homeassistant/waesche-trocknen.yaml) oder die Hand über
+# "Wäsche trocknen". Hier liegt nur, was auch ohne Home Assistant gelten muss:
+#   - Höchstlaufzeit; nach einem Neustart ist das Trocknen aus und die Klappen fahren zu
+#   - Klappen zu bei Frostschutz (Zuluft gedrosselt → Unterdruck im Trockenraum), stehenden Lüftern und während der
+#     Referenzmessung der Filterprüfung. Danach geht es von selbst weiter.
+
+substitutions:
+  klappen_laufzeit: "180"     # Sekunden, bis die Klappen sicher zu sind (Antrieb 150 s)
+  klappen_frostpause: "900"   # Sekunden Wartezeit nach dem Frostschutz, damit die Klappen nicht ständig fahren
+
+switch:
+  # K3 gehört jetzt den Klappen, von Hand schalten würde die Verriegelung umgehen.
+  - id: !extend k3
+    internal: true
+  - platform: template
+    id: waesche_trocknen
+    name: "Wäsche trocknen"
+    icon: mdi:tumble-dryer
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+
+number:
+  - platform: template
+    id: waesche_stufe
+    name: "Lüfterstufe beim Trocknen"   # mindestens diese Stufe; eine Wahl von Hand hat Vorrang
+    icon: mdi:fan
+    min_value: 1
+    max_value: 5
+    step: 1
+    initial_value: 4
+    restore_value: true
+    optimistic: true
+    entity_category: config
+  - platform: template
+    id: waesche_max
+    name: "Trocknen höchstens"
+    icon: mdi:timer-outline
+    unit_of_measurement: "h"
+    min_value: 1
+    max_value: 24
+    step: 1
+    initial_value: 12
+    restore_value: true
+    optimistic: true
+    entity_category: config
+
+binary_sensor:
+  # Sollzustand (Relais K3), die Antriebe melden ihre Stellung nicht zurück.
+  - platform: template
+    id: waesche_klappen
+    name: "Trocknungsklappen"
+    device_class: opening
+    lambda: return id(k3).state;
+
+text_sensor:
+  - platform: template
+    id: waesche_status
+    name: "Wäschetrocknung"
+    icon: mdi:tumble-dryer
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: |-
+          static bool lief = false, abgelaufen = false;
+          static uint32_t start = 0;
+          static bool frost_warten = false;
+          static uint32_t frost_zuletzt = 0;
+          static bool faehrt = true;             // nach dem Start ist die Stellung unbekannt
+          static uint32_t zuletzt_auf = millis();
+          const uint32_t jetzt = millis();
+
+          // Höchstlaufzeit ab dem Einschalten, Pausen zählen mit.
+          bool an = id(waesche_trocknen).state;
+          if (an && !lief) {
+            start = jetzt;
+            abgelaufen = false;
+          }
+          const uint32_t max_ms = (uint32_t) id(waesche_max).state * 3600000UL;
+          if (an && jetzt - start >= max_ms) {
+            id(waesche_trocknen).turn_off();
+            an = false;
+            abgelaufen = true;
+          }
+          lief = an;
+
+          if (id(frostschutz).state) {
+            frost_warten = true;
+            frost_zuletzt = jetzt;
+          } else if (frost_warten && jetzt - frost_zuletzt >= ${klappen_frostpause} * 1000UL) {
+            frost_warten = false;
+          }
+
+          const bool luefter_an = id(luefter1).state && id(luefter2).state;
+          std::string pause;
+          if (!luefter_an) pause = "Lüfter aus";
+          else if (frost_warten) pause = "Frostschutz";
+          else if (id(stufe_test) > 0) pause = "Referenzmessung der Filterprüfung";
+
+          const bool auf = an && pause.empty();
+          if (auf != id(k3).state) {
+            if (auf) id(k3).turn_on();
+            else id(k3).turn_off();
+            id(stufe_mindestens) = auf ? (int) id(waesche_stufe).state : 0;
+            // Stehende Lüfter (Anlage aus, Lüfterstörung) nicht wieder einschalten.
+            if (luefter_an) id(stufe_anwenden).execute();
+          }
+
+          // Für die Filterprüfung: erst nach der Laufzeit der Antriebe gelten die Klappen als geschlossen.
+          if (auf) {
+            faehrt = true;
+            zuletzt_auf = jetzt;
+          } else if (faehrt && jetzt - zuletzt_auf >= ${klappen_laufzeit} * 1000UL) {
+            faehrt = false;
+          }
+          id(zusatzklappen_offen) = faehrt;
+
+          std::string status = "aus";
+          if (an && !pause.empty()) status = "Pause: " + pause;
+          else if (an) status = "läuft, noch höchstens " + std::to_string((max_ms - (jetzt - start)) / 3600000UL + 1) + " h";
+          else if (abgelaufen) status = "aus, Höchstlaufzeit erreicht";
+          if (!id(waesche_status).has_state() || id(waesche_status).state != status) id(waesche_status).publish_state(status);

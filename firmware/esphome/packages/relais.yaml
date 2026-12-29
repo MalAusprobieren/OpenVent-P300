@@ -1,7 +1,7 @@
 # Relais (Finder 34.51, Treiber MMBT3904). Alle beim Start aus.
 #   K1 IO16 → J2 Pin 3 Bypass "Sommer" (öffnen)
 #   K2 IO17 → J2 Pin 4 Bypass "Winter" (schließen)     K1/K2 NIE gleichzeitig (interlock)
-#   K3 IO18 → J3 Pin 1–4 potentialfrei (Zusatz-/Störmeldeausgang, optional bestückt)
+#   K3 IO18 → J3 Pin 1–4 potentialfrei (optional bestückt), frei; Beispiel: optional/waesche.yaml
 #   K4 IO21 → J3 Pin 3–6 potentialfrei (optional bestückt)
 # PRÜFEN: Laufzeit des Bypass-Stellmotors.
 

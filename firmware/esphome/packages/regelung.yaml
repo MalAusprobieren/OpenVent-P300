@@ -15,6 +15,15 @@ globals:
   - id: stufe_test
     type: int
     initial_value: "0"
+  # Anknüpfungspunkte für Erweiterungen (optional/), in der Standard-Firmware ohne Wirkung:
+  # Vorübergehende Mindeststufe, 0 = keine. Eine Wahl von Hand hat Vorrang.
+  - id: stufe_mindestens
+    type: int
+    initial_value: "0"
+  # Zusätzliche Klappen im Kanalnetz offen oder in Fahrt, pausiert die Filterprüfung.
+  - id: zusatzklappen_offen
+    type: bool
+    initial_value: "false"
 
 number:
   - platform: template
@@ -29,6 +38,7 @@ number:
       - lambda: |-
           id(stufe_gespeichert) = (int) lroundf(x);
           id(stufe_test) = 0;
+          id(stufe_mindestens) = 0;
       - script.execute: stufe_anwenden
   - platform: template
     id: basis_prozent
@@ -109,6 +119,7 @@ script:
           static const float faktor[] = {0.0f, 0.7f, 0.85f, 1.0f, 1.15f, 1.3f};
           int s = id(stufe_test) > 0 ? id(stufe_test) : id(stufe_gespeichert);
           if (s < 0 || s > 5) s = 3;
+          if (s > 0 && id(stufe_test) == 0 && id(stufe_mindestens) > s) s = id(stufe_mindestens);
           id(stufe).publish_state(id(stufe_gespeichert));
           float basis = id(basis_prozent).state;
           if (std::isnan(basis)) basis = 50;

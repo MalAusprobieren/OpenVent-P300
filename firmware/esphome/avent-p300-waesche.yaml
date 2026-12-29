@@ -1,0 +1,10 @@
+# Avent P300 mit optionaler Erweiterung "Wäsche trocknen" (zwei Klappen zum Trockenraum an Relais K3).
+# Standard-Firmware plus Erweiterung; Gerätename und damit OTA und Home Assistant bleiben gleich.
+#
+#   esphome run avent-p300-waesche.yaml
+#
+# Muster für eigene Erweiterungen: Paket unter optional/ ablegen und hier bzw. in einer eigenen Hauptdatei einbinden.
+
+packages:
+  standard: !include avent-p300.yaml
+  waesche: !include optional/waesche.yaml

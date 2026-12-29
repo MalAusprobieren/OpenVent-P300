@@ -18,6 +18,7 @@ Teile leicht austauschen lassen:
 | `packages/relais.yaml` | Bypass (K1/K2 IO16/IO17, gegenseitig verriegelt) als Klappe, K3/K4 (IO18/IO21) als Schalter |
 | `packages/regelung.yaml` | Lüfterstufen 0–5, Bypass-Automatik, Frostschutz, Fehler-LED |
 | `packages/filter.yaml`, `packages/filterpruefung.h` | [Filterwarnung](#filterwarnung) über den Druckverlust am Wärmetauscher |
+| `avent-p300-waesche.yaml`, `optional/waesche.yaml` | Optional: [Wäsche trocknen](#optional-wäsche-trocknen), zwei Klappen zum Trockenraum an K3 |
 
 **Stand:** Die Firmware läuft seit Dezember 2026 auf der Anlage des Autors (ESPHome 2026.11): Lüfter, Drehzahlen,
 Temperaturen, Druckverlust über den Wärmetauscher und die Abluft-Sensorplatine (SHT40, SGP41) funktionieren. Werte mit `PRÜFEN` (PWM-Frequenz, Basis-Tastgrad,
@@ -85,8 +86,67 @@ Liegt ein Wert eine Stunde lang unter „Filterwarnung unter“ (Voreinstellung 
 ein Problem. Die rote LED bleibt aus, weil es keine Störung ist. Der Prozentwert ist der Druckverlust, nicht die
 Luftmenge; diese sinkt meist weniger stark.
 
-Die Prüfung pausiert bei abgeschalteter Anlage, Frostschutz, nicht geschlossenem Bypass, Lüfterstörung und
-Drucksensorfehler. Verstellte Ventile verändern den Wert ebenfalls, danach die Referenz neu messen.
+Die Prüfung pausiert bei abgeschalteter Anlage, Frostschutz, nicht geschlossenem Bypass, offenen Zusatzklappen (Erweiterungen),
+Lüfterstörung und Drucksensorfehler. Verstellte Ventile verändern den Wert ebenfalls, danach die Referenz neu messen.
+
+## Eigene Erweiterungen
+
+`avent-p300.yaml` enthält nur, was für jede Anlage gilt; K3 und K4 sind dort freie Schalter. Besonderheiten der eigenen
+Anlage gehören in ein Paket unter `optional/` und eine eigene Hauptdatei, die `avent-p300.yaml` einbindet. Dafür gibt es
+zwei Anknüpfungspunkte in `regelung.yaml`:
+
+- `stufe_mindestens`: vorübergehende Mindeststufe der Lüfter (0 = keine); nach dem Setzen `stufe_anwenden` ausführen.
+- `zusatzklappen_offen`: auf `true` setzen, solange zusätzliche Klappen offen sind; die Filterprüfung pausiert dann.
+
+## Optional: Wäsche trocknen
+
+Beispiel für eine Erweiterung: zwei zusätzliche Klappen (Zu- und Abluft) zu einem Raum, in dem Wäsche trocknet.
+Geflasht wird dann `esphome run avent-p300-waesche.yaml` statt `avent-p300.yaml`.
+
+**Noch nicht an der Anlage erprobt.**
+
+Anschluss von zwei Belimo LM230A (230 V, Auf/Zu) parallel an J3; Relais K3 muss bestückt sein. Aderfarben und Schaltbild
+am eigenen Antrieb prüfen:
+
+| Ader | Anschluss |
+|---|---|
+| 1 blau | N |
+| 2 braun | L dauerhaft (abgesichert) |
+| 3 weiß | L über K3, J3 Pin 1–4 |
+
+K3 an öffnet, K3 aus schließt; die Drehrichtung wird am Antrieb eingestellt. Bei Stromausfall bleiben die Klappen stehen
+und fahren zu, sobald die Anlage wieder Strom hat.
+
+- **„Wäsche trocknen“** öffnet die Klappen und hebt die Anlage mindestens auf „Lüfterstufe beim Trocknen“ (4). Der
+  Schieberegler zeigt weiter die normale Stufe. Wer ihn verstellt, hat Vorrang.
+- **Ende** nach „Trocknen höchstens“ (12 h) oder durch Ausschalten, danach gilt wieder die normale Stufe.
+- **Pause** mit geschlossenen Klappen bei Frostschutz (die Zuluft ist gedrosselt, im Raum entstünde Unterdruck; weiter
+  geht es 15 Minuten danach), stehenden Lüftern und während der Referenzmessung der Filterprüfung.
+- „Trocknungsklappen“ zeigt den Sollzustand, die Antriebe melden ihre Stellung nicht zurück.
+
+> ⚠️ Steht im Raum eine **raumluftabhängige** Feuerstätte, kann Unterdruck Abgas in den Raum ziehen (Kohlenmonoxid).
+> Dann vorher mit dem Schornsteinfeger klären.
+
+### Automatik in Home Assistant
+
+Der Blueprint [`waesche-trocknen.yaml`](../homeassistant/waesche-trocknen.yaml) vergleicht die **absolute** Feuchte, weil
+Außenluft im Sommer einen kühlen Keller auch feuchter machen kann. Er braucht Temperatur und Feuchte im Trockenraum und
+von der Außen- oder Zuluft (Sensor oder Wetterdienst).
+
+1. Datei nach `<config>/blueprints/automation/openvent/` kopieren, dann unter Entwicklerwerkzeuge → YAML die
+   Automationen neu laden.
+2. Einstellungen → Automationen & Szenen → Blueprints: daraus eine Automation erstellen und die Entitäten auswählen.
+
+| | Bedingung (Voreinstellung, **PRÜFEN**) |
+|---|---|
+| Ein | Raum 10 Minuten über 60 % **und** Außenluft mindestens 1,5 g/m³ trockener |
+| Aus | Raum 15 Minuten unter 52 % **oder** Außenluft weniger als 0,5 g/m³ trockener |
+
+Nach Ablauf der Höchstlaufzeit oder dem Ausschalten von Hand startet die Automatik erst wieder, wenn eine der beiden
+Einschaltbedingungen neu eintritt.
+
+Ein Ventilator an einer smarten Steckdose (optional) läuft mit, solange die Klappen offen sind. Den Feuchtesensor nicht
+direkt neben die Wäsche oder in den Luftstrom hängen.
 
 ## Testfirmware Drucksensorplatine (ohne WLAN)
 

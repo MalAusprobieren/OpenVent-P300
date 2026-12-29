@@ -1,0 +1,195 @@
+# Blueprint für Home Assistant, Anleitung: firmware/esphome/README.md, Abschnitt "Optional: Wäsche trocknen".
+# Ablegen unter <config>/blueprints/automation/openvent/waesche-trocknen.yaml
+blueprint:
+  name: Wäsche trocknen (OpenVent P300)
+  description: >-
+    Schaltet "Wäsche trocknen" der Lüftungsanlage ein, wenn der Trockenraum feucht und die Außenluft deutlich trockener
+    ist (absolute Feuchte). Ein Ventilator an einer smarten Steckdose läuft mit, solange die Klappen offen sind.
+  domain: automation
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    trocknen:
+      name: Schalter "Wäsche trocknen"
+      selector:
+        entity:
+          filter:
+            - domain: switch
+    klappen:
+      name: Trocknungsklappen
+      description: Binärsensor "Trocknungsklappen" der Lüftungsanlage
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    raum_temperatur:
+      name: Temperatur im Trockenraum (°C)
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: temperature
+    raum_feuchte:
+      name: Luftfeuchte im Trockenraum (%)
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: humidity
+    aussen_temperatur:
+      name: Temperatur der Außen- oder Zuluft (°C)
+      description: >-
+        Sensor oder Wetterdienst. Temperatur und Feuchte müssen vom selben Ort stammen, sonst stimmt die absolute
+        Feuchte nicht.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: temperature
+            - domain: weather
+    aussen_feuchte:
+      name: Luftfeuchte der Außen- oder Zuluft (%)
+      description: Beim Wetterdienst dieselbe Entität wie bei der Temperatur wählen.
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: humidity
+            - domain: weather
+    ventilator:
+      name: Ventilator (optional)
+      description: Smarte Steckdose; der Ventilator braucht einen mechanischen Schalter.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: [switch, fan]
+    feuchte_ein:
+      name: Einschalten über
+      default: 60
+      selector:
+        number: {min: 45, max: 85, step: 1, unit_of_measurement: "%"}
+    feuchte_aus:
+      name: Ausschalten unter
+      default: 52
+      selector:
+        number: {min: 35, max: 75, step: 1, unit_of_measurement: "%"}
+    vorteil_ein:
+      name: Außenluft muss trockener sein um
+      description: Fällt der Unterschied unter ein Drittel davon, endet das Trocknen.
+      default: 1.5
+      selector:
+        number: {min: 0.5, max: 5, step: 0.1, unit_of_measurement: "g/m³"}
+
+mode: queued
+max: 5
+
+trigger_variables:
+  raum_t: !input raum_temperatur
+  raum_f: !input raum_feuchte
+  aussen_t: !input aussen_temperatur
+  aussen_f: !input aussen_feuchte
+  vorteil_min: !input vorteil_ein
+
+variables:
+  raum_t: !input raum_temperatur
+  raum_f: !input raum_feuchte
+  aussen_t: !input aussen_temperatur
+  aussen_f: !input aussen_feuchte
+  vorteil_min: !input vorteil_ein
+  ventilator: !input ventilator
+  feuchte_ein: !input feuchte_ein
+
+triggers:
+  - trigger: numeric_state
+    id: ein
+    entity_id: !input raum_feuchte
+    above: !input feuchte_ein
+    for: "00:10:00"
+  # Außenluft ist erst später trocken genug geworden.
+  - trigger: template
+    id: ein
+    value_template: &trocken_genug >-
+      {% macro wert(e, attribut) -%}
+        {{ state_attr(e, attribut) if e.startswith('weather.') else states(e) }}
+      {%- endmacro %}
+      {% macro absolut(t, f) -%}
+        {{ 216.7 * f / 100 * 6.112 * e ** (17.62 * t / (243.12 + t)) / (273.15 + t) }}
+      {%- endmacro %}
+      {% set w = [states(raum_t), states(raum_f), wert(aussen_t, 'temperature') | trim, wert(aussen_f, 'humidity') | trim] %}
+      {{ w | select('is_number') | list | count == 4 and
+         absolut(w[0] | float, w[1] | float) | float - absolut(w[2] | float, w[3] | float) | float >= vorteil_min | float }}
+    for: "00:10:00"
+  - trigger: numeric_state
+    id: aus
+    entity_id: !input raum_feuchte
+    below: !input feuchte_aus
+    for: "00:15:00"
+  # Außenluft bringt nichts mehr.
+  - trigger: template
+    id: aus
+    value_template: >-
+      {% macro wert(e, attribut) -%}
+        {{ state_attr(e, attribut) if e.startswith('weather.') else states(e) }}
+      {%- endmacro %}
+      {% macro absolut(t, f) -%}
+        {{ 216.7 * f / 100 * 6.112 * e ** (17.62 * t / (243.12 + t)) / (273.15 + t) }}
+      {%- endmacro %}
+      {% set w = [states(raum_t), states(raum_f), wert(aussen_t, 'temperature') | trim, wert(aussen_f, 'humidity') | trim] %}
+      {{ w | select('is_number') | list | count == 4 and
+         absolut(w[0] | float, w[1] | float) | float - absolut(w[2] | float, w[3] | float) | float < vorteil_min | float / 3 }}
+    for: "00:15:00"
+  - trigger: state
+    id: ventilator_ein
+    entity_id: !input klappen
+    to: "on"
+  - trigger: state
+    id: ventilator_aus
+    entity_id: !input klappen
+    to: "off"
+  # Lüftungsanlage nicht erreichbar: Ventilator nicht unbeaufsichtigt weiterlaufen lassen.
+  - trigger: state
+    id: ventilator_aus
+    entity_id: !input klappen
+    to: "unavailable"
+    for: "00:10:00"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: ein
+          - condition: template
+            value_template: "{{ states(raum_f) | float(0) > feuchte_ein | float }}"
+          - condition: template
+            value_template: *trocken_genug
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: !input trocknen
+      - conditions:
+          - condition: trigger
+            id: aus
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: !input trocknen
+      - conditions:
+          - condition: trigger
+            id: ventilator_ein
+          - condition: template
+            value_template: "{{ ventilator | count > 0 }}"
+        sequence:
+          - action: homeassistant.turn_on
+            target:
+              entity_id: !input ventilator
+      - conditions:
+          - condition: trigger
+            id: ventilator_aus
+          - condition: template
+            value_template: "{{ ventilator | count > 0 }}"
+        sequence:
+          - action: homeassistant.turn_off
+            target:
+              entity_id: !input ventilator

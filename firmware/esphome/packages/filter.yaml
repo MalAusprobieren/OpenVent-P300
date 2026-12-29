@@ -8,7 +8,8 @@
 # bleibt dann erhalten.
 #
 # Pause bei Anlage aus, Frostschutz (Zuluft gedrosselt), nicht geschlossenem Bypass (Luft am Wärmetauscher vorbei),
-# Lüfterstörung und Drucksensorfehler. Der letzte Wert bleibt so lange stehen.
+# offenen Zusatzklappen (Erweiterungen in optional/), Lüfterstörung und Drucksensorfehler. Der letzte Wert bleibt so
+# lange stehen.
 # Auch verstellte Ventile oder geänderte Kanäle verschieben den Wert → danach ebenfalls neue Referenz messen.
 
 esphome:
@@ -116,6 +117,7 @@ interval:
           else if (id(frostschutz).state) pause = "Frostschutz";
           else if (id(bypass)->position > 0.01f || id(bypass)->current_operation != cover::COVER_OPERATION_IDLE)
             pause = "Bypass nicht geschlossen";
+          else if (id(zusatzklappen_offen)) pause = "Zusatzklappen nicht geschlossen";
           // Nach einem Lesefehler behält der Sensor den alten Wert, deshalb auch den Fehlerstatus prüfen.
           else if (std::isnan(dp[0]) || std::isnan(dp[1]) || id(druck1).status_has_warning() ||
                    id(druck2).status_has_warning() || id(druck1).is_failed() || id(druck2).is_failed())
