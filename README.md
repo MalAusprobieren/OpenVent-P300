@@ -31,6 +31,8 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
   and a reverse-engineering analysis of the original controller in [`docs/`](docs/).
 - **Language:** the documentation is in German. Machine translation works well; questions in English are
   welcome in GitHub Discussions.
+- **Related project:** [d00616/P300](https://github.com/d00616/P300), developed at almost the same time, is another
+  open controller for the P300. It also offers a gateway that adds Wi-Fi while keeping the original control board.
 - **Compatibility:** built and tested only on the Pluggit Avent P300. The original manual also covers the
   P300N, P300D and P450, but the P450 is **untested**. This is **not** for the Brink Renovent Excellent
   P300, which is a different unit, nor for the newer Pluggit AP series (AP190/AP310/AP460).
@@ -55,6 +57,7 @@ It runs on an ESP32-S3 with [ESPHome](https://esphome.io) and integrates with Ho
 | [`hardware/antennenhalter/`](hardware/antennenhalter/README.md) | 3D-gedruckter Halter für die WLAN-Antennenbuchse (waagerecht, mit Mutterntasche), wird neben H1 auf die Platinenkante geklemmt |
 | [`hardware/fertigung/`](hardware/hauptplatine/README.md#fertigung-bei-jlcpcb) | Gerber, Stückliste und Bestückungsdaten für JLCPCB |
 | [`firmware/esphome/`](firmware/esphome/README.md) | ESPHome-Konfiguration |
+| [`firmware/homeassistant/`](firmware/homeassistant/) | Blueprints für Home Assistant: [Zeitprogramm](firmware/esphome/README.md#zeitprogramm-in-home-assistant), [Wäsche trocknen](firmware/esphome/README.md#optional-wäsche-trocknen) |
 | [`docs/`](docs/) | Analyse der Original-Steuerung, Lüfter, Fehlersuche, Konzept |
 | [`tools/`](tools/) | Python-Skripte, die Schaltpläne, den SDP810-Footprint und die JLCPCB-Dateien erzeugen |
 
@@ -106,6 +109,10 @@ Netzspannung versorgt werden. Details: [5-V-Variante](hardware/hauptplatine/READ
   Discussions.
 - **Nicht passend:** die *Brink Renovent Excellent P300* ist trotz des gleichen Namensteils ein anderes Gerät.
   Auch die neuere Pluggit-AP-Reihe (AP190/AP310/AP460, Modbus TCP) hat eine andere Steuerung.
+- **Fast zeitgleich entstanden:** [d00616/P300](https://github.com/d00616/P300) ist ebenfalls eine offene Steuerung
+  für die P300, mit eigener Platine (AVR und ESP32-C6), eigener Weboberfläche und Zeitprogrammen. Dort gibt es auch ein
+  **Gateway**, das die Original-Steuerung behält und nur um WLAN und Home Assistant ergänzt, dazu eine ausführliche
+  Beschreibung des [Fernbedienungs-Protokolls](https://github.com/d00616/P300/blob/HEAD/docs/modbus.md).
 - **Vorgänger:** [herrfrei/pluggit-ctrl](https://github.com/herrfrei/pluggit-ctrl) ist eine ältere
   Ersatzsteuerung auf Arduino-Mega-Basis für P300/P450.
 - **Diskussionen:** FHEM-Forum „Steuerung Pluggit Avent P300 / P450“

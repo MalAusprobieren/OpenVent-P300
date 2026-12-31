@@ -1,0 +1,89 @@
+# Blueprint für Home Assistant, Anleitung: firmware/esphome/README.md, Abschnitt "Zeitprogramm in Home Assistant".
+# Ablegen unter <config>/blueprints/automation/openvent/zeitprogramm.yaml
+blueprint:
+  name: Zeitprogramm (OpenVent P300)
+  description: >-
+    Stellt die Lüfterstufe nach einem Zeitplan-Helfer. Jeder Block nennt unter "Zusätzliche Daten" seine Stufe,
+    z. B. "stufe: 1". Außerhalb der Blöcke gilt die normale Stufe. Eine Wahl von Hand gilt bis zum nächsten
+    Umschaltpunkt. Eine ausgeschaltete Anlage (Stufe 0) bleibt aus.
+  domain: automation
+  homeassistant:
+    min_version: "2025.6.0"
+  input:
+    zeitplan:
+      name: Zeitplan
+      description: Helfer vom Typ "Zeitplan"
+      selector:
+        entity:
+          filter:
+            - domain: schedule
+    luefterstufe:
+      name: Lüfterstufe
+      description: Schieberegler "Lüfterstufe" der Lüftungsanlage
+      selector:
+        entity:
+          filter:
+            - domain: number
+    stufe_normal:
+      name: Normale Stufe
+      description: Gilt außerhalb der Blöcke und für Blöcke ohne gültige Angabe (1 bis 5).
+      default: 3
+      selector:
+        number: {min: 1, max: 5, step: 1, mode: slider}
+    warten_auf:
+      name: Nicht umschalten, solange an (optional)
+      description: >-
+        Zum Beispiel "Wäsche trocknen". Umgeschaltet wird, sobald alles wieder aus ist.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: [switch, binary_sensor, input_boolean]
+    filterpruefung:
+      name: Filterprüfung (optional)
+      description: >-
+        Textsensor "Filterprüfung" der Lüftungsanlage. Das Zeitprogramm bricht dann keine laufende Referenzmessung ab.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: sensor
+
+# Der nächste Umschaltpunkt ersetzt einen noch wartenden Lauf.
+mode: restart
+
+variables:
+  zeitplan: !input zeitplan
+  luefterstufe: !input luefterstufe
+  stufe_normal: !input stufe_normal
+  warten_auf: !input warten_auf
+  filterpruefung: !input filterpruefung
+
+triggers:
+  # Ohne "to": löst auch aus, wenn zwei Blöcke direkt aneinander grenzen (nur die Attribute ändern sich).
+  - trigger: state
+    entity_id: !input zeitplan
+  # Umschaltpunkt während eines Neustarts verpasst.
+  - trigger: homeassistant
+    event: start
+
+actions:
+  # Auch warten, solange die Anlage nicht erreichbar ist.
+  - wait_template: >-
+      {{ states(zeitplan) in ['on', 'off'] and states(luefterstufe) | is_number
+         and warten_auf | select('is_state', 'on') | list | count == 0
+         and filterpruefung | map('states') | select('match', 'Referenzmessung Stufe') | list | count == 0 }}
+  # Erst jetzt rechnen, während des Wartens kann sich etwas geändert haben.
+  - variables:
+      stufe_block: "{{ state_attr(zeitplan, 'stufe') | int(0) if is_state(zeitplan, 'on') else 0 }}"
+      stufe_soll: "{{ stufe_block if 1 <= stufe_block <= 5 else stufe_normal | int }}"
+      stufe_ist: "{{ states(luefterstufe) | float | int }}"
+  - condition: template
+    value_template: "{{ stufe_ist > 0 and stufe_ist != stufe_soll }}"
+  - action: number.set_value
+    target:
+      entity_id: !input luefterstufe
+    data:
+      value: "{{ stufe_soll }}"

@@ -96,6 +96,25 @@ Luftmenge; diese sinkt meist weniger stark.
 Die Prüfung pausiert bei abgeschalteter Anlage, Frostschutz, nicht geschlossenem Bypass, offenen Zusatzklappen (Erweiterungen),
 Lüfterstörung und Drucksensorfehler. Verstellte Ventile verändern den Wert ebenfalls, danach die Referenz neu messen.
 
+## Zeitprogramm in Home Assistant
+
+Der Blueprint [`zeitprogramm.yaml`](../homeassistant/zeitprogramm.yaml) stellt die Lüfterstufe nach einem Wochenplan.
+Er läuft in Home Assistant, weil die Hauptplatine v1.0 keine gepufferte Uhr hat. Fällt Home Assistant aus, bleibt die
+zuletzt gestellte Stufe. **Noch nicht an der Anlage erprobt.**
+
+1. Einstellungen → Geräte & Dienste → Helfer: einen **Zeitplan** anlegen und die Blöcke in die Wochenansicht ziehen.
+   Block anklicken und unter „Zusätzliche Daten“ die Stufe eintragen, zum Beispiel `stufe: 1`.
+2. Datei nach `<config>/blueprints/automation/openvent/` kopieren, dann unter Entwicklerwerkzeuge → YAML die
+   Automationen neu laden.
+3. Einstellungen → Automationen & Szenen → Blueprints: daraus eine Automation erstellen, Zeitplan und „Lüfterstufe“ auswählen.
+
+- Außerhalb der Blöcke gilt die „Normale Stufe“ (3).
+- Eine Wahl von Hand gilt bis zum nächsten Umschaltpunkt. Auch ein Neustart von Home Assistant oder eine Änderung am
+  Zeitplan stellt die geplante Stufe wieder her.
+- Stufe 0 bleibt aus, bis jemand die Anlage von Hand einschaltet. Das Zeitprogramm selbst schaltet nie aus.
+- Optional „Wäsche trocknen“ und „Filterprüfung“ auswählen: Das Umschalten wartet dann, bis das Trocknen oder die
+  Referenzmessung beendet ist.
+
 ## Eigene Erweiterungen
 
 `avent-p300.yaml` enthält nur, was für jede Anlage gilt; K3 und K4 sind dort freie Schalter. Besonderheiten der eigenen
